@@ -1,0 +1,15 @@
+/build/
+*.exe
+*.bin
+*.mod
+*.o
+__pycache__/
+*.dat
+/U_*
+/V_*
+/W_*
+/E_*
+/F_*
+/G_*
+/P_*
+/Q_*

@@ -1,0 +1,222 @@
+"""Compare meridional QSSP2027 modes 1 and 2 using only NumPy and the AK135 example.
+
+Run python tests/compare_compact.py SourceCode/qssp2027.bin --repeat 3 --extended
+from the project root. Each process starts with an empty output directory.
+"""
+import argparse
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
+import numpy as np
+
+MODEL = (Path(__file__).resolve().parents[1] / "InputFile/qssp2027.inp").read_text()
+MODEL = MODEL[MODEL.index("138 0 0\n"):]
+MT = ("mrr", "mtt", "mpp", "mrt", "mrp", "mtp")
+OBS = ("disp", "velo", "acce", "strain", "strain_rate", "stress", "stress_rate",
+       "rota", "rota_rate", "gravitation", "gravimeter")
+DEPTHS = (0, 3, 10, 15)
+DIST = (2.697965, 5.395930, 8.093894, 0, 90, 120, 180, 180.5)
+SHIFT = (0, 0, 0, 0, 2.25, -4.5, 0, 0)
+
+
+def deck(basis, depths, case, spec_only=False, reuse=False):
+    long = case == "long"
+    full = case == "all"
+    flags = OBS if full else (("disp", "stress") if long else (case,))
+    stations = list(zip(DIST, SHIFT)) if full else (
+        [(DIST[0], 0)] if long else [(0.5 + 0.15*i, 0) for i in range(200)])
+    if spec_only:
+        stations = []
+    depth_rows = [str(depths[0])] if len(depths) == 1 else [
+        f"MULTI {len(depths)}", *(f"{z} 'z{z}_' 'z{z}_'" for z in depths)]
+    rows = [
+        f"QSSP2027 {basis} 24 1", *depth_rows,
+        "8192 1" if long else ("252 4" if full else "252 1"),
+        "0.00060" if long else "0.0625", "0.3", "0.01", "0 0 6371", "6371 1",
+        "0.012 8" if full else "0 0", "1 1 20 64" if long else "1 1 60 800",
+        "1 './'", f"10 0 'green' {int(not reuse)}", "1 1",
+        "1 1 0 0 0 0 0 0 0 10 0 16 0", "0",
+        " ".join(str(int(k in flags)) for k in OBS), "'syn_'",
+        "8192" if long else "124", "0 0 1", "2 0.04 1" if full else "0 0 1",
+        "0 0.3", str(len(stations)),
+        *(f"{d:.6f} 0 'R{i}' {t}" for i, (d, t) in enumerate(stations)), MODEL]
+    return "\n".join(rows), flags, len(stations)
+
+
+def solve(exe, folder, text, reject=None, *, options=()):
+    (folder / "case.inp").write_text(text, encoding="ascii")
+    start = perf_counter()
+    p = subprocess.run([str(exe), *options], cwd=folder, input="case.inp\n", text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+    elapsed = perf_counter() - start
+    if reject:
+        if not p.returncode or reject not in p.stdout:
+            raise AssertionError((reject, p.stdout[-500:]))
+    elif p.returncode or "End of computations" not in p.stdout:
+        raise RuntimeError(p.stdout[-1200:])
+    if "--binary" in options and "Waveform output: float32 (binary)" not in p.stdout:
+        raise AssertionError("Missing binary output marker")
+    return elapsed
+
+
+def read(folder, basis, depths, case, flags, nr):
+    times = np.arange(8193) if case == "long" else np.arange(0, 125, 4 if case == "all" else 1)
+    files = {f.name: f for f in folder.iterdir() if f.suffix == ".dat"}
+    data = {}
+    for z in depths:
+        prefix = "syn_" if len(depths) == 1 else f"z{z}_"
+        for obs in flags:
+            tensor = obs.startswith(("strain", "stress"))
+            components = ("ee", "en", "ez", "nn", "nz", "zz") if tensor else (
+                ("",) if obs == "gravimeter" else ("e", "n", "z"))
+            for mt in MT:
+                for c in components:
+                    odd = c in ("n", "z") if obs.startswith("rota") else c in ("e", "en", "ez")
+                    if basis == 2 and odd != (mt in MT[4:]):
+                        continue
+                    name = prefix + "_".join(filter(None, (mt, obs, c))) + ".dat"
+                    text = files.pop(name).read_text(encoding="ascii")
+                    text = re.sub(r"(\.\d{8})([+-]\d{3})", r"\1E\2", text)
+                    a = np.loadtxt(text.splitlines(), skiprows=1, ndmin=2)
+                    if (a.shape != (len(times), nr + 1) or not np.all(np.isfinite(a))
+                            or not np.array_equal(a[:, 0], times)):
+                        raise AssertionError(name)
+                    data[obs, z, mt, c] = a[:, 1:]
+    if files:
+        raise AssertionError(list(files)[:5])
+    return data
+
+
+def check_binary(args, depths, basis):
+    # A fresh directory makes any intermediate ASCII waveform visible.
+    with tempfile.TemporaryDirectory(dir=args.tmp) as t, tempfile.TemporaryDirectory(dir=args.tmp) as b:
+        text_dir, bin_dir = Path(t), Path(b)
+        inp, flags, nr = deck(basis, depths, "all")
+        solve(args.exe, text_dir, inp, options=("--text",))
+        solve(args.exe, bin_dir, inp, options=("--binary",))
+        read(text_dir, basis, depths, "all", flags, nr)
+        remaining = {p.name for p in bin_dir.iterdir()}
+        count = 0
+        for f in text_dir.iterdir():
+            if f.suffix != ".dat":
+                if f.read_bytes() != (bin_dir / f.name).read_bytes():
+                    raise AssertionError(f"Changed spectrum or input {f.name}")
+                remaining.remove(f.name)
+                continue
+            target = bin_dir / f.with_suffix(".bin").name
+            expected = np.loadtxt(f, dtype=np.float32, skiprows=1, ndmin=2)[:, 1:].T
+            if expected.tobytes() != target.read_bytes():
+                raise AssertionError(f"Binary mismatch in {target.name}")
+            remaining.remove(target.name)
+            count += 1
+        if remaining:
+            raise AssertionError(sorted(remaining)[:5])
+        print(json.dumps(dict(binary_files=count, stations=nr, depths=depths, basis=basis)), flush=True)
+
+
+def compare(ref, compact):
+    errors = {}
+    for obs in sorted({k[0] for k in ref}):
+        den = kept = num = loss = 0.
+        for key, a in ref.items():
+            if key[0] != obs:
+                continue
+            power = float(np.sum(a*a))
+            den += power
+            if key in compact:
+                kept += power
+                num += float(np.sum((compact[key]-a)**2))
+            else:
+                loss += power
+        if not kept:
+            raise AssertionError(f"No signal in {obs}")
+        errors[obs] = dict(all=((num+loss)/den)**0.5, kept=(num/kept)**0.5)
+        if errors[obs]["all"] > 1e-5 or errors[obs]["kept"] > 1e-7:
+            raise AssertionError((obs, errors[obs]))
+    return errors
+
+
+def trial(args, case, depths, separate=False):
+    seconds, results = {1: [], 2: []}, {}
+    jobs = [(z,) for z in depths] if separate else [depths]
+    for r in range(args.repeat):
+        for basis in ((1, 2) if r % 2 == 0 else (2, 1)):
+            elapsed, data, spectra, size = 0., {}, {}, 0
+            for job in jobs:
+                with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
+                    folder = Path(tmp)
+                    text, flags, nr = deck(basis, job, case)
+                    elapsed += solve(args.exe, folder, text)
+                    data.update(read(folder, basis, job, case, flags, nr))
+                    size += sum(f.stat().st_size for f in folder.iterdir() if f.suffix == ".dat")
+                    for z in job:
+                        prefix = "" if len(job) == 1 else f"z{z}_"
+                        for c in "UVWEFGPQ":
+                            spectra[z, c] = (folder / f"{prefix}{c}_green").read_bytes()
+            seconds[basis].append(elapsed)
+            results[basis] = dict(seconds=seconds[basis], median_s=median(seconds[basis]),
+                                  files=len(data), wave_bytes=size,
+                                  spec_bytes=sum(map(len, spectra.values())))
+            if basis == 1:
+                ref, original = data, spectra
+            else:
+                packed, actual = data, spectra
+        if actual != original:
+            raise AssertionError("Spectra changed")
+        errors = compare(ref, packed)
+    print(json.dumps(dict(case=case, depths=depths, separate=separate, stations=nr,
+                          modes=results, speedup=median(seconds[1])/median(seconds[2]),
+                          rel_l2=errors)), flush=True)
+    return ref, packed
+
+
+def check_windows(args):
+    with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
+        folder = Path(tmp)
+        job = (3,)
+        text, flags, nr = deck(2, job, "long")
+        solve(args.exe, folder, text)
+        cold = read(folder, 2, job, "long", flags, nr)
+        if len(cold) != 30 or not any(a.any() for a in cold.values()):
+            raise AssertionError("Expected 30 nonempty waveforms")
+        with tempfile.TemporaryDirectory(dir=args.tmp) as other:
+            reuse = Path(other)
+            solve(args.exe, reuse, deck(2, job, "long", spec_only=True)[0])
+            solve(args.exe, reuse, deck(2, job, "long", reuse=True)[0])
+            read(reuse, 2, job, "long", flags, nr)
+            for f in folder.iterdir():
+                if f.suffix == ".dat" and f.read_bytes() != (reuse / f.name).read_bytes():
+                    raise AssertionError(f.name)
+        for window in ("-1", "8193"):
+            solve(args.exe, folder, text.replace("\n8192\n", f"\n{window}\n"), "Output window")
+        for window in ("1e20", "536870912"):
+            solve(args.exe, folder, text.replace("8192 1", f"{window} 1"), "FFT index range")
+        print(json.dumps(dict(samples=8193, reused=len(cold), invalid_cases=4)), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("exe", type=Path)
+    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--extended", action="store_true", help="Add separate depths and 200-station timings")
+    parser.add_argument("--tmp", type=Path, help="Existing parent for private test directories")
+    args = parser.parse_args()
+    if args.repeat < 1:
+        parser.error("--repeat must be positive")
+    args.exe = args.exe.resolve(strict=True)
+    check_windows(args)
+    check_binary(args, (3,), 1)
+    check_binary(args, DEPTHS, 2)
+    trial(args, "all", (3,))
+    batch = trial(args, "all", DEPTHS)
+    if args.extended:
+        single = trial(args, "all", DEPTHS, separate=True)
+        print(json.dumps(dict(batch_vs_separate={
+            i+1: compare(single[i], batch[i]) for i in range(2)})), flush=True)
+        trial(args, "disp", (3,))
+        trial(args, "stress", (3,))

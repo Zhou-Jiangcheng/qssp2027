@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="280" viewBox="0 0 1024 280" role="img" aria-labelledby="qssp2027-title qssp2027-desc">
+  <title id="qssp2027-title">QSSP2027 · Spherical Earth</title>
+  <desc id="qssp2027-desc">Schematic of the example. One source at 10 km and receivers at 0, 3, 10, 15 km. Depths exaggerated. Rings are illustrative.</desc>
+  <defs>
+    <clipPath id="qssp2027-frame"><rect width="1024" height="280" rx="19"/></clipPath>
+    <clipPath id="qssp2027-layers"><path d="M18 690a656 656 0 0 1 1312 0Z"/></clipPath>
+    <linearGradient id="qssp2027-upper" x2="0" y2="1">
+      <stop stop-color="#c7eeec"/>
+      <stop offset="1" stop-color="#84c8ca"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#qssp2027-frame)" fill="#0e334e" font-family="DejaVu Sans, Arial, sans-serif">
+    <rect width="1024" height="280" fill="#f1f8fc"/>
+    <path d="M18 690a656 656 0 0 1 1312 0Z" fill="url(#qssp2027-upper)" stroke="#228183" stroke-width="2.4"/>
+    <path d="M178 690a496 496 0 0 1 992 0Z" fill="#68b6bc" stroke="#499ca5" stroke-width="1.8"/>
+    <path d="M235 690a439 439 0 0 1 878 0Z" fill="#347788" stroke="#266979" stroke-width="1.8"/>
+    <g clip-path="url(#qssp2027-layers)" fill="none" stroke="#fff">
+      <circle cx="500.48" cy="140.76" r="39" opacity="0.93" stroke-width="3.4"/>
+      <circle cx="500.48" cy="140.76" r="70" opacity="0.82" stroke-width="3.1"/>
+      <circle cx="500.48" cy="140.76" r="112" opacity="0.7" stroke-width="2.8"/>
+      <circle cx="500.48" cy="140.76" r="165" opacity="0.58" stroke-width="2.5"/>
+      <circle cx="500.48" cy="140.76" r="229" opacity="0.47" stroke-width="2.2"/>
+      <circle cx="500.48" cy="140.76" r="304" opacity="0.35" stroke-width="1.9"/>
+    </g>
+    <polygon points="500.48,119.76 506.03,133.11 520.45,134.27 509.47,143.68 512.82,157.75 500.48,150.21 488.14,157.75 491.49,143.68 480.51,134.27 494.93,133.11" stroke-linejoin="round" fill="#e05432" stroke="#fff" stroke-width="2.3"/>
+    <path d="M871.62 64.47L835.47 178.9" stroke-width="2.3" stroke="#066769"/>
+    <text x="889.62" y="49.47" font-size="16" font-weight="bold">Depth (km)</text>
+    <circle cx="871.62" cy="64.47" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="890.62" y="70.47" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">0</text>
+    <circle cx="864.39" cy="87.36" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="883.39" y="93.36" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">3</text>
+    <circle cx="847.52" cy="140.76" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="866.52" y="146.76" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">10</text>
+    <circle cx="835.47" cy="178.9" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="854.47" y="184.9" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">15</text>
+    <rect width="289" height="280" fill="#0d2d45"/>
+    <text x="30" y="68" font-weight="bold" font-size="37" fill="#fff">QSSP<tspan fill="#72dbd2">2027</tspan></text>
+    <text x="32" y="103" fill="#c5deea" font-size="15" font-weight="bold" letter-spacing="1.4">SPHERICAL EARTH</text>
+    <path d="M32 134H254" stroke="#38617a"/>
+    <polygon points="44,165 47.44,173.27 56.36,173.98 49.56,179.81 51.64,188.52 44,183.85 36.36,188.52 38.44,179.81 31.64,173.98 40.56,173.27" fill="#ff8358"/>
+    <circle cx="44" cy="222" r="7" fill="#72dbd2" stroke="#fff" stroke-width="2"/>
+    <g font-size="17" fill="#fff">
+      <text x="69" y="184">Source at 10 km</text>
+      <text x="69" y="228">4 receiver depths</text>
+    </g>
+  </g>
+</svg>
