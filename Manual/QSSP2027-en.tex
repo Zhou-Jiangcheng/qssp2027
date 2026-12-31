@@ -72,7 +72,7 @@
 \noindent\hyperlink{c19}{{\sffamily\bfseries\color{teal}19}\quad Layer gravity and waveform precision}\dotfill\pageref{pg19}\par
 \noindent\hyperlink{cB1}{{\sffamily\bfseries\color{teal}B}\quad Program and equation guide (B1–B2)}\dotfill\pageref{pgB1}\par
 \vfill
-{\footnotesize\color{muted}\sffamily Based on QSSP 2024 by Rongjiang Wang. Stage one revision b5bb299 \hfill 78 equations}
+{\footnotesize\color{muted}\sffamily Based on QSSP 2024 by Rongjiang Wang. \hfill 78 equations}
 \setlength{\parskip}{6pt}
 \sect{A1}{From momentum balance to elastic waves}\label{pgA1}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
@@ -465,13 +465,13 @@ M_{\rm depth}=448B(\ell_u+1),\quad M_{\rm trace}=16(N/2)N_rN_b C,\quad S_{\rm sp
 $C$ counts allocated spectral trace channels. Synthesis runs one depth at a time. Add model, Bessel and transform workspace and a Legendre cache budget near 128 MiB. Above 32 depths spectra reopen for each frequency. Each worker has its own memory.\par
 \sect{15}{Performance and accuracy checks}\label{pg15}
 \normalbody
-These historical Windows mode 1 tests predate the changes in Section 19. Identical compiler options, alternating order and three cold builds give a ratio of medians. Times include startup, spectra and waveform synthesis and exclude Python postprocessing. The spectral window was 252 s at 4 s sampling, 17 frequencies up to 0.0625 Hz, source at 10 km.\par
+These Windows tests used mode 1 before the gravity and output precision changes in Section 19. Identical compiler options, alternating order and three cold builds give a ratio of medians. Times include startup, spectra and waveform synthesis and exclude Python postprocessing. The spectral window was 252 s at 4 s sampling, 17 frequencies up to 0.0625 Hz, source at 10 km.\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 Case                     Reference (s)   New (s)    Ratio
-2024 to b5bb299
+QSSP 2024 vs. single-depth QSSP2027
 24 stations, displacement     1.115       0.796      1.40
 12 stations, disp + stress    1.024       0.847      1.21
-b5bb299 to MULTI, 3 stations
+Separate depths vs. MULTI, 3 stations
 0/3/10/15 km, disp + stress   3.217       0.970      3.32
 24/0/7/20/3/13 km, stress     4.713       1.000      4.71
 3/10/0 km, self-gravity       2.541       0.973      2.61
@@ -480,7 +480,7 @@ The second reference runs the optimized single-depth version repeatedly. Do not 
 \begingroup\begin{equation}
 \delta_2=\frac{\sqrt{\sum_i(y_i-x_i)^2}}{\sqrt{\sum_i x_i^2}},\qquad \delta_\infty=\max_i|y_i-x_i|.
 \end{equation}\endgroup
-Stage one matched at the former E16.8 precision. The table gives maximum per-depth errors against QSSP 2024 from historical higher-precision builds.\par
+The single-depth results matched QSSP 2024 at E16.8 output precision. The table gives maximum per-depth errors against QSSP 2024 from historical higher-precision builds.\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 Receiver set (km)                Displacement       Stress
 0/3/7/10/13/20/24                   2.435e-13     1.524e-13
@@ -488,7 +488,7 @@ Receiver set (km)                Displacement       Stress
 0/50/90, independent subdivision     1.554e-03     1.726e-03
 0/50/90, fixed interfaces            2.310e-14     7.434e-14
 \end{Verbatim}
-In \inlinecode{tests} use \inlinecode{benchmark.py} for 2024 versus stage one, \inlinecode{benchmark\_multi.py} for stage one versus MULTI, and \inlinecode{compare\_full.py} for high-precision builds. Each takes the reference and candidate paths. Check absolute differences for near-zero references.\par
+In \inlinecode{tests}, \inlinecode{benchmark.py} compares single-depth builds and \inlinecode{compare\_full.py} compares high-precision builds. To measure batching alone, pass the same QSSP2027 executable twice to \inlinecode{benchmark\_multi.py}. Results depend on the build and hardware. Check absolute differences for near-zero references.\par
 \sect{16}{Grid sensitivity and operational checks}\label{pg16}
 \normalbody
 \inlinecode{qpsublayer.f} subdivides the model using relative velocity and density changes and wavelength, then inserts the source and all receivers. Material averages and propagation starts can change. In a gradient, the single-depth and common-grid propagators may describe different discrete models.\par
@@ -499,7 +499,7 @@ For a controlled comparison insert all receiver depths in one common model. Inte
 Even on a fixed grid the common decay envelope and harmonic cutoffs may differ. Inspect \inlinecode{cut-off degree} and \inlinecode{start depth}. Increase the decay threshold, maximum degree and spectral window and compare displacement and stress by frequency band. The small example is a regression fixture.\par
 With turning-point filtering the minimum depth must be at least the deepest receiver and the maximum must exceed it. A receiver cannot be at the centre. Standalone depths reference the nominal surface and may be negative in an atmosphere. Python library grids use nonnegative depths.\par
 \subt{Methods and provenance}
-Derived from Rongjiang Wang's QSSP 2024 at \inlinecode{7e67712}. The batching formulas, controls, checks and measurements here describe the local 2027 implementation.\par
+QSSP2027 builds on Rongjiang Wang’s QSSP 2024.\par
 Wang et al. (2017), spherical self-gravitating models, DOI 10.1093/gji/ggx259. Wang and Wang (2007), differential filtering, DOI 10.1111/j.1365-246X.2007.03385.x.\par
 
 \sect{17}{Meridional symmetry and independent traces}\label{pg17}

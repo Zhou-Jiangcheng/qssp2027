@@ -5,17 +5,18 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qssp_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms">
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
-<h2 align="center">QSSP2027 &mdash; Green’s functions and synthetic seismograms<br>for a spherically layered, self-gravitating Earth</h2>
+<h2 align="center">QSSP2027 &mdash; Green’s functions and synthetic seismograms<br />for a spherically layered, self-gravitating Earth</h2>
 
 <p align="center">
-  <a href="Manual/QSSP2027-zh.pdf"><strong>中文手册</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSSP2027-en.pdf"><strong>English manual</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSSP2027-en.md">Derivation and code guide</a> &nbsp;|&nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027.html">Online manual</a> ·
+  <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
+  <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
+  <a href="Manual/QSSP2027-en.md">Derivation and code guide</a>
 </p>
 
 The [four-depth example](InputFile/qssp_multi.inp) computes displacement and stress at the surface and at 3, 10 and 15 km depth. Each depth has its own Green spectra, so you can synthesize new waveforms from compatible spectra without repeating the propagation step.
@@ -183,11 +184,11 @@ The [manual](Manual/QSSP2027-en.md) covers library preparation and restart in se
 
 ## Contact
 
-For QSSP2027, contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). [Rongjiang Wang](mailto:wang@gfz-potsdam.de) developed the original QSSP. For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the Earth model, receiver depths, harmonic limits and whether you reused spectra.
+Report QSSP2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). [Rongjiang Wang](mailto:wang@gfz-potsdam.de) developed the original QSSP. For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the Earth model, receiver depths, harmonic limits and whether you reused spectra.
 
 ## Citation and license
 
-QSSP2027 extends Rongjiang Wang’s QSSP_2024 at revision `7e677124e1fa770f6a2db5484b21e917d8f5770a`. The original copyright and [GNU GPL v3](LICENSE) are retained.
+QSSP2027 extends Rongjiang Wang’s QSSP 2024 at revision [`7e67712`](https://github.com/RongjiangWang/QSSP_2024/commit/7e677124e1fa770f6a2db5484b21e917d8f5770a). The original copyright and [GNU GPL v3](LICENSE) are retained.
 
 - Wang, R. et al. (2017). [Complete synthetic seismograms based on a spherical self-gravitating Earth model](https://doi.org/10.1093/gji/ggx259).
 - Wang, R. & Wang, H. (2007). [A fast converging and anti-aliasing algorithm for Green’s functions in terms of spherical or cylindrical harmonics](https://doi.org/10.1111/j.1365-246X.2007.03385.x).

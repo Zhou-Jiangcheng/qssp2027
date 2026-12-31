@@ -1,4 +1,7 @@
-"""Compare one MULTI solve with independent calls to the first 2027 commit."""
+"""Compare one MULTI solve with separate single-depth calls.
+
+Pass the same QSSP2027 executable twice to measure batching in one build.
+"""
 import argparse
 import json
 import tempfile

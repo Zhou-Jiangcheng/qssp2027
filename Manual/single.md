@@ -1,16 +1,15 @@
 # Single-depth validation / 单接收深度验证
 
-> Historical tests. These results predate the corrected gravity integral and float32 waveform output. See [Section 19](QSSP2027-en.md) for the current formats and solver checks.
+> Historical tests. These results predate the corrected gravity integral and float32 waveform output. See [Section 19](QSSP2027-en.md#19--layer-gravity-and-waveform-precision) for the current formats and solver checks.
 >
-> 本文保留重力积分修正和 float32 波形输出之前的历史对照。当前算法及验证见[手册第 19 节](QSSP2027-zh.md)。
+> 本文保留重力积分修正和 float32 波形输出之前的历史对照。当前算法及验证见[手册第 19 节](QSSP2027-zh.md#19--线性密度层的重力与波形精度)。
 
-Compile the unmodified 2024 sources and the new sources separately with
-GNU Fortran, qpalloc.f first. Both Windows builds used `-O3 -std=legacy
--ffixed-line-length-none -static`. Run from the project root with NumPy
-
-```sh
-python tests/benchmark.py build/qssp2024.exe build/single1.exe --repeat 3
-```
+The two Windows programs were built separately with GNU Fortran and
+`-O3 -std=legacy -ffixed-line-length-none -static`, compiling `qpalloc.f`
+first. The [single-depth benchmark](../tests/benchmark.py) assumes matching
+output precision for its exact comparisons. The current `float32` writer
+can change those comparisons. To measure the effect of batching with a
+single current executable, see the [multi-depth benchmark](multi.md).
 
 The fixture uses the 138 numeric rows from the pygrnwang AK135 tutorial,
 source 10 km, receiver 3 km, 252 s spectral window, 4 s sampling, 0.0625 Hz,
@@ -20,8 +19,8 @@ Each replicate uses an empty output directory and includes native program
 startup, propagation, file I/O and synthesis. Timings exclude preparing
 inputs and reading the comparison arrays. Run order alternates. The 2024
 build makes one spectral call and six synthesis calls, 2027 makes one call.
-One unrelated single-core test could run concurrently. Use these timings
-only as local measurements.
+Concurrent CPU activity may have affected timings. Use these values as
+measurements for this test environment.
 
 | Case / 算例 | 2024 seconds (3 runs) | 2027 seconds (3 runs) | Median ratio | Files |
 |---|---|---|---:|---:|
@@ -50,4 +49,4 @@ completed the example with array bounds checking enabled.
 六个矩张量分量，2027 版一次完成。各物理量分别汇总所有基源、分量、台站和时间样本。
 文本输出精度内误差为零不能证明内部双精度结果逐位相同。不同阈值各测一次，
 此例中均与原版一致，不能据此保证长周期、自重力或其他模型的收敛性。
-新程序沿用默认阈值 24。对真实模型应加长时间窗、提高球谐度并比较阈值后再选定参数。
+当前版本采用默认阈值 24。对真实模型应加长时间窗、提高球谐度并比较阈值后再选定参数。

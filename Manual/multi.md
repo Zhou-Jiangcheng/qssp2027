@@ -1,37 +1,39 @@
 # Batch tests / 多接收深度实测
 
-> Historical tests. These results predate the corrected gravity integral and float32 waveform output. See [Section 19](QSSP2027-en.md) for the current formats and solver checks.
+> Historical tests. These results predate the corrected gravity integral and float32 waveform output. See [Section 19](QSSP2027-en.md#19--layer-gravity-and-waveform-precision) for the current formats and solver checks.
 >
-> 本文保留重力积分修正和 float32 波形输出之前的历史对照。当前算法及验证见[手册第 19 节](QSSP2027-zh.md)。
+> 本文保留重力积分修正和 float32 波形输出之前的历史对照。当前算法及验证见[手册第 19 节](QSSP2027-zh.md#19--线性密度层的重力与波形精度)。
 
-The original 2024 sources are identified in the project README. The first
-2027 revision is `b5bb299d6cfcad5fe4f5832d41638e447e41146d`. For the
-reference, build that revision in a separate checkout. Keep the source
-directory of each version separate because the qpalloc modules differ.
-The Windows release flags were `-O3 -std=legacy -ffixed-line-length-none
--static`. Compile qpalloc.f before the other Fortran files.
+The timing comparison used repeated calls to the optimized single-depth
+solver as its reference. The accuracy comparison used QSSP 2024. For the
+Windows builds, GNU Fortran used `-O3 -std=legacy -ffixed-line-length-none -static`.
+See [single-depth validation](single.md) for the six-moment comparison.
+
+## Measure batching with the current build / 测量当前版本的多深度加速比
+
+Build QSSP2027 and install NumPy. From the repository root on Windows,
+pass the same executable twice to isolate the effect of batching. On Linux
+or WSL use `SourceCode/qssp2027.bin` for both paths.
 
 ```text
-python tests/benchmark.py build/qssp2024.exe build/single1.exe --repeat 3
-python tests/benchmark_multi.py build/single1.exe SourceCode/qssp2027.exe --repeat 3
-python tests/compare_full.py build/high/old.exe build/high/new.exe
+python tests/benchmark_multi.py SourceCode/qssp2027.exe SourceCode/qssp2027.exe --repeat 3
 ```
 
-The first command is documented in [single.md](single.md). The second
-compares repeated **optimized** single-depth calls with one MULTI call.
-The third uses copies of the original 2024 and final 2027 sources with
-only E16.8 replaced by 1X,ES26.17E3 in transfs2t.f. Use normal builds for
-timing. The tests use NumPy and the included tutorial model. They launch
-native binaries in temporary directories and require successful
-completion, matching file sets, finite values and matching time axes.
+The [benchmark](../tests/benchmark_multi.py) runs each depth separately,
+then as a batch, alternating the order across trials. It checks file sets,
+finite values, time axes and spectrum reuse. The results describe your
+build and hardware. The tables below report the historical measurements.
+
+在仓库根目录执行上述命令，两个参数使用同一个可执行文件，分别测量逐深度运行和一次计算全部深度的耗时。下表为历史测量值，当前版本的结果取决于编译设置和硬件。
 
 ## Cold-build wall times / 冷建库实测
 
 Three distances, six moment bases, 17 frequency bins, 32 output samples.
 Gravity uses a 0.012 Hz cutoff and degree 8. Every batch logged 17
 cut-off degrees, independent of receiver count. Timing includes spectral
-and waveform file I/O. Use the ratio of medians, not a product of the
-stage-one and stage-two speedups.
+and waveform file I/O. Speedup is the median time for all separate calls
+divided by the median time for a batch. The single-depth benchmark uses
+a different reference, so the two speedups cannot be multiplied.
 
 | Depths (km) | Outputs | Single times (s) | MULTI times (s) | Speedup | Files |
 |---|---|---|---|---:|---:|
@@ -49,7 +51,10 @@ files covering 11 selectors at four depths were identical. WSL gfortran
 Each depth and physical quantity pools components, six unit moments,
 stations and times. This is the largest of those depth-wise relative
 norms. See Section 15 of the manual. The baseline in this table is the
-**unmodified 2024 algorithm**, using the high-precision output convention.
+**unmodified 2024 algorithm**. For this historical comparison,
+[compare_full.py](../tests/compare_full.py) read outputs from builds with
+`E16.8` replaced by `1X,ES26.17E3` in both versions of `transfs2t.f`.
+The current writer rounds samples to `float32` before formatting.
 
 | Depths (km) | Displacement | Stress |
 |---|---:|---:|
@@ -70,7 +75,7 @@ The free-surface stress was near zero. Absolute differences there were
 below 5e-34 Pa. A path-filter test spanning 25–100 km gave a maximum
 stress difference of 2.38e-10 relative to individual 2027 solutions.
 
-**使用建议。** 计时对照采用第一阶段优化版逐深度运行，高精度对照采用原始
+**使用建议。** 计时对照采用优化后的单深度程序逐深度运行，高精度对照采用原始
 2024 算法。两表基准不同。固定所有接收界面后再用同一模型比较。若要逐深度
 保留原模型的离散方式，可把 Python 参数 `receiver_depth_batch_size` 设为 1。
 海水、梯度层、近源和强共振问题应结合实际频带检查误差。不要用近零信号作分母。

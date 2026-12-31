@@ -5,17 +5,18 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qssp_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms">
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
 <h2 align="center">QSSP2027 &mdash; 球对称自引力地球模型中的格林函数与合成地震图</h2>
 
 <p align="center">
-  <a href="Manual/QSSP2027-zh.pdf"><strong>中文手册</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSSP2027-en.pdf"><strong>English manual</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSSP2027-zh.md">公式推导与源码导读</a> &nbsp;|&nbsp;
-  <a href="README.md">English README</a>
+  <a href="README.md">English</a> · <strong>简体中文</strong><br />
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027.html">在线手册</a> ·
+  <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
+  <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
+  <a href="Manual/QSSP2027-zh.md">公式推导与源码导读</a>
 </p>
 
 用[随附示例](InputFile/qssp_multi.inp)一次计算地表和地下 3、10、15 km 处的位移与应力。程序为各接收深度分别保存格林函数频谱。改变震源机制后，只要频谱与新设置相容，就能直接复用频谱合成波形。
@@ -183,11 +184,11 @@ mkdir check && (
 
 ## 联系方式
 
-有关 QSSP2027 的问题，请联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。QSSP 原作者为 [Rongjiang Wang](mailto:wang@gfz-potsdam.de)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上地球模型、接收深度、球谐截断参数和频谱复用设置。
+有关 QSSP2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。QSSP 原作者为 [Rongjiang Wang](mailto:wang@gfz-potsdam.de)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上地球模型、接收深度、球谐截断参数和频谱复用设置。
 
 ## 引用与许可
 
-QSSP2027 基于 Rongjiang Wang 的 QSSP_2024 开发，基准版本为 `7e677124e1fa770f6a2db5484b21e917d8f5770a`。保留原始版权声明，采用 [GNU GPL v3](LICENSE) 许可证。
+QSSP2027 基于 Rongjiang Wang 的 QSSP 2024 开发，基准版本为 [`7e67712`](https://github.com/RongjiangWang/QSSP_2024/commit/7e677124e1fa770f6a2db5484b21e917d8f5770a)。保留原始版权声明，采用 [GNU GPL v3](LICENSE) 许可证。
 
 - Wang, R. et al. (2017). [Complete synthetic seismograms based on a spherical self-gravitating Earth model](https://doi.org/10.1093/gji/ggx259).
 - Wang, R. & Wang, H. (2007). [A fast converging and anti-aliasing algorithm for Green’s functions in terms of spherical or cylindrical harmonics](https://doi.org/10.1111/j.1365-246X.2007.03385.x).
