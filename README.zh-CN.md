@@ -14,9 +14,10 @@
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br />
   <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027.html">在线手册</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027-derivation.html">数学推导</a> ·
   <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
-  <a href="Manual/QSSP2027-zh.md">公式推导与源码导读</a>
+  <a href="Manual/QSSP2027-zh.md">源码导读（Markdown）</a>
 </p>
 
 用[随附示例](InputFile/qssp_multi.inp)一次计算地表和地下 3、10、15 km 处的位移与应力。程序为各接收深度分别保存格林函数频谱。改变震源机制后，只要频谱与新设置相容，就能直接复用频谱合成波形。

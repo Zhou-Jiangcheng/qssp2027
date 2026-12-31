@@ -14,9 +14,10 @@
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
   <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027.html">Online manual</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027-derivation.html">Mathematical derivation</a> ·
   <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
-  <a href="Manual/QSSP2027-en.md">Derivation and code guide</a>
+  <a href="Manual/QSSP2027-en.md">Code guide (Markdown)</a>
 </p>
 
 The [four-depth example](InputFile/qssp_multi.inp) computes displacement and stress at the surface and at 3, 10 and 15 km depth. Each depth has its own Green spectra, so you can synthesize new waveforms from compatible spectra without repeating the propagation step.

@@ -215,7 +215,7 @@ $\ell=0$ 时没有环型运动。流体不传递剪切牵引，跨流体连通�
 x=(rU,r^2 E,rV,r^2 F,\Phi,rX)^T,\qquad X=\Phi'+(\ell+1)\Phi/r-\gamma U .
 \end{equation}\endgroup
 将泊松方程乘以 $r^2$ 得 $(r^2\Phi')'-L\Phi=(r^2\gamma U)'-r\gamma LV$。代入 $X$ 并展开，得到下式末两行。用上一节的 $U',V'$ 得第一、三行。令 $A=\lambda/K$，$B=\mu(1+2A)$。\par
-径向动量方程的弹性部分含 $(r^2E)'=(\sigma_{\theta\theta}+\sigma_{\phi\phi})+LF$。将水平应力和写为 $2\lambda D+2\mu(2U-LV)/r$。切向方程使用球面二阶导数的散度 $\nabla_S\cdot\nabla_S\nabla_SY=(1-L)\nabla_SY$。加入惯性、背景重力及位势扰动得到第二、四行。\par
+令 $S$ 为水平应力迹的球谐系数。由式 (A13) 得 $(r^2E)'=r(S+LF)-\rho r^2(\omega^2U+b_r)$。将式 (A12) 和 (A14) 代入径向与切向动量方程，得到第二、四行。\par
 \begingroup\small\begin{equation}
 \begin{aligned}r x_1'&=(1-2A)x_1+x_2/K+LAx_3,\\r x_2'&=(4B-4\rho gr-\rho\omega^2r^2)x_1+2Ax_2\\&\quad+L(\rho gr-2B)x_3+Lx_4+\rho r^2[(\ell+1)x_5-x_6],\\r x_3'&=-x_1+2x_3+x_4/\mu,\\r x_4'&=(\rho gr-2B)x_1-Ax_2-x_4-\rho r^2x_5\\&\quad+[2\mu(2L(1-\mu/K)-1)-\rho\omega^2r^2]x_3,\\r x_5'&=\gamma x_1-(\ell+1)x_5+x_6,\\r x_6'&=\gamma[(\ell+1)x_1-Lx_3]+\ell x_6.\end{aligned}
 \end{equation}\endgroup
@@ -310,7 +310,7 @@ I=c\left[\ln\frac{b(1+t_a)}{a(1+t_b)}-\delta\right],\qquad I_{k=0}=c\ln\frac{r_{
 \sect{8}{单位跳量到格林频谱}\label{pg8}
 \normalbody
 引入列选择向量 $e_i$。给球型单位跳量解右乘源列 $b$，给环型解右乘 $d$。令 $s_\ell=(2\ell+1)/(4\pi r_s^2)$，来自球面点源展开与面积元 $r_s^2d\Omega$，并置 $a_s=(\tilde v_{S,s}/\tilde v_{P,s})^2$。\par
-球对称模型中，力投影产生牵引跳量，矩张量的径向导数产生位移跳量，切向导数投影到球面梯度后除以范数 $L$。代入径向本构关系，按 \inlinecode{qpgrnspec.f} 中六个源通道的归一化得到\par
+球对称模型中，力投影产生牵引跳量，矩张量的径向导数产生位移跳量，切向导数投影到球面梯度后除以其范数平方 $L$。代入径向本构关系，按 \inlinecode{qpgrnspec.f} 中六个源通道的归一化得到\par
 \begingroup\small\begin{equation}
 \begin{aligned}b_1&=-s_\ell e_2,\quad d_1=d_2=d_3=0,\\b_2&=s_\ell[e_1/K_s-(4a_s/r_s)e_2+(2a_s/r_s)e_4],\\b_3&=s_\ell[e_1/K_s+(3-4a_s)(e_2-e_4/2)/r_s],\\b_4&=-s_\ell e_4/L,\quad d_4=-s_\ell e_2/L,\\b_5&=s_\ell e_3/(L\mu_s),\quad d_5=s_\ell e_1/(L\mu_s),\\b_6&=-s_\ell e_4/(Lr_s),\quad d_6=s_\ell e_2/(Lr_s).\end{aligned}
 \end{equation}\endgroup

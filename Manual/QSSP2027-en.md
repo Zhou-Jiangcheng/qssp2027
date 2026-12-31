@@ -204,7 +204,7 @@ $$
 
 Multiplication by $r^2$ gives $(r^2\Phi')'-L\Phi=(r^2\gamma U)'-r\gamma LV$. Substitution of $X$ gives the last two rows below. The two kinematic equations give rows one and three. Set $A=\lambda/K$ and $B=\mu(1+2A)$.
 
-The radial elastic balance contains $(r^2E)'=(\sigma_{\theta\theta}+\sigma_{\phi\phi})+LF$. Substitute $2\lambda D+2\mu(2U-LV)/r$ for the horizontal trace. The tangential balance uses $\nabla_S\cdot\nabla_S\nabla_SY=(1-L)\nabla_SY$. Inertia, background gravity and the perturbed potential complete rows two and four.
+Let $S$ be the harmonic coefficient of the horizontal stress trace. Equation (A13) gives $(r^2E)'=r(S+LF)-\rho r^2(\omega^2U+b_r)$. Insert (A12) and (A14) in both momentum equations to obtain rows two and four.
 
 $$
 \begin{aligned}r x_1'&=(1-2A)x_1+x_2/K+LAx_3,\\r x_2'&=(4B-4\rho gr-\rho\omega^2r^2)x_1+2Ax_2\\&\quad+L(\rho gr-2B)x_3+Lx_4+\rho r^2[(\ell+1)x_5-x_6],\\r x_3'&=-x_1+2x_3+x_4/\mu,\\r x_4'&=(\rho gr-2B)x_1-Ax_2-x_4-\rho r^2x_5\\&\quad+[2\mu(2L(1-\mu/K)-1)-\rho\omega^2r^2]x_3,\\r x_5'&=\gamma x_1-(\ell+1)x_5+x_6,\\r x_6'&=\gamma[(\ell+1)x_1-Lx_3]+\ell x_6.\end{aligned}\tag{12}
