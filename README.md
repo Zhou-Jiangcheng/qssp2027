@@ -142,7 +142,11 @@ $$
 
 For small epicentral angles the solver sums the angular derivatives at their original harmonic degree, with the same taper as the displacement. This preserves axial symmetry and gives zero rotation about the vertical axis. Compare the signed ENU components at zero and progressively smaller offsets with a fixed bandwidth. An ideal point source remains singular at its own position.
 
-A finite degree cutoff can produce a jump where direct summation switches to differencing. For profiles that cross this boundary, compare both sides at several degree cutoffs. See [Sections 9–10 of the manual](Manual/QSSP2027-en.md) for the limiting formulas and Section 18 for reusing radial spectra.
+For full wavefields, QSSP2027 estimates truncation error by comparing two spectral cutoffs at each frequency. It uses these estimates to select direct summation, first or second differences, or a combination when their errors are comparable. No fixed distance determines the switch. For point sources at different depths, a Kummer reference that passes a held-out spectral test is summed analytically. Differencing then acts on the residual.
+
+Check `Kummer fits` and `Primary orders (0/1/2)` in the log. Zero fits means the solver used the original spectra. To test convergence, increase the degrees actually computed and compare signed waveforms at fixed distances. A continuous profile can still have large errors close to the source.
+
+On extended meridional profiles, the first station coordinate measures distance along the profile. The horizontal basis follows the profile across 90°. Resynthesize older waveforms from matching radial spectra, including profiles that cross the pole. [The manual](Manual/QSSP2027-en.md) gives the angular kernels in Sections 9–10, the convergence checks in Section 16 and the reuse procedure in Section 18.
 
 ### How many files should a library contain?
 

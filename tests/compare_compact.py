@@ -260,6 +260,114 @@ def check_axis(args):
     print("Axial symmetry and signed near-axis limits verified", flush=True)
 
 
+def check_adaptive_orders(args):
+    """Check both former switches and a scalar series with known cutoffs."""
+    degree = 400
+    arc = 360 / (degree + 3)
+    points = (arc, np.sqrt(180 * arc), .1, 1., 3., 30., 90., 120., 150., 179.)
+    angles = np.array([0., *(p + h for p in points for h in (-1e-8, 1e-8)), 180.])
+    text, flags, nr = deck(1, (3,), "all")
+    rows = text.replace("1 1 60 800", f"1 1 {degree - 1} {degree}").splitlines()
+    first = next(i for i, line in enumerate(rows) if "'R0'" in line)
+    rows[first - 1:first + nr] = [str(len(angles))] + [
+        f"{d:.17g} 0 'R{i}' 0" for i, d in enumerate(angles)]
+    text = "\n".join(rows) + "\n"
+    with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
+        folder = Path(tmp)
+        solve(args.exe, folder, text)
+        data = read(folder, 1, (3,), "all", flags, len(angles))
+        for obs in flags:
+            traces = np.vstack([a for key, a in data.items() if key[0] == obs])
+            left, right = traces[:, 1:-1:2], traces[:, 2:-1:2]
+            norms = np.maximum(np.linalg.norm(left, axis=0), np.linalg.norm(right, axis=0))
+            if np.any(norms == 0) or np.any(np.linalg.norm(left - right, axis=0) > 1e-5 * norms):
+                raise AssertionError(f"Discontinuous {obs} near a summation transition")
+
+        # The extended meridional profile is a rotation of an equatorial
+        # profile. A radial source must retain the same along-path sign.
+        distances = (89.999999, 90, 90.000001, 120, 179.5)
+        stations = [(a, b) for d in distances for a, b in ((d, 0), (0, d))]
+        profile = rows.copy()
+        profile[first - 1:first + len(angles)] = [str(len(stations))] + [
+            f"{a:.17g} {b:.17g} 'R{i}' 0" for i, (a, b) in enumerate(stations)]
+        solve(args.exe, folder, "\n".join(profile).replace("10 0 'green' 1", "10 0 'green' 0"))
+        profiles = read(folder, 1, (3,), "all", flags, len(stations))
+        for obs, north, east in (("disp", "n", "e"), ("stress", "nz", "ez")):
+            a = profiles[obs, 3, "mrr", north][:, ::2]
+            b = profiles[obs, 3, "mrr", east][:, 1::2]
+            if np.any(np.linalg.norm(a - b, axis=0) > 1e-5 * np.linalg.norm(b, axis=0)):
+                raise AssertionError(f"Inconsistent {obs} beyond the pole")
+
+        # A single harmonic near the taper edge distinguishes the three
+        # finite sums. Use polynomial multiplication independent of D_m.
+        header = (folder / "U_green").read_bytes()[:44]
+        assert unpack("=i", header[36:40])[0] == degree
+        nf = unpack("=i", header[24:28])[0]
+        reuse = text.replace("10 0 'green' 1", "10 0 'green' 0")
+        x = np.cos(np.deg2rad(angles))
+        # Isolate displacement so that only U enters the power estimates.
+        for channel, ncol in (("V", 6), ("W", 3)):
+            blank = bytes(16 * ncol * (degree + 1))
+            size = pack("=i", len(blank))
+            record = pack("=iii", 4, degree, 4) + size + blank + size
+            (folder / f"{channel}_green").write_bytes(header + record * nf)
+
+        def taper(upper):
+            start = 4 * upper // 5
+            j = np.arange(degree + 1)
+            phase = np.clip((j - start) / (upper + 1 - start), 0., 1.)
+            return np.where(j <= upper, np.cos(np.pi * phase / 2)**2, 0.)
+
+        for ell in (2, 313, 357, 390):
+            values = np.zeros((6, degree + 1), dtype=np.complex128)
+            values[1:3, ell] = 1
+            size = pack("=i", values.nbytes)
+            block = pack("=iii", 4, degree, 4) + size + values.tobytes() + size
+            (folder / "U_green").write_bytes(header + block * nf)
+            solve(args.exe, folder, reuse, options=("--binary",))
+            y = np.fromfile(folder / "syn_mrr_disp_z.bin", dtype=np.float32)
+            y = y.reshape(len(angles), 32).astype(np.float64)
+            if ell == 2:
+                reference = y[0]
+                assert np.linalg.norm(reference) > 0
+            coef = np.zeros(degree + 1)
+            coef[ell] = 1.
+            terms, errors = [], []
+            for order in range(3):
+                # legmul removes trailing zero coefficients.
+                coef = np.pad(coef, (0, max(0, degree + 1 - coef.size)))
+                upper = degree - 1 - order
+                window = taper(upper)
+                terms.append(np.polynomial.legendre.legval(x, coef[:degree + 1] * window))
+                change = coef[:degree + 1] * (window - taper(9 * upper // 10))
+                errors.append(np.linalg.norm(change / np.sqrt(2 * np.arange(degree + 1) + 1)))
+                coef = np.polynomial.legendre.legmul(coef, [1., -1.])
+            gain = np.array(terms[0])
+            if errors[0] > 0:
+                # Independently solve the constrained quadratic on every
+                # nonempty face of the simplex. Avoid a small-angle inverse.
+                for i in np.flatnonzero(angles > 0.):
+                    e = np.array(errors) / (1 - x[i])**np.arange(3)
+                    if np.min(e[1:]) >= 2 * e[0]:
+                        continue
+                    matrix = np.diag(e**2) + np.outer(e, e)
+                    choices = []
+                    for mask in range(1, 8):
+                        a = np.flatnonzero(mask & (1 << np.arange(3)))
+                        weights = np.zeros(3)
+                        weights[a] = np.linalg.solve(matrix[np.ix_(a, a)], np.ones(a.size))
+                        weights /= weights.sum()
+                        if min(weights) >= 0.:
+                            choices.append((weights @ matrix @ weights, weights))
+                    best = min(choices, key=lambda choice: choice[0])[1]
+                    gain[i] = best @ (np.array(terms)[:, i] / (1 - x[i])**np.arange(3))
+            expected = gain[:, None] * reference
+            error = np.linalg.norm(y - expected, axis=1) / np.linalg.norm(reference)
+            if not np.max(error) < 2e-6:
+                raise AssertionError((ell, np.max(error)))
+            print(f"Degree {ell} adaptive kernel, max normalized L2 {np.max(error):.3g}")
+
+
 def check_windows(args):
     with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
         folder = Path(tmp)
@@ -295,6 +403,7 @@ if __name__ == "__main__":
         parser.error("--repeat must be positive")
     args.exe = args.exe.resolve(strict=True)
     check_axis(args)
+    check_adaptive_orders(args)
     check_windows(args)
     check_binary(args, (3,), 1)
     check_binary(args, DEPTHS, 2)
