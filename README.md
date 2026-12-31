@@ -131,6 +131,19 @@ The optional first line selects the source basis, positive evanescent decay thre
 
 Modes 1 and 2 require one type-1 moment tensor and no forces. They replace the supplied amplitude and tensor components, retaining the source location, origin time and wavelet. For arbitrary source and station coordinates, choose mode 0 or 1.
 
+### Zero epicentral distance
+
+A receiver directly above or below a source has no unique azimuth. At the same latitude and longitude, QSSP2027 uses the northward limit for both the source and receiver frames. Both angles are measured from south toward east.
+
+$$
+\Delta=0,\qquad a=b=\pi,\qquad
+(u_E,u_N,u_U)=(-u_\phi,u_\theta,u_r).
+$$
+
+For small epicentral angles the solver sums the angular derivatives at their original harmonic degree, with the same taper as the displacement. This preserves axial symmetry and gives zero rotation about the vertical axis. Compare the signed ENU components at zero and progressively smaller offsets with a fixed bandwidth. An ideal point source remains singular at its own position.
+
+A finite degree cutoff can produce a jump where direct summation switches to differencing. For profiles that cross this boundary, compare both sides at several degree cutoffs. See [Sections 9–10 of the manual](Manual/QSSP2027-en.md) for the limiting formulas and Section 18 for reusing radial spectra.
+
 ### How many files should a library contain?
 
 The eleven output switches select the quantities in the table, in order. Counts are per observable and receiver depth. Each file contains all stations.

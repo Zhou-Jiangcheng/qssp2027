@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from statistics import median
+from struct import pack, unpack
 from time import perf_counter
 
 import numpy as np
@@ -175,6 +176,90 @@ def trial(args, case, depths, separate=False):
     return ref, packed
 
 
+def check_degree_two(exe, folder, text, nr):
+    """Isolate the angular kernels from the radial propagation and FFT."""
+    # Reuse the frequency grid, replacing spectra only in a private fixture.
+    case = folder / "degree2"
+    case.mkdir()
+    header = (folder / "U_green").read_bytes()[:44]
+    if unpack("=i", header[:4])[0] != 36:
+        raise AssertionError("Expected native four-byte Fortran record markers")
+    nfcut = unpack("=i", header[24:28])[0]
+    for field in "UVWEFGPQ":
+        # With ldegf=4, t_2=1 whereas t_3=1/2. Moving a derivative to
+        # degree 3 before tapering therefore breaks the analytical limit.
+        values = np.zeros((3 if field in "WG" else 6, 5), dtype=np.complex128)
+        if field == "U":
+            values[1:3, 2] = 1  # unit Mrr radial reference
+        if field == "V":
+            values[4:6, 2] = 1  # m=1 and m=2 horizontal kernels
+        size = pack("=i", values.nbytes)
+        block = pack("=iii", 4, 4, 4) + size + values.tobytes() + size
+        (case / f"{field}_green").write_bytes(header + block * nfcut)
+    solve(exe, case, text.replace("10 0 'green' 1", "10 0 'green' 0"), options=("--binary",))
+
+    def axial(name):
+        raw = np.fromfile(case / f"syn_{name}.bin", dtype=np.float32)
+        return raw.reshape(nr, 32)[0].astype(np.float64)
+
+    # P'_2(1)=P''_2(1)=3. The off-diagonal source carries no extra 1/2.
+    reference = axial("mrr_disp_z")
+    if not np.any(reference):
+        raise AssertionError("Empty degree-two reference")
+    radius = (6371 - 3) * 1000
+    for name, scale, factor in (("mrt_disp_n", 1, -3), ("mrp_disp_e", 1, 3),
+                                ("mtp_strain_en", radius, -6), ("mtp_rota_z", radius, 0)):
+        error = np.linalg.norm(scale * axial(name) - factor * reference)
+        if not error < 1e-6 * np.linalg.norm(reference):
+            raise AssertionError(f"Incorrect axial coefficient for {name}")
+    print("Degree-two analytical coefficients verified", flush=True)
+
+
+def check_axis(args):
+    """Check a signed axial limit independently of the compact reconstruction."""
+    offsets = ((0, 0), (1e-8, 0), (-1e-8, 0), (0, 1e-8), (0, -1e-8), (1e-5, 0))
+    text, flags, nr = deck(1, (3,), "all")
+    rows = text.splitlines()
+    first = next(i for i, line in enumerate(rows) if "'R0'" in line)
+    rows[first - 1:first + nr] = [str(len(offsets))] + [
+        f"{lat:.17g} {lon:.17g} 'R{i}' 0" for i, (lat, lon) in enumerate(offsets)
+    ]
+    with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
+        folder = Path(tmp)
+        text = "\n".join(rows) + "\n"
+        solve(args.exe, folder, text)
+        data = read(folder, 1, (3,), "all", flags, len(offsets))
+        check_degree_two(args.exe, folder, text, len(offsets))
+
+    def agree(a, b):
+        scale = np.linalg.norm(b)
+        if not scale or np.linalg.norm(a - b) > 1e-5 * scale:
+            raise AssertionError("Inconsistent zero-distance response")
+
+    for obs, north, east, sign in (
+        ("disp", "n", "e", -1), ("stress", "nz", "ez", -1),
+        ("strain", "nz", "ez", -1), ("gravitation", "n", "e", -1),
+        ("rota", "e", "n", 1),
+    ):
+        a = data[obs, 3, "mrt", north]
+        b = data[obs, 3, "mrp", east]
+        agree(a[:, 0], sign * b[:, 0])
+        for i in range(1, len(offsets)):
+            agree(a[:, i], a[:, 0])
+            agree(b[:, i], b[:, 0])
+    # At the axis a horizontal deviatoric moment has no vertical spin.
+    if np.any(data["rota", 3, "mtp", "z"][:, 0]):
+        raise AssertionError("Spurious axial rotation")
+    agree(data["stress", 3, "mtp", "en"][:, 0],
+          data["stress", 3, "mtt", "ee"][:, 0] - data["stress", 3, "mpp", "ee"][:, 0])
+    # A small nonzero northward offset must not collapse to the axis.
+    vertical = data["disp", 3, "mrt", "z"]
+    if np.any(vertical[:, 0]) or not np.any(vertical[:, 1]):
+        raise AssertionError("Lost sub-centimetre epicentral distance")
+    agree(vertical[:, 1], -vertical[:, 2])
+    print("Axial symmetry and signed near-axis limits verified", flush=True)
+
+
 def check_windows(args):
     with tempfile.TemporaryDirectory(dir=args.tmp) as tmp:
         folder = Path(tmp)
@@ -209,6 +294,7 @@ if __name__ == "__main__":
     if args.repeat < 1:
         parser.error("--repeat must be positive")
     args.exe = args.exe.resolve(strict=True)
+    check_axis(args)
     check_windows(args)
     check_binary(args, (3,), 1)
     check_binary(args, DEPTHS, 2)

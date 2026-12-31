@@ -317,7 +317,7 @@ Here $K_s=\rho_s\tilde v_{P,s}^2$ and $\mu_s=\rho_s\tilde v_{S,s}^2$. Channels a
 \end{equation}\endgroup
 Set the overlying density to zero at the outer boundary. Eight sequential binary files store U, V, W, E, F, G, P and Q. W and G have three columns each, the rest six each, for 42 double-complex values per frequency and degree.\par
 \sect{9}{Six unit sources and harmonic sums}\label{pg9}
-\normalbody
+\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 Use radial, south and east as $r,\theta,\phi$ at the source. Azimuth $a$ runs from south toward east. Project the symmetric moment tensor $M$ and single force $F$ onto the angular orders.\par
 \begingroup\begin{equation}
 e=\operatorname{tr}(M)/3,\quad c=M_{rr}-e,\quad d=(M_{\theta\theta}-M_{\phi\phi})/2,\quad h=M_{\theta\phi}.
@@ -334,8 +334,18 @@ H_m^m=(2m-1)!!,\quad H_{m+1}^m=(2m+1)xH_m^m,\quad H_\ell^m=\frac{(2\ell-1)xH_{\e
  u_r(\Delta)=\sum_{\ell}\sum_{i=1}^6 w_i U_{\ell i}\,H_\ell^{m_i}(x)\sin^{m_i}\Delta .
 \end{equation}\endgroup
 The last expression is the untapered radial sum. Tangential terms use angular derivatives and the transverse gradient of the same harmonics. A source–station polynomial depends on geometry alone, so all frequencies and basis sources can reuse it.\par
+\subt{Small epicentral angles}
+For latitudes $\varphi_s,\varphi_r$ and longitude difference $q=\lambda_r-\lambda_s$, \inlinecode{disazi.f} projects the receiver unit radius onto the north, east and radial axes at the source. The identity $1-\cos q=2\sin^2(q/2)$ gives\par
+\begingroup\small\begin{equation*}
+\begin{aligned}N&=\sin(\varphi_r-\varphi_s)+2\sin\varphi_s\cos\varphi_r\sin^2(q/2),\\ E&=\cos\varphi_r\sin q,\qquad C=\sin\varphi_s\sin\varphi_r+\cos\varphi_s\cos\varphi_r\cos q,\\ \Delta&=\operatorname{atan2}\!\left(\sqrt{N^2+E^2},C\right).\end{aligned}\tag{37a}
+\end{equation*}\endgroup
+The projections retain the small angle even when $C$ rounds to one. Set $s=\sin\Delta$, $L=\ell(\ell+1)$, $A=P_\ell'(x)$, $B=P_\ell''(x)$ and $Y_m=s^m H_\ell^m(x)$. Differentiating the Legendre equation gives $s^2 B'=4xB-(L-2)A$. Thus\par
+\begingroup\small\begin{equation*}
+\begin{aligned}Y_1&=sA,&\quad\partial_\Delta Y_1&=xA-s^2B,\\ Y_2&=s^2B,&\quad s^{-1}\partial_\Delta Y_2&=(L-2)A-2xB,\\ A(1)&=L/2,&\quad B(1)&=L(L-2)/8.\end{aligned}\tag{37b}
+\end{equation*}\endgroup
+Here $A(1),B(1)$ follow by setting $x=1$ in the Legendre equation and its derivative. Evaluate the combined expressions at the axis without dividing by $s$.\par
 \sect{10}{Spatial filtering and stress recovery}\label{pg10}
-\normalbody
+\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 For $S=\sum a_\ell P_\ell^m(x)$ of fixed order $m$, expand $xP_\ell^m$ in adjacent degrees and reindex. Multiplication by $1-x$ is one coefficient difference.\par
 \begingroup\begin{equation}
 (\mathcal D_m a)_\ell=a_\ell-\frac{\ell+m+1}{2\ell+3}a_{\ell+1}-\frac{\ell-m}{2\ell-1}a_{\ell-1}.
@@ -343,7 +353,7 @@ For $S=\sum a_\ell P_\ell^m(x)$ of fixed order $m$, expand $xP_\ell^m$ in adjace
 \begingroup\begin{equation}
 S_d(x)=\frac{\sum_\ell t_\ell(\mathcal D_m^d a)_\ell P_\ell^m(x)}{[2\sin^2(\Delta/2)]^d},\qquad d\in\{0,1,2\}.
 \end{equation}\endgroup
-This recovers the original sum when boundary terms are consistent and no truncation taper is applied. Distance sets the difference order, with no differencing near zero separation. \inlinecode{taper.f} supplies sine-squared and cosine-squared edges $t_\ell$. Angular derivative terms are grouped by order before differencing.\par
+Consistent boundary terms and no taper recover the original sum. Let $\delta z$ be the depth mismatch between the source and its nearest Green spectrum. For $\Delta\le 2\pi/(\ell_{\rm cut}+3)+\delta z/r_j$, \inlinecode{qpwvint.f} sets $d=0$ and skips division. It applies the same edge weight $t_\ell$ from \inlinecode{taper.f} to each spectrum and its angular derivatives at degree $\ell$. Tapering after a degree shift would give different weights. For $d>0$ the solver retains the adjacent-degree differences.\par
 Let $D_{ij}=(\nabla{\bf u})_{ij}$ with displacement by row and derivative by column. Differentiate the spherical basis as well as its coefficients and use the traction identities of Section 2 for radial derivatives.\par
 \begingroup\footnotesize\begin{equation}
 D=\begin{pmatrix}u_{r,r}&(u_{r,\theta}-u_\theta)/r&(u_{r,\phi}/\sin\theta-u_\phi)/r\\u_{\theta,r}&(u_{\theta,\theta}+u_r)/r&(u_{\theta,\phi}/\sin\theta-u_\phi\cot\theta)/r\\u_{\phi,r}&u_{\phi,\theta}/r&(u_{\phi,\phi}/\sin\theta+u_r+u_\theta\cot\theta)/r\end{pmatrix}.
@@ -356,6 +366,16 @@ Let $b$ denote the propagation angle computed from the back azimuth. Reorder to 
 R_b=\begin{pmatrix}\sin b&\cos b&0\\-\cos b&\sin b&0\\0&0&1\end{pmatrix},\quad u_{\rm ENU}=R_bu,\quad \sigma_{\rm ENU}=R_b\sigma R_b^T .
 \end{equation}\endgroup
 The six components are ee, en, ez, nn, nz, zz. Stress is in Pa. Shear strain is tensorial. Material properties come from the top of the receiver layer, on the deeper side of a material discontinuity.\par
+\subt{A common frame at zero distance}
+Near the axis $a=\operatorname{atan2}(E,-N)$ and $b=\operatorname{atan2}(-E',N')$ with primed projections from receiver to source. At $\Delta=0$ the azimuth is undefined. At equal longitudes both full and compact bases use the northward limit at each end.\par
+\begingroup\small\begin{equation*}
+a=b=\pi,\qquad (u_E,u_N,u_U)=(-u_\phi,u_\theta,u_r).\tag{42a}
+\end{equation*}\endgroup
+At either pole, different longitudes imply a relative frame rotation. Reversing one frame reverses horizontal vectors and $EU,NU$ shears. From (37b) and (40), the horizontal displacement and gradient kernels on the axis, before weighting, are\par
+\begingroup\small\begin{equation*}
+\begin{aligned}m=1:\quad &U_T=(V+W)A(1),\quad U_P=-U_T,\\ m=2:\quad &D_{\theta\theta}=-D_{\phi\phi}=D_{\theta\phi}=D_{\phi\theta}=\frac{2(V-W)B(1)}{r_j}.\end{aligned}\tag{42b}
+\end{equation*}\endgroup
+Use $w_4,w_5$ for $U_T$, $w_7,w_8$ for $U_P$, $w_6$ for the diagonal pair and $w_9$ for the shears. Thus $\Omega_Z=0$. A finite sum at coincident points does not remove the point-source singularity.\par
 \sect{11}{Wavelets, gravity and inverse transform}\label{pg11}
 \normalbody
 Set $s=\mathrm i\omega$ and $x=(f+\mathrm i f_i)\tau$. Integrate $w(t)=2\sin^2(\pi t/\tau)/\tau$ over $[0,\tau]$. Expanding the cosine into two exponentials and combining the three denominators gives \inlinecode{swavelet.f}.\par
@@ -551,6 +571,9 @@ assert s.shape == (2, 6, 32)
 \end{Verbatim}
 \inlinecode{seek\_raw\_qssp2027} restores only structural zeros. Missing independent records still raise errors. Displacement, velocity and acceleration each use their own native traces. Interpolation, filters and P alignment keep their original conventions. Legacy azimuth arithmetic can leave small residuals on symmetry zeros.\par
 Unmarked libraries retain the full reader. Select \inlinecode{basis\_mode="full"} or flag 1 to write all channels. A mode change with \inlinecode{cal\_spec=False} reuses matching spectra and rewrites the traces. Use separate roots to keep both outputs.\par
+\subt{Checking zero distance}
+At different source and receiver depths, compare signed traces at zero and decreasing northward offsets in the same frame. Keep spectral limits fixed. Check horizontal motion, vertical shear and rotation about the vertical axis.\par
+pygrnwang writes station coordinates with up to 17 significant digits to preserve small offsets. The waveform signature includes the angular synthesis version. With \inlinecode{check\_finished=True}, a build replaces traces carrying the old signature. If radial spectra still match, use \inlinecode{cal\_spec=False} to reuse them. Otherwise recompute the spectra. Reading existing files alone leaves their values unchanged.\par
 \sect{19}{Layer gravity and waveform precision}\label{pg19}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 Let $b$ be the inner radius of a sublayer, $r>b$ a Runge–Kutta sampling radius or the outer boundary, and $\rho_b=\rho(b)$. For solids and liquids in the linear-density region,\par
