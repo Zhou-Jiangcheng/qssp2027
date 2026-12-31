@@ -332,7 +332,7 @@ $$
 I=c\left[\ln\frac{b(1+t_a)}{a(1+t_b)}-\delta\right],\qquad I_{k=0}=c\ln\frac{r_{\rm hi}}{r_{\rm lo}} .\tag{30}
 $$
 
-Stop when integrated attenuation exceeds $A_*$. The nominal attenuation factor $e^{-A_*}$ with default $A_*=24$ does not bound time-series error. Atmospheric buoyancy retains its original estimate.
+Stop when integrated attenuation exceeds $A_{\ast}$. The nominal attenuation factor $e^{-A_{\ast}}$ with default $A_{\ast}=24$ does not bound time-series error. Atmospheric buoyancy retains its original estimate.
 
 Extend the common interval beyond the shallowest and deepest receivers and include the source. Restrict SH to connected solids. With positive slowness and degree inputs and zero tolerance, use the largest low-frequency starting degree $\ell_0$ over all depths in the original rule.
 
@@ -375,7 +375,7 @@ H_j=\begin{cases}
 \end{cases}\qquad H=\max_j H_j .\tag{31d}
 $$
 
-The value 2500 limits only the initial low-frequency estimate. A positive `min_harmonic` instead sets the end of the original search. Starting at 12, test $c\,a_j>A_*$ through the supplied degree. If none pass, use one degree above the input, or 12 if the input is below 12. Thus this parameter is a search limit. The final cutoff may lie on either side of it.
+The value 2500 limits only the initial low-frequency estimate. A positive `min_harmonic` instead sets the end of the original search. Starting at 12, test $c\,a_j>A_{\ast}$ through the supplied degree. If none pass, use one degree above the input, or 12 if the input is below 12. Thus this parameter is a search limit. The final cutoff may lie on either side of it.
 
 ### Measuring the change between two cutoffs
 
@@ -679,7 +679,7 @@ $$
 
 Columns 1 and 4 in (32) represent forces. A moment adds one spatial derivative, hence one power of degree. Taking a gradient also contributes one power. The horizontal potentials $V,W$ acquire their angular derivative in synthesis. The table allows for that factor before fitting.
 
-For each inverse power use the Laplace integral below, obtained by substituting $u=t y_\ell$ into the gamma integral. Apply eight-point Gauss–Legendre quadrature on 25 panels with endpoints $t_0^*=0$ and $t_j^*=64\cdot2^{j-25}$ for $1\le j\le 25$. Write $t_i,\omega_i$ for the nodes and weights.
+For each inverse power use the Laplace integral below, obtained by substituting $u=t y_\ell$ into the gamma integral. Apply eight-point Gauss–Legendre quadrature on 25 panels with endpoints $t_0^{\ast}=0$ and $t_j^{\ast}=64\cdot2^{j-25}$ for $1\le j\le 25$. Write $t_i,\omega_i$ for the nodes and weights.
 
 $$
 \begin{aligned}
@@ -700,9 +700,9 @@ R_m(x)=\lim_{\rho\uparrow1}\sum_{p=0}^{p_*} c_p
 +\sum_i d_i F_m(z_i,x).\tag{39h5}
 $$
 
-The first sum is empty for $p_*<0$. Use the same quadrature in subtraction and restoration. This bounds the reference at low degree even when the integral approximation there is poor. The residual retains the computed low degrees. Angular derivatives follow from (39f)–(39g).
+The first sum is empty for $p_{\ast}<0$. Use the same quadrature in subtraction and restoration. This bounds the reference at low degree even when the integral approximation there is poor. The residual retains the computed low degrees. Angular derivatives follow from (39f)–(39g).
 
-For the equal-depth fit, sample every $1+\lfloor L/512\rfloor$ degrees from $\lfloor0.60L\rfloor$ through $L$. Divide each spectrum by $\beta_{\ell m}$. Fit through $\lfloor0.85L\rfloor$ and withhold the remaining sampled degrees. Use twice-orthogonalized QR, starting at $p_*$ and adding successively lower powers down to $-3$. Apply (39h) to these scaled samples. A replacement must reduce the squared error below one quarter of the previously accepted value. Stop if the new column has norm at most $10^{-12}$ after projection or if the accepted squared relative error falls below $10^{-20}$. An empty or negligible test signal, or failure of all candidate fits, leaves the original spectrum in the sum.
+For the equal-depth fit, sample every $1+\lfloor L/512\rfloor$ degrees from $\lfloor0.60L\rfloor$ through $L$. Divide each spectrum by $\beta_{\ell m}$. Fit through $\lfloor0.85L\rfloor$ and withhold the remaining sampled degrees. Use twice-orthogonalized QR, starting at $p_{\ast}$ and adding successively lower powers down to $-3$. Apply (39h) to these scaled samples. A replacement must reduce the squared error below one quarter of the previously accepted value. Stop if the new column has norm at most $10^{-12}$ after projection or if the accepted squared relative error falls below $10^{-20}$. An empty or negligible test signal, or failure of all candidate fits, leaves the original spectrum in the sum.
 
 ### Adaptive choice of difference order
 
@@ -718,7 +718,7 @@ $$
 \eta_d=\max\!\left(\eta_*,\sqrt{\sum_{a\in\mathcal C}\frac{\|(t_d-t_d^\prime)\mathcal D_m^d e\|_{m,h}^{\,2}}{\|e\|_{m,h}^{\,2}}}\right),\qquad \eta_*=64\,\epsilon_{64}.\tag{39j}
 $$
 
-For full waves with $L\ge12$ the outer window $t_d$ ends at $M_d=L-1-d$ and the inner window $t_d^\prime$ at $\lfloor0.9M_d\rfloor$. Each tapers above four fifths of its endpoint, rounded down, with the same lower edge. The unwindowed denominator uses $m$ through $M_0=L-1$. Use only $d=0$ for an explicit slowness band, $L<12$, or $\eta_0=\eta_*$.
+For full waves with $L\ge12$ the outer window $t_d$ ends at $M_d=L-1-d$ and the inner window $t_d^\prime$ at $\lfloor0.9M_d\rfloor$. Each tapers above four fifths of its endpoint, rounded down, with the same lower edge. The unwindowed denominator uses $m$ through $M_0=L-1$. Use only $d=0$ for an explicit slowness band, $L<12$, or $\eta_0=\eta_{\ast}$.
 
 For $q>0$, model independent errors and a common bias using the same scale $E_d$. Minimizing the following conservative proxy selects nonnegative weights. It does not guarantee an error bound.
 
@@ -802,7 +802,7 @@ $$
 v_n=\Delta f\,e^{-2\pi f_i n\Delta t}\operatorname{Re}\sum_{k=0}^{N-1}\tilde A_k\,e^{2\pi\mathrm i kn/N}.\tag{46}
 $$
 
-Linear interpolation at $(j+1)d$ with end clamping gives $v_j^*$. Starting at output row $j=0$, the modes integrate, emit directly or backward difference.
+Linear interpolation at $(j+1)d$ with end clamping gives $v_j^{\ast}$. Starting at output row $j=0$, the modes integrate, emit directly or backward difference.
 
 $$
 u_j=d\sum_{h=0}^{j-1}v_h^*,\qquad \dot u_j=v_j^*,\qquad \ddot u_j=(v_j^*-v_{j-1}^*)/d,\quad v_{-1}^*=v_0^* .\tag{47}
@@ -812,14 +812,21 @@ Time reduction is already in the phase. Native time labels begin at the earliest
 
 ## 12  Standalone build and input
 
-Run from the repository root with GNU Make and gfortran on PATH. Alternatively compile `qpalloc.f` first with `-O3 -std=legacy -ffixed-line-length-none`, then compile and link the other fixed-form sources. The executable reads a file name on standard input. Python is optional.
+Start in the QSSP2027 repository root with GNU Make and gfortran. In a pygrnwang checkout, replace `SourceCode` and `InputFile` with `fortran_src_codes/qssp2027_src`. The solver reads the input path from standard input. Choose one platform below.
 
-```text
-make -C SourceCode
+```powershell
 # Windows PowerShell
-'InputFile/qssp_multi.inp' | .\SourceCode\qssp2027.exe
-# Linux
-echo InputFile/qssp_multi.inp | ./SourceCode/qssp2027.bin
+make -C SourceCode
+New-Item -ItemType Directory -Path .\run -ErrorAction Stop
+Set-Location -LiteralPath .\run
+'../InputFile/qssp_multi.inp' | & '..\SourceCode\qssp2027.exe'
+```
+
+```bash
+# Linux or WSL
+make -C SourceCode
+mkdir run && cd run &&
+  echo ../InputFile/qssp_multi.inp | ../SourceCode/qssp2027.bin
 ```
 
 `InputFile/qssp2027.inp` is a single-depth example. An untagged 2024 input keeps its scalar depth, original quadrature and threshold of 24. The multi-depth example begins with the following records.
@@ -833,11 +840,11 @@ MULTI 4
 15 'z15_' 'z15_'
 ```
 
-The fields specify the basis, decay threshold and integration switch. Flag 1 writes all six bases and flag 2 uses meridional symmetry (Section 17). Both require one type-1 tensor and no forces. It replaces magnitude and tensor entries while preserving geometry, origin and wavelet. Switch zero keeps the supplied source model, including composite sources.
+The fields specify the basis, decay threshold and integration switch. Flag 1 writes all six bases and flag 2 uses meridional symmetry (Section 17). Both require one type-1 tensor and no forces. Both replace the supplied amplitude and tensor components, retaining location, origin time and wavelet. Switch zero keeps the supplied source model, including composite sources.
 
 Each receiver row gives depth in km, spectrum prefix and output prefix. Keep depths and both sets of prefixes distinct. Input order is arbitrary. Create directories first and include the final separator for directory prefixes. Paths resolve from the working directory. Retain both old path fields as placeholders. The remaining 2024 records keep their order.
 
-Run the example in a fresh directory. Four depths produce 32 spectra and 216 traces, including `z03_U_green` and `z03_mrr_stress_ee.dat`. Zero stations write spectra only. To reuse spectra change the final calculation flag on each source-depth record from 1 to 0.
+The four depths produce 32 spectra and 216 waveform files in the default text mode, including `z03_U_green` and `z03_mrr_stress_ee.dat`. Append `--binary` to the executable to write headerless float32 amplitudes in station order. For example, `z03_mrr_disp_z.bin` has 3 stations with 32 contiguous samples each. Spectra are unchanged. Zero stations write spectra only. To reuse spectra change the final calculation flag on each source-depth record from 1 to 0.
 
 ### Setting automatic controls
 
@@ -1102,7 +1109,7 @@ $$
 
 `tests/test_linear_gravity.f90` recovers gravity from entries of the three matrices. Across 24 radii with increasing, decreasing or constant density, including a one-metre shell and a central layer, the maximum relative error against a quadruple-precision polynomial integral is $9.83\times10^{-16}$ or less.
 
-Waveform output. The solver and inverse transform retain double precision. The eight unformatted Green spectra store complex numbers with two 64-bit parts. `transfs2t.f` rounds times and amplitudes once to float32 and writes nine significant digits (`ES15.8E2`). Read the whitespace-separated columns as float32. Library waveforms, returned bases and synthesized traces use float32. Use sample indices when rounded times cease to distinguish adjacent samples.
+Waveform output. The solver and inverse transform retain double precision. The eight unformatted Green spectra store complex numbers with two 64-bit parts. In text mode `transfs2t.f` writes float32 times and amplitudes with nine significant digits (`ES15.8E2`). Read the columns as float32. Binary files contain only float32 amplitudes. Library waveforms, returned bases and synthesized traces use float32. Use sample indices when rounded times cease to distinguish adjacent samples.
 
 Rebuild both spectra and waveforms from pre-correction runs. Use a fresh root and `cal_spec=True` for the first Python build. A matching file size alone cannot certify the gravity calculation.
 
@@ -1130,10 +1137,10 @@ Depth selection and synthesis. `qpselectdepth.f` selects the receiver layer, fil
 
 In `qpwvint.f`, `direct_angular` uses (37b) for $d=0$, while `diff_angular` evaluates shifted coefficients for $d=1,2$. Before angular shifts, `prepare_reference` and `fit_reference` subtract accepted reference terms from the primitive spectra using (39b) and (39h). The difference recurrences still act on the angular coefficients, including the derivative shifts. The routines `assess_tail` and `tail_power` evaluate (39i)–(39j). For each source and receiver pair `choose_orders` applies (39k)–(39m) and `restore_reference` adds the analytic kernels (39c)–(39g).
 
-At equal radii, `qp_plane_basis`, `qp_plane_fit` and `qp_plane_subtract` in `qpalloc.f` construct (39h3)–(39h4), check it on withheld degrees and form the residual. `restore_reference` in `qpwvint.f` evaluates (39h5) and its angular derivatives. The two-pass path isolates exact coincidence. `qp_hankel_psv` in `qpstart6a.f` and the SH branch in `qpstart2t.f` evaluate Hankel ratios only for radiation boundaries that need them. They cache the computed degree range per layer and wave type until the next trial or frequency.
+At equal radii, `qp_plane_basis`, `qp_plane_fit` and `qp_plane_subtract` in `qpalloc.f` construct (39h3)–(39h4), check it on withheld degrees and form the residual. In `qpwvint.f`, `restore_reference` and `restore_inverse` sum the nonnegative and negative powers in (39h5). `project_reference` applies angular derivatives. Coincident pairs are evaluated separately. `qp_hankel_psv` in `qpstart6a.f` and the SH branch in `qpstart2t.f` evaluate Hankel ratios only for radiation boundaries that need them. They cache the computed degree range per layer and wave type until the next trial or frequency.
 
 Compact basis. In `qpgetinp.f` the basis modes 0, 1 and 2 set `nbasis` to 1, 6 and 4 respectively. Mode 2 sets `compact_basis` and requires the reference geometry in Section 17. Reflection symmetry in (52)–(55) lets `qpwvint.f` store odd components of tp and rp in slots 2 and 3 respectively. In `qpfftinv.f` the routine `emit` selects the slot for each of the six RTP labels and skips symmetry zeros. The source spectra are unchanged.
 
-Time series. `swavelet.f` and `brunewvlet.f` supply the source functions in and after (43). `qpwvint.f` applies the finite-disk coefficients (44) during synthesis. `qpfftinv.f` forms the gravimeter response and applies the selected filters. `transfs2t.f` applies the reduction-time phase, calls `four1w.f`, interpolates and writes text traces with the selected integration or differencing. See (45)–(47).
+Time series. `swavelet.f` and `brunewvlet.f` supply the source functions in and after (43). `qpwvint.f` applies the finite-disk coefficients (44) during synthesis. `qpfftinv.f` forms the gravimeter response and applies the selected filters. `transfs2t.f` applies the reduction-time phase, calls `four1w.f`, interpolates and writes text or binary traces with the selected integration or differencing. See (45)–(47).
 
-Python interface. `create_qssp2027.py` writes inputs and checks and converts waveforms. `_qssp2027.py` selects independent traces and changes basis. `read_qssp2027.py` locates binary records using (48) and synthesizes a moment tensor using (54) and (55). Equation (56) estimates waveform storage and (50) defines the comparison errors. Standalone Fortran runs do not require the Python conversion.
+Python interface. `create_qssp2027.py` writes inputs, validates traces and places them in the library. `_qssp2027.py` selects independent traces and changes basis. `read_qssp2027.py` locates binary records using (48) and synthesizes a moment tensor using (54) and (55). Equation (56) estimates waveform storage and (50) defines the comparison errors. Standalone runs need no Python.

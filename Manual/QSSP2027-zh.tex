@@ -636,13 +636,19 @@ u_j=d\sum_{h=0}^{j-1}v_h^*,\qquad \dot u_j=v_j^*,\qquad \ddot u_j=(v_j^*-v_{j-1}
 \inlinecode{time\_reduction} 已进频域相位。原生时间列从最早起震时刻开始，Python 读取器按折合时间解释，不应再重复平移。\par
 \sect{12}{独立编译和输入文件}\label{pg12}
 \normalbody
-在仓库根目录执行下列命令。GNU Make 应能找到 gfortran。也可以使用 \inlinecode{-O3 -std=legacy -ffixed-line-length-none} 先编译 \inlinecode{qpalloc.f}，再编译其余固定格式源并链接。程序从标准输入读取文件名，无需安装 Python。\par
+在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwang 仓库运行，将 \inlinecode{SourceCode} 和 \inlinecode{InputFile} 都换成 \inlinecode{fortran\_src\_codes/qssp2027\_src}。程序从标准输入读取文件路径。按平台选择下列命令。\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
-make -C SourceCode
 # Windows PowerShell
-'InputFile/qssp_multi.inp' | .\SourceCode\qssp2027.exe
-# Linux
-echo InputFile/qssp_multi.inp | ./SourceCode/qssp2027.bin
+make -C SourceCode
+New-Item -ItemType Directory -Path .\run -ErrorAction Stop
+Set-Location -LiteralPath .\run
+'../InputFile/qssp_multi.inp' | & '..\SourceCode\qssp2027.exe'
+\end{Verbatim}
+\begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
+# Linux or WSL
+make -C SourceCode
+mkdir run && cd run &&
+  echo ../InputFile/qssp_multi.inp | ../SourceCode/qssp2027.bin
 \end{Verbatim}
 \inlinecode{InputFile/qssp2027.inp} 为单深度示例。原版 2024 文件可保留标量深度和全部原有字段，此时用旧积分，阈值为 24。多深度示例的前几行如下。\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
@@ -655,7 +661,7 @@ MULTI 4
 \end{Verbatim}
 首行依次指定基源模式、衰减阈值和解析积分开关。模式 1 输出完整六基源，模式 2 压缩子午线基源，详见第 17 节。两者均要求一个类型 1 的矩张量源且无单力源。其矩张量数值和幅值会被替换，位置、时移和时间函数保留。首个开关为 0 时保留实际震源，包括原有组合源。\par
 接收行按深度、频谱前缀和输出前缀排列。三者在各行间分别唯一，顺序任意。程序不创建目录。用目录前缀时请保留末尾分隔符。路径相对运行目录解析。保留原频谱目录和输出文件名前缀字段作占位。其余参数与 2024 顺序一致。\par
-在新目录运行示例，四个深度共写出 32 份频谱和 216 份时间序列，例如 \inlinecode{z03\_U\_green} 和 \inlinecode{z03\_mrr\_stress\_ee.dat}。台站数为 0 时只写谱。复用时将每个源谱记录最后的计算标志由 1 改为 0。\par
+默认文本模式下，四个深度共写出 32 个频谱文件和 216 个波形文件，例如 \inlinecode{z03\_U\_green} 和 \inlinecode{z03\_mrr\_stress\_ee.dat}。在程序名后加 \inlinecode{--binary} 可按台站顺序写出无表头的 float32 振幅。例如 \inlinecode{z03\_mrr\_disp\_z.bin} 包含 3 个台站各 32 个连续样点。频谱格式保持不变。台站数为 0 时只写谱。复用时将每个源谱记录最后的计算标志由 1 改为 0。\par
 \clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 \pdfbookmark[1]{启用自动估算与自适应截断}{auto12}\subt{启用自动估算与自适应截断}
 复制 \inlinecode{InputFile/qssp2027.inp} 后，将从首行控制记录到波型和球谐度选择行的前十条数据记录替换为下列内容，保留后面的震源、台站和地球模型。在输出设置中，把台站数之前的慢度滤波行从 \inlinecode{0 0.3} 改为 \inlinecode{0 0}，使用估算的完整慢度范围。\par
@@ -853,7 +859,7 @@ g(r)=\frac{b^2g(b)+G_N\Delta M}{r^2},\qquad \bar\rho=\frac{3\Delta M}{4\pi(r-b)(
 \end{equation}\endgroup
 \inlinecode{qpsublayer.f} 在初始分层、海水密度迭代和体积平均时均用式（58）。\inlinecode{qpdifmats.f}、\inlinecode{qpdifmatl.f} 和 \inlinecode{qpdifmat0.f} 也用同一公式积分至层内各采样点。界面两侧密度可以突变，包围质量和重力仍连续。大气层仍按指数密度规律积分。\par
 \inlinecode{tests/test\_linear\_gravity.f90} 从三个实际微分矩阵的元素反求重力。测试涵盖密度递增、递减、常量、一米薄层和从地心延伸的子层，共 24 个半径。与四倍精度多项式解析积分相比，最大相对误差不超过 $9.83\times10^{-16}$。\par
-波形输出。求解和逆变换保持双精度，八类非格式化格林频谱的复数实部和虚部各为 64 位。\inlinecode{transfs2t.f} 将时间和振幅一次舍入到 float32，再以九位有效数字（\inlinecode{ES15.8E2}）写出。读取时按空白符分列并转为 float32。库内波形、读出的基与合成时序均为 float32。若舍入后的相邻时刻不可区分，请按样点序号和采样间隔定位。\par
+波形输出。求解和逆变换保持双精度，八类非格式化格林频谱的复数实部和虚部各为 64 位。文本模式下，\inlinecode{transfs2t.f} 按 float32 写出时间和振幅，保留九位有效数字（\inlinecode{ES15.8E2}）。读取时按空白符分列并转为 float32。二进制文件只保存 float32 振幅。库内波形、读出的基与合成时序均为 float32。若舍入后的相邻时刻不可区分，请按样点序号和采样间隔定位。\par
 旧库须重算频谱和波形。首次用 Python 重建时应使用新目录和 \inlinecode{cal\_spec=True}，文件大小相同不能保证重力算法一致。\par
 \sect{B1}{从输入模型到源面匹配的程序对照}\label{pgB1}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
@@ -869,8 +875,8 @@ g(r)=\frac{b^2g(b)+G_N\Delta M}{r^2},\qquad \bar\rho=\frac{3\Delta M}{4\pi(r-b)(
 频谱写入。对每个需更新的源深，\inlinecode{qpmain.f} 调用一次 \inlinecode{qpgrnspec.f}。\inlinecode{pgrid} 和 \inlinecode{tgrid} 暂存当前频率各球谐度和接收深度的单位跳量响应，按式（32）和（33）组合六种源通道。每个接收深度单独写 U、V、W、E、F、G、P、Q 八份 Fortran 顺序无格式文件。W 和 G 只写第 4 至 6 通道。式（49）估计工作数组和谱数据体积。\par
 深度选择与合成。\inlinecode{qpselectdepth.f} 切换接收层、文件前缀和式（45）的自由空气梯度。启用台站和物理量后，\inlinecode{qpmain.f} 逐深度调用 \inlinecode{qpwvint.f}、\inlinecode{qpfftinv.f}。\inlinecode{qpwvint.f} 读取所需谱，在路径两端均用 \inlinecode{disazi.f} 中的 \inlinecode{disazi\_near} 计算几何量。在扩展子午线剖面上，纬度字段表示沿剖面的角距离坐标。源、台同经度时，程序将纬差规约至 $[-180^\circ,180^\circ]$，由其符号确定沿剖面的方位。这样，跨过 $90^\circ$ 时，沿剖面的水平位移和竖直剪应力不会因坐标轴反向而变号。按式（34）至（37）构造权重并求和。\inlinecode{legendre.f} 计算角函数，\inlinecode{taper.f} 给出截断窗。式（38）至（42）对应加权求和、位移梯度、应力和坐标旋转。程序先对基本源的频谱加权求和，再投影到各矩张量基并旋转。\par
 在 \inlinecode{qpwvint.f} 中，\inlinecode{direct\_angular} 对 $d=0$ 使用式（37b），\inlinecode{diff\_angular} 对 $d=1,2$ 使用相邻度移位后的系数。角向移阶之前，\inlinecode{prepare\_reference} 和 \inlinecode{fit\_reference} 按式（39b）、（39h）从各原始谱中减去通过验证的参考项。实际差分递推仍作用于相应的角向系数，保留导数引起的移阶。\inlinecode{assess\_tail} 与 \inlinecode{tail\_power} 计算式（39i）和（39j）。对每个源台对，\inlinecode{choose\_orders} 按式（39k）至（39m）选择阶次，\inlinecode{restore\_reference} 按式（39c）至（39g）补回解析核。\par
-源检半径相等时，\inlinecode{qpalloc.f} 中的 \inlinecode{qp\_plane\_basis}、\inlinecode{qp\_plane\_fit} 和 \inlinecode{qp\_plane\_subtract} 构造式（39h3）和（39h4）的参考谱，检验预留的球谐度样本并形成残差。\inlinecode{qpwvint.f} 中的 \inlinecode{restore\_reference} 计算式（39h5）及其角导数。两次求和分开处理重合点与非重合点。\inlinecode{qpstart6a.f} 的 \inlinecode{qp\_hankel\_psv} 和 \inlinecode{qpstart2t.f} 的 SH 分支只为需要的辐射边界计算汉克尔函数比值，按层和波型缓存已计算的度数范围，直至下一轮试算或下一频率。\par
+源检半径相等时，\inlinecode{qpalloc.f} 中的 \inlinecode{qp\_plane\_basis}、\inlinecode{qp\_plane\_fit} 和 \inlinecode{qp\_plane\_subtract} 构造式（39h3）和（39h4）的参考谱，检验预留的球谐度样本并形成残差。\inlinecode{qpwvint.f} 的 \inlinecode{restore\_reference} 与 \inlinecode{restore\_inverse} 分别求和式（39h5）中的非负幂与负幂项，\inlinecode{project\_reference} 处理角导数。重合点另行计算。\inlinecode{qpstart6a.f} 的 \inlinecode{qp\_hankel\_psv} 和 \inlinecode{qpstart2t.f} 的 SH 分支只为需要的辐射边界计算汉克尔函数比值，按层和波型缓存已计算的度数范围，直至下一轮试算或下一频率。\par
 紧凑基。\inlinecode{qpgetinp.f} 的基源模式 0、1、2 分别令 \inlinecode{nbasis} 为 1、6、4。模式 2 设置 \inlinecode{compact\_basis}，仅用于第 17 节参考几何。式（52）至（55）的反射奇偶性使 \inlinecode{qpwvint.f} 能把 tp、rp 的奇分量分别放入第 2、3 个工作槽。\inlinecode{qpfftinv.f} 内的 \inlinecode{emit} 仍按六个 RTP 标签选择槽号并跳过对称零道。源谱文件保持原样。\par
-时域输出。\inlinecode{swavelet.f} 和 \inlinecode{brunewvlet.f} 生成式（43）及其后所述的时间函数。合成时在 \inlinecode{qpwvint.f} 中乘以式（44）的有限源盘系数。\inlinecode{qpfftinv.f} 组合重力仪响应并按设置滤波，\inlinecode{transfs2t.f} 施加折合时间相位，调用 \inlinecode{four1w.f} 后插值、积分或差分，按式（45）至（47）写入文本波形。\par
-Python 接口。\inlinecode{create\_qssp2027.py} 生成输入、校验并转换波形，\inlinecode{\_qssp2027.py} 选择独立道并变换基，\inlinecode{read\_qssp2027.py} 按式（48）定位二进制记录，按式（54）和（55）合成指定矩张量。式（56）估算波形存储，式（50）用于对照误差。独立 Fortran 计算无需此转换。\par
+时域输出。\inlinecode{swavelet.f} 和 \inlinecode{brunewvlet.f} 生成式（43）及其后所述的时间函数。合成时在 \inlinecode{qpwvint.f} 中乘以式（44）的有限源盘系数。\inlinecode{qpfftinv.f} 组合重力仪响应并按设置滤波，\inlinecode{transfs2t.f} 施加折合时间相位，调用 \inlinecode{four1w.f} 后插值、积分或差分，按式（45）至（47）写入文本或二进制波形。\par
+Python 接口。\inlinecode{create\_qssp2027.py} 生成输入、校验波形并分发到库目录，\inlinecode{\_qssp2027.py} 选择独立道并变换基，\inlinecode{read\_qssp2027.py} 按式（48）定位二进制记录，按式（54）和（55）合成指定矩张量。式（56）估算波形存储，式（50）用于对照误差。独立运行无需 Python。\par
 \end{document}

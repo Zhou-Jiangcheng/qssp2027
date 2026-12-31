@@ -155,16 +155,16 @@ Modes 1 and 2 require one type-1 moment tensor and no forces. They replace the s
 
 A receiver directly above or below a source has no unique azimuth. At the same latitude and longitude, QSSP2027 uses the northward limit for both the source and receiver frames. Both angles are measured from south toward east.
 
-$$
+```math
 \Delta=0,\qquad a=b=\pi,\qquad
 (u_E,u_N,u_U)=(-u_\phi,u_\theta,u_r).
-$$
+```
 
 For small epicentral angles the solver sums the angular derivatives at their original harmonic degree, with the same taper as the displacement. This preserves axial symmetry and gives zero rotation about the vertical axis. Compare the signed ENU components at zero and progressively smaller offsets with a fixed bandwidth. An ideal point source remains singular at its own position.
 
 For full wavefields, the solver compares two cutoffs per frequency and chooses direct summation, first or second differences, or a combination. For point sources it tests a Kummer reference on held-out degrees. If the fit passes, the solver sums the reference analytically and applies the numerical sum to the residual.
 
-**At the source depth**, high degrees lack the radial decay present at other depths. For nonzero offsets and at least 48 available degrees, the solver uses the Abel limit of the fitted reference. If a station coincides exactly with a point source, the solver warns and reports only the finite-band sum there. Exclude that value from physical interpretation and interpolation.
+**At the source depth**, high degrees lack the radial decay present at other depths. For a full wavefield at nonzero offset and a cutoff degree of at least 48, the solver uses the Abel limit of the fitted reference. If a station coincides exactly with a point source, the solver warns and reports only the finite-band sum there. Exclude that value from physical interpretation and interpolation.
 
 Check `Kummer fits` and `Primary orders (0/1/2)` in the log. Zero fits means the solver used the original spectra. To test convergence, increase the degrees actually computed and compare signed waveforms at fixed distances. A continuous profile can still have large errors close to the source.
 
@@ -192,7 +192,7 @@ Changing only the first line of the four-depth example to `QSSP2027 2 24 1` redu
 
 - To generate spectra alone, set the station count to `0` and remove the station rows. Keep the Earth model immediately after the count. In `10 0 'green' 1` the last value requests new spectra. Change it to `0` to read compatible spectra for waveform synthesis.
 - Keep the same model, depth grid, spectral sampling, truncation, decay settings and compiler conventions. When comparing separate depths against a batch, include all receiver interfaces in the same model to avoid differences from layer subdivision.
-- **Recompute spectra made before the linear-density gravity correction.** The solver uses the exact shell mass for a linear density profile at interfaces and interior sampling radii. In pygrnwang, set `cal_spec=True` and rerun the spectrum stage first. The last field on the `QSSP2027` line controls evanescent decay integration only.
+- **Recompute spectra made before the linear-density gravity correction.** The solver uses the exact shell mass for a linear density profile at interfaces and interior sampling radii. In pygrnwang, set `cal_spec=True` and rerun the spectrum stage first. The third number after `QSSP2027` selects the evanescent decay integration method. The optional fourth number sets the harmonic tolerance. Neither changes the shell mass integral.
 - Propagation, gravity and native complex spectra retain double precision. Time arrays grow with the sampling grid, subject to memory and FFT index limits. Budget up to 128 MiB per process for the Legendre cache in addition to the model, spectra and FFT workspace.
 
 </details>
@@ -201,6 +201,8 @@ Changing only the first line of the four-depth example to `QSSP2027 2 24 1` redu
 <summary><strong>Run the checks and inspect earlier benchmarks</strong></summary>
 
 With Python 3 and NumPy, run `python tests/compare_compact.py SourceCode/qssp2027.bin` from the repository root. On Windows substitute `SourceCode/qssp2027.exe`. The [test](tests/compare_compact.py) checks compact and full responses, native binary output, long records and spectrum reuse.
+
+For the [equal-depth Abel check](tests/test_abel.py), run `python tests/test_abel.py SourceCode/qssp2027.bin`. It tests nonzero offsets against analytic solutions and an independent quadrature. To compare adaptive cutoffs with two fixed high-degree runs, see [test_harmonics.py](tests/test_harmonics.py).
 
 To run the two independent Fortran checks on Linux or WSL, use a new build directory.
 

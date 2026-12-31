@@ -2,7 +2,7 @@
 
 ## A1  从动量守恒到自重力弹性波方程
 
-取随物质运动的体积 $\mathcal V(t)$，外法向为 $\mathbf n$。用 $\varrho$、$\mathbf v$、$\boldsymbol\Sigma$ 和 $\Psi$ 表示瞬时密度、速度、拉应力为正的总应力及引力势。取引力加速度为 $+\nabla\Psi$，$\mathbf f$ 为单位体积外力。忽略地球自转和背景流动。
+取随物质运动的体积 $\mathcal V(t)$，外法向为 $\mathbf n$。用 $\varrho$、 $\mathbf v$、 $\boldsymbol\Sigma$ 和 $\Psi$ 表示瞬时密度、速度、拉应力为正的总应力及引力势。取引力加速度为 $+\nabla\Psi$， $\mathbf f$ 为单位体积外力。忽略地球自转和背景流动。
 
 $$
 \frac{d}{dt}\int_{\mathcal V}\varrho\mathbf v\,dV=\int_{\partial\mathcal V}\boldsymbol\Sigma\mathbf n\,dS+\int_{\mathcal V}(\varrho\nabla\Psi+\mathbf f)\,dV .\tag{A1}
@@ -14,13 +14,13 @@ $$
 \varrho\frac{D\mathbf v}{Dt}=\nabla\cdot\boldsymbol\Sigma+\varrho\nabla\Psi+\mathbf f,\qquad \nabla^2\Psi=-4\pi G_N\varrho .\tag{A2}
 $$
 
-静止参考态的应力为 $-p_0 I$，密度为 $\rho(r)$。半径向外，$g>0$ 表示向内的重力大小。由静力平衡和径向泊松方程得到
+静止参考态的应力为 $-p_0 I$，密度为 $\rho(r)$。半径向外， $g>0$ 表示向内的重力大小。由静力平衡和径向泊松方程得到
 
 $$
 \Psi_0'=-g,\qquad p_0'=-\rho g,\qquad g'+2g/r=\gamma,\qquad\gamma=4\pi G_N\rho .\tag{A3}
 $$
 
-记 $\delta$ 为固定空间点处的扰动，$\Delta_m$ 为随质点的扰动。位移为 $\mathbf u$，$u_r=\mathbf u\cdot\mathbf e_r$。体积比的一阶展开为 $1+\nabla\cdot\mathbf u$。结合 $\Delta_m=\delta+\mathbf u\cdot\nabla$ 对背景量的作用，得
+记 $\delta$ 为固定空间点处的扰动， $\Delta_m$ 为随质点的扰动。位移为 $\mathbf u$， $u_r=\mathbf u\cdot\mathbf e_r$。体积比的一阶展开为 $1+\nabla\cdot\mathbf u$。结合 $\Delta_m=\delta+\mathbf u\cdot\nabla$ 对背景量的作用，得
 
 $$
 \delta\rho=-\nabla\cdot(\rho\mathbf u),\quad \delta\boldsymbol\Sigma=\boldsymbol\tau-\rho g u_r I,\quad \boldsymbol\tau=\Delta_m\boldsymbol\Sigma .\tag{A4}
@@ -42,7 +42,7 @@ $$
 \boldsymbol\epsilon=\tfrac12[\nabla\mathbf u+(\nabla\mathbf u)^T],\qquad\boldsymbol\tau=\lambda(\nabla\cdot\mathbf u)I+2\mu\boldsymbol\epsilon .\tag{A6}
 $$
 
-作为检验，令 $g=\phi=0$，在无源均匀层内展开应力散度。再分别取散度和旋度，令 $d_v=\nabla\cdot\mathbf u$、$\mathbf c=\nabla\times\mathbf u$，得到
+作为检验，令 $g=\phi=0$，在无源均匀层内展开应力散度。再分别取散度和旋度，令 $d_v=\nabla\cdot\mathbf u$、 $\mathbf c=\nabla\times\mathbf u$，得到
 
 $$
 \begin{aligned} -\rho\omega^2\mathbf u&=(\lambda+\mu)\nabla d_v+\mu\nabla^2\mathbf u,\\ (\nabla^2+\rho\omega^2/K)d_v&=0,\qquad(\nabla^2+\rho\omega^2/\mu)\mathbf c=0 .\end{aligned}\tag{A7}
@@ -54,17 +54,17 @@ $$
 \begin{aligned}\nabla_S\cdot\mathbf P&=-LY,\qquad\nabla_S\cdot\mathbf T=0,\quad L=\ell(\ell+1),\\\langle\mathbf P,\mathbf T\rangle&=0,\quad\|\mathbf P\|^2=\|\mathbf T\|^2=L\|Y\|^2 .\end{aligned}\tag{A8}
 $$
 
-切向场可分解为梯度和旋转梯度，径向场按 $Y$ 展开。介质只随 $r$ 变化，故角向投影后每个 $(\ell,m)$ 独立。令 $\mathbf u=U Y\mathbf e_r+V\mathbf P+W\mathbf T$，$\phi=\Phi Y$。在局部正交基内求导，径向单位向量沿切向的导数产生 $1/r$ 项。
+切向场可分解为梯度和旋转梯度，径向场按 $Y$ 展开。介质只随 $r$ 变化，故角向投影后每个 $(\ell,m)$ 独立。令 $\mathbf u=U Y\mathbf e_r+V\mathbf P+W\mathbf T$， $\phi=\Phi Y$。在局部正交基内求导，径向单位向量沿切向的导数产生 $1/r$ 项。
 
 $$
 \begin{aligned}\epsilon_{rr}&=U'Y,\quad 2\boldsymbol\epsilon_{rS}=[V'+(U-V)/r]\mathbf P+(W'-W/r)\mathbf T,\\r\boldsymbol\epsilon_{SS}&=UY I_S+V\nabla_S\nabla_S Y+W\,\operatorname{sym}\nabla_S\mathbf T .\end{aligned}\tag{A9}
 $$
 
-$I_S$ 为切平面单位张量，$\operatorname{sym}$ 取对称部分。对式（A9）取迹并代回式（A6），即得式（7）和（8）的 $D,E,F,G$，其中 $\boldsymbol\tau_{rS}=F\mathbf P+G\mathbf T$。
+$I_S$ 为切平面单位张量， $\operatorname{sym}$ 取对称部分。对式（A9）取迹并代回式（A6），即得式（7）和（8）的 $D,E,F,G$，其中 $\boldsymbol\tau_{rS}=F\mathbf P+G\mathbf T$。
 
 ## A3  径向和切向动量的逐项化简
 
-记 $SY$ 为水平应力的迹，$H_S\mathbf P+J\mathbf T$ 为水平应力的单位球面散度。单位球曲率为 1，交换协变导数得 $\operatorname{div}_S\nabla_S\nabla_SY=(1-L)\mathbf P$。旋转梯度无散度，故 $2\operatorname{div}_S\operatorname{sym}\nabla_S\mathbf T=(2-L)\mathbf T$。代入式（A9）可得
+记 $SY$ 为水平应力的迹， $H_S\mathbf P+J\mathbf T$ 为水平应力的单位球面散度。单位球曲率为 1，交换协变导数得 $\operatorname{div}_S\nabla_S\nabla_SY=(1-L)\mathbf P$。旋转梯度无散度，故 $2\operatorname{div}_S\operatorname{sym}\nabla_S\mathbf T=(2-L)\mathbf T$。代入式（A9）可得
 
 $$
 \begin{aligned}S&=2\lambda D+2\mu(2U-LV)/r,\\H_S&=\lambda D+2\mu[U+(1-L)V]/r,\qquad J=\mu(2-L)W/r .\end{aligned}\tag{A10}
@@ -88,7 +88,7 @@ $$
 \begin{aligned}(r^2E)'&=r(S+LF)-\rho r^2(\omega^2U+b_r),\\(r^2F)'&=-r(F+H_S)-\rho r^2(\omega^2V+b_S).\end{aligned}\tag{A13}
 $$
 
-由式（9）得 $KD=E+2\mu(2U-LV)/r$。令 $A=\lambda/K$、$B=\mu(1+2A)$，把式（A10）化为
+由式（9）得 $KD=E+2\mu(2U-LV)/r$。令 $A=\lambda/K$、 $B=\mu(1+2A)$，把式（A10）化为
 
 $$
 \begin{aligned}S&=2AE+2B(2U-LV)/r,\\H_S&=AE+\{2BU-2\mu[2L(1-\mu/K)-1]V\}/r .\end{aligned}\tag{A14}
@@ -106,7 +106,7 @@ $$
 
 将第二行写为 $r(rX)'+rX$ 即得式（12）的末行。零阶没有水平谐波。由第一行和球心正则性得 $\Phi'=\gamma U$，位势的加法常数由边界及震源匹配确定。
 
-在无黏流体中 $\mu=0$，故 $F=G=0$、$S=2E$、$H_S=E$。对 $\ell>0$，式（A13）的切向式确定应力。令 $a=rU$、$b=rV$、$p=\Phi$、$h=E/\rho$。用 $E=\rho v_P^2D$ 和散度定义得到
+在无黏流体中 $\mu=0$，故 $F=G=0$、 $S=2E$、 $H_S=E$。对 $\ell>0$，式（A13）的切向式确定应力。令 $a=rU$、 $b=rV$、 $p=\Phi$、 $h=E/\rho$。用 $E=\rho v_P^2D$ 和散度定义得到
 
 $$
 h=gU-\omega^2 b-p,\qquad a'=-a/r+Lb/r+rh/v_P^2 .\tag{A16}
@@ -132,13 +132,13 @@ $$
 
 固定震源深度后，接收点只是同一边值问题的取值位置。对每个频率和球谐度，先求满足上下边界的解空间，再在源面匹配。接收点随传播过程保存自己的基，最后乘以同一组源系数。由此可同时恢复源面上下的场。
 
-输入深度 $z$ 向下为正，半径 $r$ 向外为正。地球参考半径 $R$、大气厚度 $h_a$ 和源深、接收深度统一换算到米。用下标 $s$ 表示震源，$j$ 表示接收深度。
+输入深度 $z$ 向下为正，半径 $r$ 向外为正。地球参考半径 $R$、大气厚度 $h_a$ 和源深、接收深度统一换算到米。用下标 $s$ 表示震源， $j$ 表示接收深度。
 
 $$
 r=R+h_a-(z+h_a)=R-z,\qquad r_s=R-z_s,\quad r_j=R-z_j .\tag{1}
 $$
 
-`qpgetinp.f` 将频谱窗 $T$、输出步长 $d$ 和抑制因子 $0<\eta<1$ 转成内部网格。$N$ 为不小于 $1+\operatorname{nint}(T/d)$ 的最小二次幂，且至少为 4。
+`qpgetinp.f` 将频谱窗 $T$、输出步长 $d$ 和抑制因子 $0<\eta<1$ 转成内部网格。 $N$ 为不小于 $1+\operatorname{nint}(T/d)$ 的最小二次幂，且至少为 4。
 
 $$
 \Delta t=\frac{T}{N-1},\quad\Delta f=\frac1{N\Delta t},\quad f_i=\frac{\ln\eta}{2\pi}\Delta f,\quad\omega_k=2\pi(k\Delta f+\mathrm i f_i).\tag{2}
@@ -150,7 +150,7 @@ $$
 
 采用正指数逆变换。复频移使前向积分带有衰减因子，每个周期衰减到 $\eta$，逆变换后再补偿。要求至少一个正频率点。
 
-在固体中，`qpqmodel.f` 为 P 和 S 波分别引入复速度。令 $q$ 为对应品质因子，$a$ 为开关控制的对数频散修正。
+在固体中，`qpqmodel.f` 为 P 和 S 波分别引入复速度。令 $q$ 为对应品质因子， $a$ 为开关控制的对数频散修正。
 
 $$
 \tilde v=v(1+a/q)\frac{1+\mathrm i\,{\bf1}_{f>0}/(2q)}{|1+\mathrm i\,{\bf1}_{f>0}/(2q)|},\qquad a=\frac1\pi\ln\frac{\min(1,\max(f,0.00025))}{1}.\tag{4}
@@ -164,7 +164,7 @@ $$
 
 ## 2  球谐展开、位移和牵引力
 
-取单位球面上的标量球谐函数 $Y$，记 $\nabla_S$ 为单位球面梯度，$L=\ell(\ell+1)$。由球面拉普拉斯特征方程和切向旋梯度无散度，位移可分为径向、球型切向和环型切向三部分。环型基的符号须与其源系数配对。
+取单位球面上的标量球谐函数 $Y$，记 $\nabla_S$ 为单位球面梯度， $L=\ell(\ell+1)$。由球面拉普拉斯特征方程和切向旋梯度无散度，位移可分为径向、球型切向和环型切向三部分。环型基的符号须与其源系数配对。
 
 $$
 \Delta_S Y=-LY,\quad {\bf u}=U Y{\bf e}_r+V\nabla_S Y+W({\bf e}_r\times\nabla_S Y).\tag{6}
@@ -196,13 +196,13 @@ $\ell=0$ 时没有环型运动。流体不传递剪切牵引，跨流体连通�
 
 ## 3  自重力球型系统的推导
 
-令 $\Phi$ 为程序符号下的位势扰动，$g$ 为背景重力加速度，$\gamma=4\pi G_N\rho$。线性质量守恒给出 $\delta\rho=-\nabla\cdot(\rho{\bf u})$。位势满足 $\nabla^2\Phi=-4\pi G_N\delta\rho$。定义缩放状态量以消去密度导数。
+令 $\Phi$ 为程序符号下的位势扰动， $g$ 为背景重力加速度， $\gamma=4\pi G_N\rho$。线性质量守恒给出 $\delta\rho=-\nabla\cdot(\rho{\bf u})$。位势满足 $\nabla^2\Phi=-4\pi G_N\delta\rho$。定义缩放状态量以消去密度导数。
 
 $$
 x=(rU,r^2 E,rV,r^2 F,\Phi,rX)^T,\qquad X=\Phi'+(\ell+1)\Phi/r-\gamma U .\tag{11}
 $$
 
-将泊松方程乘以 $r^2$ 得 $(r^2\Phi')'-L\Phi=(r^2\gamma U)'-r\gamma LV$。代入 $X$ 并展开，得到下式末两行。用上一节的 $U',V'$ 得第一、三行。令 $A=\lambda/K$，$B=\mu(1+2A)$。
+将泊松方程乘以 $r^2$ 得 $(r^2\Phi')'-L\Phi=(r^2\gamma U)'-r\gamma LV$。代入 $X$ 并展开，得到下式末两行。用上一节的 $U',V'$ 得第一、三行。令 $A=\lambda/K$， $B=\mu(1+2A)$。
 
 令 $S$ 为水平应力迹的球谐系数。由式 (A13) 得 $(r^2E)'=r(S+LF)-\rho r^2(\omega^2U+b_r)$。将式 (A12) 和 (A14) 代入径向与切向动量方程，得到第二、四行。
 
@@ -214,7 +214,7 @@ $$
 
 ## 4  流体、零阶与传播矩阵
 
-流体内 $\mu=0$，切向动量方程成为代数关系。用 $v_P$ 表示有效复声速，$N_b$ 表示有效浮力频率。令 $a=rU,\ b=rV,\ p=\Phi,\ q=rX$，则由径向应力和水平动量的关系消去压力。
+流体内 $\mu=0$，切向动量方程成为代数关系。用 $v_P$ 表示有效复声速， $N_b$ 表示有效浮力频率。令 $a=rU,\ b=rV,\ p=\Phi,\ q=rX$，则由径向应力和水平动量的关系消去压力。
 
 $$
 r^2 E=\rho(ga\,r-\omega^2 r^2 b-r^2p),\qquad N_b^2=-g[(\ln\rho)'+g/v_P^2].\tag{13}
@@ -234,7 +234,7 @@ $$
 P_{ba}=F_bF_a^{-1},\quad x_b=P_{ba}x_a,\qquad P_{ca}=P_{cb}P_{ba}.\tag{15}
 $$
 
-非耦合分支采用球贝塞尔函数及其稳定比值，耦合分支用径向数值积分。令 $h=\sqrt{(f/f_g)^2+(\ell/\ell_g)^2}$。自重力开启时，$h\le1$ 取耦合解，$h\ge1.2$ 取非耦合解，中间加权。
+非耦合分支采用球贝塞尔函数及其稳定比值，耦合分支用径向数值积分。令 $h=\sqrt{(f/f_g)^2+(\ell/\ell_g)^2}$。自重力开启时， $h\le1$ 取耦合解， $h\ge1.2$ 取非耦合解，中间加权。
 
 $$
 Y=(1-w)Y_g+wY_0,\quad w=\sin^2\left[\frac{\pi(h-1)}{0.4}\right].\tag{16}
@@ -290,7 +290,7 @@ $$
 \mathcal Y_j=\begin{cases}D_{r_j} C_j^+ A^+,&z_j<z_s,\\ D_{r_j} C_j^- A^-,&z_j\ge z_s.\end{cases}\tag{24}
 $$
 
-等深取深侧，与 `qpsprop.f` 中层号小于源层才取上侧的判断一致。环型解两侧各一列，$J=I_2$，缩放阵为 $\operatorname{diag}(1,1/r)$。流体源选取物理行 $1,2,5,6$，每侧两列，右端仅有两个径向跳量。
+等深取深侧，与 `qpsprop.f` 中层号小于源层才取上侧的判断一致。环型解两侧各一列， $J=I_2$，缩放阵为 $\operatorname{diag}(1,1/r)$。流体源选取物理行 $1,2,5,6$，每侧两列，右端仅有两个径向跳量。
 
 零阶位势允许相差常数 $c$。写 $e_i$ 为单位列向量，零阶三行系统为
 
@@ -314,7 +314,7 @@ $$
 I=\int_{r_{\rm lo}}^{b/k}\sqrt{c^2/r^2-k^2}\,dr=\int_a^b\frac{\sqrt{c^2-x^2}}x\,dx .\tag{27}
 $$
 
-令 $t=\sqrt{1-(x/c)^2}$，则 $dx/x=-t\,dt/(1-t^2)$。置 $t_a=t(a)$、$t_b=t(b)$，积分为
+令 $t=\sqrt{1-(x/c)^2}$，则 $dx/x=-t\,dt/(1-t^2)$。置 $t_a=t(a)$、 $t_b=t(b)$，积分为
 
 $$
 I=c\int_{t_b}^{t_a}\frac{t^2}{1-t^2}\,dt=c\left[\operatorname{atanh}(t)-t\right]_{t_b}^{t_a}.\tag{28}
@@ -326,13 +326,13 @@ $$
 \delta=t_a-t_b=\frac{(b-a)(b+a)}{c^2(t_a+t_b)},\quad I/c=u t_a t_b+\sum_{j=1}^\infty\frac{u^{2j+1}}{2j+1}.\tag{29}
 $$
 
-`qpdecay.f` 在 $u<0.03$ 时保留到 $u^{11}$。当 $t_a t_b>0.95$ 或 $u>0.9$ 时用对数形式。$k=0$ 时直接使用半径比。
+`qpdecay.f` 在 $u<0.03$ 时保留到 $u^{11}$。当 $t_a t_b>0.95$ 或 $u>0.9$ 时用对数形式。 $k=0$ 时直接使用半径比。
 
 $$
 I=c\left[\ln\frac{b(1+t_a)}{a(1+t_b)}-\delta\right],\qquad I_{k=0}=c\ln\frac{r_{\rm hi}}{r_{\rm lo}} .\tag{30}
 $$
 
-各层累计衰减超过阈值 $A_*$ 后截断，名义幅度因子为 $e^{-A_*}$。默认 $A_*=24$。该量不能作为最终时序误差上界。大气浮力分支保留原有估计。
+各层累计衰减超过阈值 $A_{\ast}$ 后截断，名义幅度因子为 $e^{-A_{\ast}}$。默认 $A_{\ast}=24$。该量不能作为最终时序误差上界。大气浮力分支保留原有估计。
 
 公共传播区间从最浅和最深接收层向外延伸，同时覆盖源层。SH 仅限相连固体区域。当最大慢度与两个球谐度参数均为正、容差为零时，取各深度低频起始度的最大值 $\ell_0$，按原式截断。
 
@@ -375,7 +375,7 @@ H_j=\begin{cases}
 \end{cases}\qquad H=\max_j H_j .\tag{31d}
 $$
 
-2500 只限制自动估算的低频初值。若 `min_harmonic` 为正，则沿用原搜索，从 12 度起逐度检验 $c\,a_j>A_*$，搜索到指定值为止。如果均未通过，取指定值加 1。指定值小于 12 时直接取 12。该参数规定搜索范围，实际截断度可能高于或低于它。
+2500 只限制自动估算的低频初值。若 `min_harmonic` 为正，则沿用原搜索，从 12 度起逐度检验 $c\,a_j>A_{\ast}$，搜索到指定值为止。如果均未通过，取指定值加 1。指定值小于 12 时直接取 12。该参数规定搜索范围，实际截断度可能高于或低于它。
 
 ### 用两个截断度估计频谱变化
 
@@ -478,7 +478,7 @@ $$
 
 自动估算或自适应截断时，若指定的正上限 $C<K_s$，程序对该源提示 `WARNING: degree limit below estimated band`。当 $\tau>0$ 时，若无法继续扩展且式（31i）未通过，或未启用最小转向深度过滤（`lylwa=0`）且 $C<K(f)$，程序提示 `WARNING: harmonic tolerance unmet`，仍写入该频率的谱。后一种情况下，即使两窗检验通过也会警告。逐频率判断只要求覆盖 $K(f)$，因此 $C<H+K(f)$ 时仍可能通过。此时应提高上限复算，对比带符号的波形，尤其要核对最近接收点的应力。两窗差异小并不能约束未计算的尾项，也不能保证辐射节点附近单个分量的相对误差。
 
-对同深度点源，$A$ 本身可能随 $n$ 增大。应独立检验小震中距的结果。容差限制的是相对频谱指标，不能保证带符号的应力误差随 $n$ 增大而减小。第 10 节在合成时选择差分阶数，不改变已存储的球谐度。
+对同深度点源， $A$ 本身可能随 $n$ 增大。应独立检验小震中距的结果。容差限制的是相对频谱指标，不能保证带符号的应力误差随 $n$ 增大而减小。第 10 节在合成时选择差分阶数，不改变已存储的球谐度。
 
 对同深度点源，在非零震中距处分别改变球谐度上限、相对容差和径向衰减阈值，比较带符号波形。通过日志核实实际参与求和的球谐度。若两次计算实际截断度相同，结果一致仍不能证明收敛。在介质连续处，还可固定非零震中距，从两侧逐步接近目标深度，检验所得极限。
 
@@ -492,7 +492,7 @@ $$
 \begin{aligned}b_1&=-s_\ell e_2,\quad d_1=d_2=d_3=0,\\b_2&=s_\ell[e_1/K_s-(4a_s/r_s)e_2+(2a_s/r_s)e_4],\\b_3&=s_\ell[e_1/K_s+(3-4a_s)(e_2-e_4/2)/r_s],\\b_4&=-s_\ell e_4/L,\quad d_4=-s_\ell e_2/L,\\b_5&=s_\ell e_3/(L\mu_s),\quad d_5=s_\ell e_1/(L\mu_s),\\b_6&=-s_\ell e_4/(Lr_s),\quad d_6=s_\ell e_2/(Lr_s).\end{aligned}\tag{32}
 $$
 
-这里 $K_s=\rho_s\tilde v_{P,s}^2$、$\mu_s=\rho_s\tilde v_{S,s}^2$。顺序为径向力、爆炸、轴对称偏量、水平力、倾滑、走滑。第 4 和 5 项要求 $\ell\ge1$，第 6 项要求 $\ell\ge2$。剪切源表达式只适用于固体。
+这里 $K_s=\rho_s\tilde v_{P,s}^2$、 $\mu_s=\rho_s\tilde v_{S,s}^2$。顺序为径向力、爆炸、轴对称偏量、水平力、倾滑、走滑。第 4 和 5 项要求 $\ell\ge1$，第 6 项要求 $\ell\ge2$。剪切源表达式只适用于固体。
 
 $$
 \begin{aligned}(U,E,V,F,\Phi,X)^T&=\mathcal Y_j b_i,\qquad (W,G)^T=\mathcal Y_{T,j}d_i,\\P&=\Phi,\qquad Q=X+4\pi G_N\rho_{\rm above}U-(\ell+1)\Phi/r_j.\end{aligned}\tag{33}
@@ -502,7 +502,7 @@ $$
 
 ## 9  六基源与球谐求和
 
-在震源处用径向、向南、向东为 $r,\theta,\phi$ 轴。台站方位 $a$ 从南向东量。令 $M$ 为对称矩张量，$F$ 为单力，写出各谐波阶数的投影。
+在震源处用径向、向南、向东为 $r,\theta,\phi$ 轴。台站方位 $a$ 从南向东量。令 $M$ 为对称矩张量， $F$ 为单力，写出各谐波阶数的投影。
 
 $$
 e=\operatorname{tr}(M)/3,\quad c=M_{rr}-e,\quad d=(M_{\theta\theta}-M_{\phi\phi})/2,\quad h=M_{\theta\phi}.\tag{34}
@@ -534,7 +534,7 @@ $$
 \begin{aligned}N&=\sin(\varphi_r-\varphi_s)+2\sin\varphi_s\cos\varphi_r\sin^2(q/2),\\ E&=\cos\varphi_r\sin q,\qquad C=\sin\varphi_s\sin\varphi_r+\cos\varphi_s\cos\varphi_r\cos q,\\ \Delta&=\operatorname{atan2}\!\left(\sqrt{N^2+E^2},C\right).\end{aligned}\tag{37a}
 $$
 
-即使 $C$ 舍入为 1，前两个投影仍能保留小角距信息。设 $s=\sin\Delta$，$L=\ell(\ell+1)$，$A=P_\ell'(x)$，$B=P_\ell''(x)$，$Y_m=s^m H_\ell^m(x)$。对勒让德方程求导得到 $s^2 B'=4xB-(L-2)A$，于是
+即使 $C$ 舍入为 1，前两个投影仍能保留小角距信息。设 $s=\sin\Delta$， $L=\ell(\ell+1)$， $A=P_\ell'(x)$， $B=P_\ell''(x)$， $Y_m=s^m H_\ell^m(x)$。对勒让德方程求导得到 $s^2 B'=4xB-(L-2)A$，于是
 
 $$
 \begin{aligned}Y_1&=sA,&\quad\partial_\Delta Y_1&=xA-s^2B,\\ Y_2&=s^2B,&\quad s^{-1}\partial_\Delta Y_2&=(L-2)A-2xB,\\ A(1)&=L/2,&\quad B(1)&=L(L-2)/8.\end{aligned}\tag{37b}
@@ -556,7 +556,7 @@ $$
 \begin{aligned}(2\ell+1)xP_\ell^m&=(\ell+m)P_{\ell-1}^m+(\ell-m+1)P_{\ell+1}^m,\\ (1-x)S&=\sum_{\ell=m}^{\infty}(\mathcal D_m a)_\ell P_\ell^m(x).\end{aligned}\tag{38a}
 $$
 
-按 Wang 等（2017）第 3.3 节式（32）至（34）的记号，$F=a$，$G=\mathcal D_m F$。该文式（34）第二行中 $F_{\ell-1}$ 项的分母印为 $2\ell-3$。在式（38a）首行将 $\ell$ 换为 $\ell-1$，可知分母应为 $2\ell-1$，与 2007 年论文式（19）及 `qpwvint.f` 一致。取 $m=0$、$F_0=1$，其余系数为零。由 $(1-x)P_0=P_0-P_1$ 得 $G_1=-1$，按误印的分母则得到 $+1$。
+按 Wang 等（2017）第 3.3 节式（32）至（34）的记号， $F=a$， $G=\mathcal D_m F$。该文式（34）第二行中 $F_{\ell-1}$ 项的分母印为 $2\ell-3$。在式（38a）首行将 $\ell$ 换为 $\ell-1$，可知分母应为 $2\ell-1$，与 2007 年论文式（19）及 `qpwvint.f` 一致。取 $m=0$、 $F_0=1$，其余系数为零。由 $(1-x)P_0=P_0-P_1$ 得 $G_1=-1$，按误印的分母则得到 $+1$。
 
 固定 $m$，当 $\ell$ 增大时，两侧邻项的权重均趋于 $1/2$。因此一次变换的主项为中心二阶差分乘以 $-1/2$。连续施加两次同一算子，得到二阶变换。
 
@@ -584,7 +584,7 @@ $$
 
 Wang 与 Wang（2007）式（3）用 Hankel 积分说明这一分离思路。该文式（24）至（27）讨论静态地表点质量载荷，从负荷 Love 数 $h_n$ 和 $n l_n$ 中分别减去高阶极限 $h_\infty$ 和 $l_\infty$，再解析补回相应的场。第 4.3 节和第 5 节讨论了近源处与差分变换的结合。动态矩张量源需根据各自的谱确定参考项。
 
-启用 Kummer 修正时，QSSP2027 在每个频率下，对每个源通道的各径向谱 $U,V,W,E,F,G,P,Q$ 分别拟合参考项。本节局部记号 $L=\ell_f$ 表示该频率的最高可用球谐度，$s=\sin\Delta$，$q=1-x=2\sin^2(\Delta/2)$。按源通道取 $m=0,1,2$。
+启用 Kummer 修正时，QSSP2027 在每个频率下，对每个源通道的各径向谱 $U,V,W,E,F,G,P,Q$ 分别拟合参考项。本节局部记号 $L=\ell_f$ 表示该频率的最高可用球谐度， $s=\sin\Delta$， $q=1-x=2\sin^2(\Delta/2)$。按源通道取 $m=0,1,2$。
 
 $$
 \ell\ge m,\qquad b_\ell=z^\ell\frac{\ell!}{(\ell+m)!}\sum_{k=0}^{p}c_k\left(\frac{\ell}{L}-1\right)^k,\qquad z=\frac{\min(r_s,r_j)}{\max(r_s,r_j)}.\tag{39b}
@@ -608,7 +608,7 @@ $$
 R_m=\sum_{k=0}^p c_k\left(\frac{z\partial_z}{L}-1\right)^k(s^m\mathcal G)=s^m\sum_{k=0}^p c_k\, k!\,[t^k]\!\left(e^{-t}\mathcal G(ze^{t/L},x)\right).\tag{39e}
 $$
 
-若 $z=1$ 且 $\Delta>0$，取 $z\to1^-$ 时的 Abel 极限。$z=x=1$ 对应点源重合奇点。式（39e）的解析参考场包含全部球谐度，给残差加窗与给原谱直接加窗的结果一般不同。
+若 $z=1$ 且 $\Delta>0$，取 $z\to1^-$ 时的 Abel 极限。 $z=x=1$ 对应点源重合奇点。式（39e）的解析参考场包含全部球谐度，给残差加窗与给原谱直接加窗的结果一般不同。
 
 ### 参考场的角导数
 
@@ -624,7 +624,7 @@ $$
 \begin{aligned}y&=s^m\mathcal G,\qquad y_\theta=mxs^{m-1}\mathcal G-s^{m+1}\mathcal G_x,\\y_\phi&=\kappa_m s^{m-1}\mathcal G,\\H_{\theta\theta}&=m(m-1)s^{m-2}\mathcal G+s^m[-m^2\mathcal G-(2m+1)x\mathcal G_x+s^2\mathcal G_{xx}],\\H_{\phi\phi}&=-m(m-1)s^{m-2}\mathcal G-s^m(m\mathcal G+x\mathcal G_x),\\H_{\theta\phi}&=\kappa_m[(m-1)xs^{m-2}\mathcal G-s^m\mathcal G_x].\end{aligned}\tag{39g}
 $$
 
-在轴线上先省去系数为零的项，再计算 $s$ 的幂。$y,y_\theta,y_\phi,H_{\theta\theta},H_{\phi\phi},H_{\theta\phi}$ 依次对应直接求和中的 `y`、`dy`、`qy`、`htt`、`hpp` 和 `htp`。对每一度，负迹 $-H_{\theta\theta}-H_{\phi\phi}$ 给出 $\ell(\ell+1)y$。对这些核分别按式（39e）提取系数，只需对残差做数值求和。
+在轴线上先省去系数为零的项，再计算 $s$ 的幂。 $y,y_\theta,y_\phi,H_{\theta\theta},H_{\phi\phi},H_{\theta\phi}$ 依次对应直接求和中的 `y`、`dy`、`qy`、`htt`、`hpp` 和 `htp`。对每一度，负迹 $-H_{\theta\theta}-H_{\phi\phi}$ 给出 $\ell(\ell+1)y$。对这些核分别按式（39e）提取系数，只需对残差做数值求和。
 
 ### 参考谱拟合与检验
 
@@ -638,9 +638,9 @@ $$
 
 ### 同深度点源与 Abel 极限
 
-当 $r_j=r_s$ 时，式（39b）中的 $z^\ell$ 恒等于 1。源列及角导数可能不再随球谐度增大而衰减。以式（32）中产生 $2\ell+1$ 因子的球面狄拉克分布展开为例。在源坐标系赤道上，$P_{2k}(0)=(-1)^k\binom{2k}{k}4^{-k}\sim(-1)^k/\sqrt{\pi k}$。因此 $(2\ell+1)P_\ell(0)$ 的偶数项绝对值反而增大。不断提高普通级数的截断度无法恢复该项在源外的取值。
+当 $r_j=r_s$ 时，式（39b）中的 $z^\ell$ 恒等于 1。源列及角导数可能不再随球谐度增大而衰减。以式（32）中产生 $2\ell+1$ 因子的球面狄拉克分布展开为例。在源坐标系赤道上， $P_{2k}(0)=(-1)^k\binom{2k}{k}4^{-k}\sim(-1)^k/\sqrt{\pi k}$。因此 $(2\ell+1)P_\ell(0)$ 的偶数项绝对值反而增大。不断提高普通级数的截断度无法恢复该项在源外的取值。
 
-为分离奇异项，先将参考级数各项乘以收敛因子 $\rho^\ell$，其中 $0<\rho<1$。对固定的 $q>0$，在式（39d）中令 $\rho\uparrow1$，则 $H\to2q$，$B\to q+\sqrt{2q}$。记 $w=\sin(\Delta/2)$，得到
+为分离奇异项，先将参考级数各项乘以收敛因子 $\rho^\ell$，其中 $0<\rho<1$。对固定的 $q>0$，在式（39d）中令 $\rho\uparrow1$，则 $H\to2q$， $B\to q+\sqrt{2q}$。记 $w=\sin(\Delta/2)$，得到
 
 $$
 \lim_{\rho\uparrow1} s^m\mathcal G(\rho,x)
@@ -660,13 +660,13 @@ $$
 
 该极限在源外为零，与集中于震源的狄拉克分布一致。若 $x=1$，右端等于 $(1+\rho)/(1-\rho)^2$，随 $\rho\uparrow1$ 发散。有限球谐度、选取源面的一侧或 Abel 延拓都不能赋予点源重合处有限的物理取值。
 
-下文的幂次选择可用局部尺度分析说明。当水平波数 $k\simeq(\ell+1/2)/r_s$ 很大时，以 $\zeta$ 表示局部法向坐标。由连续性及导数跳量，标量方程 $(\partial_\zeta^2-k^2)G=-\delta(\zeta)$ 的衰减解是 $G=e^{-k|\zeta|}/(2k)$。在 $\zeta=0$ 处，$1/k$ 与震源因子 $2\ell+1$ 的主阶相消。一次空间微分可再引入一个 $k$ 因子。因此力源位移从常数项开始试拟合，矩张量源或梯度各增加一幂。此分析给出候选幂次，分层弹性介质中的具体分量仍可能出现主项抵消。
+下文的幂次选择可用局部尺度分析说明。当水平波数 $k\simeq(\ell+1/2)/r_s$ 很大时，以 $\zeta$ 表示局部法向坐标。由连续性及导数跳量，标量方程 $(\partial_\zeta^2-k^2)G=-\delta(\zeta)$ 的衰减解是 $G=e^{-k|\zeta|}/(2k)$。在 $\zeta=0$ 处， $1/k$ 与震源因子 $2\ell+1$ 的主阶相消。一次空间微分可再引入一个 $k$ 因子。因此力源位移从常数项开始试拟合，矩张量源或梯度各增加一幂。此分析给出候选幂次，分层弹性介质中的具体分量仍可能出现主项抵消。
 
 若全波场中存在点源与接收点完全重合的源台对，程序对它们单独用原始有限带加窗求和，并给出警告。同深度参考谱只用于非零震中距。检验收敛性或对物理场插值时，应排除完全重合的节点。
 
 ### 同深度参考谱的求和
 
-对源检同深度、震中距非零的点源全波场，若 $L\ge48$，QSSP2027 单独构造参考谱。令 $\beta_{\ell m}=\ell!/(\ell+m)!$，$y_\ell=(\ell+1/2)/L$。拟合和试算指标均直接计算 $y_\ell$ 的各次幂。仅在合成时才使用式（39h4）的指数展开。
+对源检同深度、震中距非零的点源全波场，若 $L\ge48$，QSSP2027 单独构造参考谱。令 $\beta_{\ell m}=\ell!/(\ell+m)!$， $y_\ell=(\ell+1/2)/L$。拟合和试算指标均直接计算 $y_\ell$ 的各次幂。仅在合成时才使用式（39h4）的指数展开。
 
 $$
 b_\ell^{\rm fit}=\beta_{\ell m}\sum_{p=-3}^{p_*} c_p y_\ell^p,\qquad
@@ -679,7 +679,7 @@ $$
 
 式（32）中的第 1、4 列为力源。矩张量源相对力源多一次空间微分，因此最高幂次增加 1。求梯度也会增加一个球谐度因子。水平势 $V,W$ 在合成时还需取角导数，表中列出的是取角导数前的幂次。
 
-在伽马积分中令 $u=t y_\ell$，得到负幂项的拉普拉斯积分。以 $t_0^*=0$ 和 $t_j^*=64\cdot2^{j-25}$（$1\le j\le 25$）为端点划分 25 段，每段使用八点高斯–勒让德求积。记节点和权重为 $t_i,\omega_i$。
+在伽马积分中令 $u=t y_\ell$，得到负幂项的拉普拉斯积分。以 $t_0^{\ast}=0$ 和 $t_j^{\ast}=64\cdot2^{j-25}$（ $1\le j\le 25$）为端点划分 25 段，每段使用八点高斯–勒让德求积。记节点和权重为 $t_i,\omega_i$。
 
 $$
 \begin{aligned}
@@ -700,13 +700,13 @@ R_m(x)=\lim_{\rho\uparrow1}\sum_{p=0}^{p_*} c_p
 +\sum_i d_i F_m(z_i,x).\tag{39h5}
 $$
 
-若 $p_*<0$，第一项为空和。减去和补回参考谱时使用相同的求积节点和权重。即便低阶处的积分近似较差，有限求积仍使参考谱有界，低阶谱与参考谱之差保留在残差中。角导数由式（39f）和（39g）给出。
+若 $p_{\ast}<0$，第一项为空和。减去和补回参考谱时使用相同的求积节点和权重。即便低阶处的积分近似较差，有限求积仍使参考谱有界，低阶谱与参考谱之差保留在残差中。角导数由式（39f）和（39g）给出。
 
-同深度拟合从 $\lfloor0.60L\rfloor$ 开始，每隔 $1+\lfloor L/512\rfloor$ 度取样，直至 $L$。将谱除以 $\beta_{\ell m}$，用不超过 $\lfloor0.85L\rfloor$ 的样本拟合，余下的样本用于检验。从 $p_*$ 起逐次加入较低幂直至 $-3$，用两遍正交化的 QR 分解求解，并对缩放后的样本使用式（39h）。新模型的误差平方低于上次接受值的四分之一时才替换。若投影后新列的范数不超过 $10^{-12}$ 或已接受模型的相对误差平方小于 $10^{-20}$，则提前停止。检验段信号能量为零或低于浮点数的有效范围，或所有拟合都未通过时，保留原谱。
+同深度拟合从 $\lfloor0.60L\rfloor$ 开始，每隔 $1+\lfloor L/512\rfloor$ 度取样，直至 $L$。将谱除以 $\beta_{\ell m}$，用不超过 $\lfloor0.85L\rfloor$ 的样本拟合，余下的样本用于检验。从 $p_{\ast}$ 起逐次加入较低幂直至 $-3$，用两遍正交化的 QR 分解求解，并对缩放后的样本使用式（39h）。新模型的误差平方低于上次接受值的四分之一时才替换。若投影后新列的范数不超过 $10^{-12}$ 或已接受模型的相对误差平方小于 $10^{-20}$，则提前停止。检验段信号能量为零或低于浮点数的有效范围，或所有拟合都未通过时，保留原谱。
 
 ### 自适应选择差分阶数
 
-在每个频率下，分别估计位移、梯度和重力对截断的敏感性。由 $P_\ell^m$ 在测度 $dx/2$ 下的正交性，$h=0$ 时得到下列 Parseval 范数。估算导数的贡献时，每阶导数增加一个因子 $\ell(\ell+1)$。当 $h=0$ 时，幂因子恒取 1。
+在每个频率下，分别估计位移、梯度和重力对截断的敏感性。由 $P_\ell^m$ 在测度 $dx/2$ 下的正交性， $h=0$ 时得到下列 Parseval 范数。估算导数的贡献时，每阶导数增加一个因子 $\ell(\ell+1)$。当 $h=0$ 时，幂因子恒取 1。
 
 $$
 \|v\|_{m,h}^2=\sum_{\ell=m}^{M_0}\frac{(\ell+m)!}{(2\ell+1)(\ell-m)!}[\ell(\ell+1)]^h\,|v_\ell|^2.\tag{39i}
@@ -718,7 +718,7 @@ $$
 \eta_d=\max\!\left(\eta_*,\sqrt{\sum_{a\in\mathcal C}\frac{\|(t_d-t_d^\prime)\mathcal D_m^d e\|_{m,h}^{\,2}}{\|e\|_{m,h}^{\,2}}}\right),\qquad \eta_*=64\,\epsilon_{64}.\tag{39j}
 $$
 
-当 $L\ge12$ 时，全波计算中各阶外窗 $t_d$ 的上限为 $M_d=L-1-d$，内窗 $t_d^\prime$ 的上限为 $\lfloor0.9M_d\rfloor$。两窗的低端相同，各自上限乘以 $0.8$ 后向下取整，作为高端衰减起点。分母采用 $m$ 至 $M_0=L-1$ 的未加窗残差。指定慢度带、$L<12$ 或 $\eta_0=\eta_*$ 时只取 $d=0$。
+当 $L\ge12$ 时，全波计算中各阶外窗 $t_d$ 的上限为 $M_d=L-1-d$，内窗 $t_d^\prime$ 的上限为 $\lfloor0.9M_d\rfloor$。两窗的低端相同，各自上限乘以 $0.8$ 后向下取整，作为高端衰减起点。分母采用 $m$ 至 $M_0=L-1$ 的未加窗残差。指定慢度带、 $L<12$ 或 $\eta_0=\eta_{\ast}$ 时只取 $d=0$。
 
 当 $q>0$ 时，以相同的尺度 $E_d$ 估计不相关误差和同向偏差，按下式求非负权重。这是保守的数值估计，不能保证真实误差的上界。
 
@@ -726,7 +726,7 @@ $$
 \underset{\beta_d\ge 0,\;\sum_d\beta_d=1}{\operatorname{minimize}}\quad\sum_{d=0}^2(E_d\beta_d)^2+\left(\sum_{d=0}^2 E_d\beta_d\right)^2,\qquad E_d=\frac{\eta_d}{q^d}.\tag{39k}
 $$
 
-令 $r_d=q^d/\eta_d$、$T=\sum E_d\beta_d$。由 KKT 条件，正权阶满足 $E_d^2\beta_d+E_dT=\lambda$，其中 $\lambda$ 是公共乘子。零权阶满足 $E_dT\ge\lambda$。代入 $\tau=T/\lambda$ 并归一化，得到
+令 $r_d=q^d/\eta_d$、 $T=\sum E_d\beta_d$。由 KKT 条件，正权阶满足 $E_d^2\beta_d+E_dT=\lambda$，其中 $\lambda$ 是公共乘子。零权阶满足 $E_dT\ge\lambda$。代入 $\tau=T/\lambda$ 并归一化，得到
 
 $$
 \begin{aligned}\tau&=\frac{\sum_{d\in\mathcal A}r_d}{1+|\mathcal A|},\qquad \mathcal A=\{d:r_d>\tau\},\\ \beta_d&=\frac{r_d(r_d-\tau)_+}{Z},\qquad Z=\sum_i r_i(r_i-\tau)_+.\end{aligned}\tag{39l}
@@ -762,7 +762,7 @@ $$
 
 ### 零震中距处的统一坐标基
 
-近轴时 $a=\operatorname{atan2}(E,-N)$，$b=\operatorname{atan2}(-E',N')$，带撇号的投影由接收点指向震源。$\Delta=0$ 时方位角无定义。经度相同时，完整基与紧凑基都在源端和接收端沿正北方向取极限。
+近轴时 $a=\operatorname{atan2}(E,-N)$， $b=\operatorname{atan2}(-E',N')$，带撇号的投影由接收点指向震源。 $\Delta=0$ 时方位角无定义。经度相同时，完整基与紧凑基都在源端和接收端沿正北方向取极限。
 
 $$
 a=b=\pi,\qquad (u_E,u_N,u_U)=(-u_\phi,u_\theta,u_r).\tag{42a}
@@ -778,7 +778,7 @@ $$
 
 ## 11  震源时间函数、重力和逆变换
 
-令 $s=\mathrm i\omega$，$x=(f+\mathrm i f_i)\tau$。将归一化脉冲 $w(t)=2\sin^2(\pi t/\tau)/\tau$ 在 $[0,\tau]$ 积分，展开余弦项为两个指数，并合并三个频率分母，得到 `swavelet.f` 的表达式。
+令 $s=\mathrm i\omega$， $x=(f+\mathrm i f_i)\tau$。将归一化脉冲 $w(t)=2\sin^2(\pi t/\tau)/\tau$ 在 $[0,\tau]$ 积分，展开余弦项为两个指数，并合并三个频率分母，得到 `swavelet.f` 的表达式。
 
 $$
 W_0(x)=\int_0^\tau w(t)e^{-st}\,dt=\frac{\mathrm i(e^{-2\pi\mathrm i x}-1)}{2\pi x(1-x^2)},\qquad W_0(0)=1,\quad W_0(1)=-1/2.\tag{43}
@@ -790,7 +790,7 @@ $$
 D_0=1,\quad D_1=(3+x_a)/4,\qquad D_\ell=\frac{(2\ell-1)x_a D_{\ell-1}+(4-\ell)D_{\ell-2}}{\ell+3}.\tag{44}
 $$
 
-重力向量由位势梯度合成。令 $\Gamma$ 为自由空气梯度，$u_z,g_z$ 表示逆变换前的谱通道。重力仪响应还包括垂向运动引起的高度变化与惯性加速度。
+重力向量由位势梯度合成。令 $\Gamma$ 为自由空气梯度， $u_z,g_z$ 表示逆变换前的谱通道。重力仪响应还包括垂向运动引起的高度变化与惯性加速度。
 
 $$
 \Gamma=-2g/r_j+4\pi G_N\rho_{\rm above},\qquad M_g=(-g_z+\Gamma u_z)/s+s u_z .\tag{45}
@@ -802,7 +802,7 @@ $$
 v_n=\Delta f\,e^{-2\pi f_i n\Delta t}\operatorname{Re}\sum_{k=0}^{N-1}\tilde A_k\,e^{2\pi\mathrm i kn/N}.\tag{46}
 $$
 
-在 $(j+1)d$ 线性插值得 $v_j^*$，末端钳位。程序以 $j=0$ 为首个输出行，三种模式为积分、直接输出和后向差分。
+在 $(j+1)d$ 线性插值得 $v_j^{\ast}$，末端钳位。程序以 $j=0$ 为首个输出行，三种模式为积分、直接输出和后向差分。
 
 $$
 u_j=d\sum_{h=0}^{j-1}v_h^*,\qquad \dot u_j=v_j^*,\qquad \ddot u_j=(v_j^*-v_{j-1}^*)/d,\quad v_{-1}^*=v_0^* .\tag{47}
@@ -812,14 +812,21 @@ $$
 
 ## 12  独立编译和输入文件
 
-在仓库根目录执行下列命令。GNU Make 应能找到 gfortran。也可以使用 `-O3 -std=legacy -ffixed-line-length-none` 先编译 `qpalloc.f`，再编译其余固定格式源并链接。程序从标准输入读取文件名，无需安装 Python。
+在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwang 仓库运行，将 `SourceCode` 和 `InputFile` 都换成 `fortran_src_codes/qssp2027_src`。程序从标准输入读取文件路径。按平台选择下列命令。
 
-```text
-make -C SourceCode
+```powershell
 # Windows PowerShell
-'InputFile/qssp_multi.inp' | .\SourceCode\qssp2027.exe
-# Linux
-echo InputFile/qssp_multi.inp | ./SourceCode/qssp2027.bin
+make -C SourceCode
+New-Item -ItemType Directory -Path .\run -ErrorAction Stop
+Set-Location -LiteralPath .\run
+'../InputFile/qssp_multi.inp' | & '..\SourceCode\qssp2027.exe'
+```
+
+```bash
+# Linux or WSL
+make -C SourceCode
+mkdir run && cd run &&
+  echo ../InputFile/qssp_multi.inp | ../SourceCode/qssp2027.bin
 ```
 
 `InputFile/qssp2027.inp` 为单深度示例。原版 2024 文件可保留标量深度和全部原有字段，此时用旧积分，阈值为 24。多深度示例的前几行如下。
@@ -837,7 +844,7 @@ MULTI 4
 
 接收行按深度、频谱前缀和输出前缀排列。三者在各行间分别唯一，顺序任意。程序不创建目录。用目录前缀时请保留末尾分隔符。路径相对运行目录解析。保留原频谱目录和输出文件名前缀字段作占位。其余参数与 2024 顺序一致。
 
-在新目录运行示例，四个深度共写出 32 份频谱和 216 份时间序列，例如 `z03_U_green` 和 `z03_mrr_stress_ee.dat`。台站数为 0 时只写谱。复用时将每个源谱记录最后的计算标志由 1 改为 0。
+默认文本模式下，四个深度共写出 32 个频谱文件和 216 个波形文件，例如 `z03_U_green` 和 `z03_mrr_stress_ee.dat`。在程序名后加 `--binary` 可按台站顺序写出无表头的 float32 振幅。例如 `z03_mrr_disp_z.bin` 包含 3 个台站各 32 个连续样点。频谱格式保持不变。台站数为 0 时只写谱。复用时将每个源谱记录最后的计算标志由 1 改为 0。
 
 ### 启用自动估算与自适应截断
 
@@ -856,7 +863,7 @@ QSSP2027 1 24 1 1e-4
 1 1 0 0
 ```
 
-此例源深 10 km，接收深度 3 km，两者之间 $v_S=3.46$ km/s。由式（31b）至（31d）得 $p_s=1.25/3.46\simeq0.36127$ s/km，$H=2500$。在 0.0625 Hz 处，不计上一频率的初始估算为 $2500+904=3404$ 度，自动上限为 28563 度。
+此例源深 10 km，接收深度 3 km，两者之间 $v_S=3.46$ km/s。由式（31b）至（31d）得 $p_s=1.25/3.46\simeq0.36127$ s/km， $H=2500$。在 0.0625 Hz 处，不计上一频率的初始估算为 $2500+904=3404$ 度，自动上限为 28563 度。
 
 `0.0625` 之后的 0 表示自动估算最大慢度。最后一行的 `1 1` 启用两类波，`0 0` 表示自动估算低频初值与最高球谐度上限。三个参数均可单独置零。若指定正的最高球谐度上限，数值至少为 12 且不能小于输入的低频参数。
 
@@ -932,7 +939,7 @@ $$
 
 `receiver_depth_batch_size=None` 将一个源深的所有接收深度放入同一批。值 1 可作独立分层对照。`check_finished=True` 校验标记、参数与输出。`cal_spec=False` 只复用模型、分组、谱参数和文件尺寸均匹配的 2027 谱。频谱缺失时重新启用计算。改变输出选择会替换该库内本批的旧分量，需要保留旧结果时另建目录。
 
-设 $B$ 为深度数，$N_r$ 为台站数，$N_b$ 在普通、完整基源、紧凑模式下分别为 1、6、4。每个频率保留 24 个球型量和 4 个环型量。主要增量为
+设 $B$ 为深度数， $N_r$ 为台站数， $N_b$ 在普通、完整基源、紧凑模式下分别为 1、6、4。每个频率保留 24 个球型量和 4 个环型量。主要增量为
 
 $$
 M_{\rm depth}=448B(n_{\rm alloc}+1),\quad M_{\rm trace}=16(N/2)N_rN_b C,\quad S_{\rm spec}=672B\sum_f(\ell_f+1).\tag{49}
@@ -955,7 +962,7 @@ Separate depths vs. MULTI, 3 stations
 3/10/0 km, self-gravity       2.541       0.973      2.61
 ```
 
-第二组的基准是重复运行已优化的单深度版。两组加速比不能直接相乘。设 $x$ 为原版结果，$y$ 为新版结果，对每个接收深度和物理量汇总六个基源、各分量和每个台站的全部有效采样。
+第二组的基准是重复运行已优化的单深度版。两组加速比不能直接相乘。设 $x$ 为原版结果， $y$ 为新版结果，对每个接收深度和物理量汇总六个基源、各分量和每个台站的全部有效采样。
 
 $$
 \delta_2=\frac{\sqrt{\sum_i(y_i-x_i)^2}}{\sqrt{\sum_i x_i^2}},\qquad \delta_\infty=\max_i|y_i-x_i|.\tag{50}
@@ -1023,7 +1030,7 @@ rota, rota_rate               E              N Z         18    8
 gravimeter                    scalar         -            6    4
 ```
 
-在 NED 中把矩张量按方位角 $\alpha$ 转入参考系。令 $Q$ 为绕向下轴旋转 $\alpha$ 的矩阵，$m=Q^TMQ$。将水平对角项分解为平均量及差量，定义
+在 NED 中把矩张量按方位角 $\alpha$ 转入参考系。令 $Q$ 为绕向下轴旋转 $\alpha$ 的矩阵， $m=Q^TMQ$。将水平对角项分解为平均量及差量，定义
 
 $$
 \begin{aligned}p&=\operatorname{tr}(m)/3,\quad c=m_{dd}-p,\quad h=(m_{nn}-m_{ee})/2,\\ m_{nn}&=p-c/2+h,\quad m_{ee}=p-c/2-h .\end{aligned}\tag{54}
@@ -1086,7 +1093,7 @@ $$
 \Delta M=\frac{\pi(r-b)}{3}\left\{\rho_b\left[(b+r)^2+2b^2\right]+\rho(r)\left[(b+r)^2+2r^2\right]\right\}.\tag{58}
 $$
 
-`qpalloc.f` 中的 `qplinmass` 直接使用这两个正权重，避免求斜率和相近大数幂的差。$r=b$ 时增量质量为零。常密度时上式退化为均匀球壳质量。对 $r>b$，由引力和体积平均的定义得
+`qpalloc.f` 中的 `qplinmass` 直接使用这两个正权重，避免求斜率和相近大数幂的差。 $r=b$ 时增量质量为零。常密度时上式退化为均匀球壳质量。对 $r>b$，由引力和体积平均的定义得
 
 $$
 g(r)=\frac{b^2g(b)+G_N\Delta M}{r^2},\qquad \bar\rho=\frac{3\Delta M}{4\pi(r-b)(r^2+rb+b^2)} .\tag{59}
@@ -1102,7 +1109,7 @@ $$
 
 `tests/test_linear_gravity.f90` 从三个实际微分矩阵的元素反求重力。测试涵盖密度递增、递减、常量、一米薄层和从地心延伸的子层，共 24 个半径。与四倍精度多项式解析积分相比，最大相对误差不超过 $9.83\times10^{-16}$。
 
-波形输出。求解和逆变换保持双精度，八类非格式化格林频谱的复数实部和虚部各为 64 位。`transfs2t.f` 将时间和振幅一次舍入到 float32，再以九位有效数字（`ES15.8E2`）写出。读取时按空白符分列并转为 float32。库内波形、读出的基与合成时序均为 float32。若舍入后的相邻时刻不可区分，请按样点序号和采样间隔定位。
+波形输出。求解和逆变换保持双精度，八类非格式化格林频谱的复数实部和虚部各为 64 位。文本模式下，`transfs2t.f` 按 float32 写出时间和振幅，保留九位有效数字（`ES15.8E2`）。读取时按空白符分列并转为 float32。二进制文件只保存 float32 振幅。库内波形、读出的基与合成时序均为 float32。若舍入后的相邻时刻不可区分，请按样点序号和采样间隔定位。
 
 旧库须重算频谱和波形。首次用 Python 重建时应使用新目录和 `cal_spec=True`，文件大小相同不能保证重力算法一致。
 
@@ -1130,10 +1137,10 @@ $$
 
 在 `qpwvint.f` 中，`direct_angular` 对 $d=0$ 使用式（37b），`diff_angular` 对 $d=1,2$ 使用相邻度移位后的系数。角向移阶之前，`prepare_reference` 和 `fit_reference` 按式（39b）、（39h）从各原始谱中减去通过验证的参考项。实际差分递推仍作用于相应的角向系数，保留导数引起的移阶。`assess_tail` 与 `tail_power` 计算式（39i）和（39j）。对每个源台对，`choose_orders` 按式（39k）至（39m）选择阶次，`restore_reference` 按式（39c）至（39g）补回解析核。
 
-源检半径相等时，`qpalloc.f` 中的 `qp_plane_basis`、`qp_plane_fit` 和 `qp_plane_subtract` 构造式（39h3）和（39h4）的参考谱，检验预留的球谐度样本并形成残差。`qpwvint.f` 中的 `restore_reference` 计算式（39h5）及其角导数。两次求和分开处理重合点与非重合点。`qpstart6a.f` 的 `qp_hankel_psv` 和 `qpstart2t.f` 的 SH 分支只为需要的辐射边界计算汉克尔函数比值，按层和波型缓存已计算的度数范围，直至下一轮试算或下一频率。
+源检半径相等时，`qpalloc.f` 中的 `qp_plane_basis`、`qp_plane_fit` 和 `qp_plane_subtract` 构造式（39h3）和（39h4）的参考谱，检验预留的球谐度样本并形成残差。`qpwvint.f` 的 `restore_reference` 与 `restore_inverse` 分别求和式（39h5）中的非负幂与负幂项，`project_reference` 处理角导数。重合点另行计算。`qpstart6a.f` 的 `qp_hankel_psv` 和 `qpstart2t.f` 的 SH 分支只为需要的辐射边界计算汉克尔函数比值，按层和波型缓存已计算的度数范围，直至下一轮试算或下一频率。
 
 紧凑基。`qpgetinp.f` 的基源模式 0、1、2 分别令 `nbasis` 为 1、6、4。模式 2 设置 `compact_basis`，仅用于第 17 节参考几何。式（52）至（55）的反射奇偶性使 `qpwvint.f` 能把 tp、rp 的奇分量分别放入第 2、3 个工作槽。`qpfftinv.f` 内的 `emit` 仍按六个 RTP 标签选择槽号并跳过对称零道。源谱文件保持原样。
 
-时域输出。`swavelet.f` 和 `brunewvlet.f` 生成式（43）及其后所述的时间函数。合成时在 `qpwvint.f` 中乘以式（44）的有限源盘系数。`qpfftinv.f` 组合重力仪响应并按设置滤波，`transfs2t.f` 施加折合时间相位，调用 `four1w.f` 后插值、积分或差分，按式（45）至（47）写入文本波形。
+时域输出。`swavelet.f` 和 `brunewvlet.f` 生成式（43）及其后所述的时间函数。合成时在 `qpwvint.f` 中乘以式（44）的有限源盘系数。`qpfftinv.f` 组合重力仪响应并按设置滤波，`transfs2t.f` 施加折合时间相位，调用 `four1w.f` 后插值、积分或差分，按式（45）至（47）写入文本或二进制波形。
 
-Python 接口。`create_qssp2027.py` 生成输入、校验并转换波形，`_qssp2027.py` 选择独立道并变换基，`read_qssp2027.py` 按式（48）定位二进制记录，按式（54）和（55）合成指定矩张量。式（56）估算波形存储，式（50）用于对照误差。独立 Fortran 计算无需此转换。
+Python 接口。`create_qssp2027.py` 生成输入、校验波形并分发到库目录，`_qssp2027.py` 选择独立道并变换基，`read_qssp2027.py` 按式（48）定位二进制记录，按式（54）和（55）合成指定矩张量。式（56）估算波形存储，式（50）用于对照误差。独立运行无需 Python。
