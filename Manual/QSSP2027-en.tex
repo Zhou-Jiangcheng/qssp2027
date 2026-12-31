@@ -300,10 +300,114 @@ Near a turning point direct subtraction loses precision. Rationalize the differe
 I=c\left[\ln\frac{b(1+t_a)}{a(1+t_b)}-\delta\right],\qquad I_{k=0}=c\ln\frac{r_{\rm hi}}{r_{\rm lo}} .
 \end{equation}\endgroup
 Stop when integrated attenuation exceeds $A_*$. The nominal attenuation factor $e^{-A_*}$ with default $A_*=24$ does not bound time-series error. Atmospheric buoyancy retains its original estimate.\par
-Extend the common interval beyond the shallowest and deepest receivers and include the source. Restrict SH to connected solids. Use the largest individual low-frequency starting degree $\ell_0$ before the slowness cutoff.\par
+Extend the common interval beyond the shallowest and deepest receivers and include the source. Restrict SH to connected solids. With positive slowness and degree inputs and zero tolerance, use the largest low-frequency starting degree $\ell_0$ over all depths in the original rule.\par
 \begingroup\small\begin{equation}
 \ell_u=\min(\ell_{\rm cut},\max(\ell_0,\lfloor 2\pi R f_c p_{\rm cut}\rfloor)),\quad \ell_f=\min(\ell_u,\ell_0+\lfloor(\ell_u-\ell_0) f/f_c\rfloor).
 \end{equation}\endgroup
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Estimating the first cutoff}{trial7}\subt{Estimating the first cutoff}
+A propagation boundary limits the radial interval at fixed degree. A harmonic cutoff limits the number of degrees retained at fixed frequency. To choose the latter, let $r_s$ and $r_j$ denote source and receiver radii. With $\lambda_\ell=\ell(\ell+1)$, the spherical Laplacian in (A8) gives horizontal wavenumber $\sqrt{\lambda_\ell}/r$. At nonzero frequency a wave can propagate radially where\par
+\begingroup\small\begin{equation*}
+k_r^2\simeq(2\pi f/v)^2-\lambda_\ell/r^2\ge0
+\quad\Longrightarrow\quad
+\frac{\sqrt{\lambda_\ell}}{2\pi f}\le\frac{r}{v}.\tag{31a}
+\end{equation*}\endgroup
+For a wave that propagates along the entire radial path, the smallest $r_i/v_i$ is restrictive. Sample the interface speeds on both sides when available, using $v_S$ in solids and $v_P$ in fluids. Dividing the angular ray parameter by $r_s$ converts it to horizontal slowness at the source. As in SPGRN, the estimate adds a 25 percent margin and covers every receiver in the batch.\par
+\begingroup\small\begin{equation*}
+p_{sj}=\frac{1.25}{r_s}\min_{i\in\mathcal I_{sj}}\frac{r_i}{v_i},
+\qquad p_s=\max_j p_{sj},\qquad K(f)=\lceil 2\pi R f p_{\rm cut}\rceil .\tag{31b}
+\end{equation*}\endgroup
+A positive maximum slowness replaces $p_s$. Normally $p_{\rm cut}=p_s$. If the minimum turning depth lies more than one layer below the source, set $t=r_{\rm turn}/R$ at the top of that layer and take $p_{\rm cut}=\min(p_s,t(1+t^2/2)/v_{\rm turn})$. QSSP uses Earth radius $R$ in $K$ and the actual FFT frequency in Hz. Use km with s/km. The estimate uses $\sqrt{\lambda_\ell}\simeq\ell+1/2$ at large degree. Evanescent contributions can extend above $K$.\par
+At zero frequency the integrals in (30) telescope across adjacent sublayers. For a point source the leading radial decay is $\exp(-c\,a_j)$. A source disk of radius $a$ introduces the angular scale $a/r_s$ through (44). Use the larger scale for the initial estimate.\par
+\begingroup\small\begin{equation*}
+\sum_i c\ln\frac{r_{i,\rm hi}}{r_{i,\rm lo}}
+=c\left|\ln\frac{r_s}{r_j}\right|=c\,a_j,\qquad b_j=\max(a_j,a/r_s).\tag{31c}
+\end{equation*}\endgroup
+With $c\simeq\ell$, six decay lengths give the trial value $6/b_j$. Bound this initial guess to control cost. The disk scale is a smoothing heuristic, since its coefficients need not decay exponentially.\par
+\begingroup\small\begin{equation*}
+H_j=\begin{cases}
+\max(48,\min(2500,\lceil6/b_j\rceil)),&b_j>0,\\
+2500,&b_j=0,
+\end{cases}\qquad H=\max_j H_j .\tag{31d}
+\end{equation*}\endgroup
+The value 2500 limits only the initial low-frequency estimate. A positive \inlinecode{min\_harmonic} instead sets the end of the original search. Starting at 12, test $c\,a_j>A_*$ through the supplied degree. If none pass, use one degree above the input, or 12 if the input is below 12. Thus this parameter is a search limit. The final cutoff may lie on either side of it.\par
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Measuring the change between two cutoffs}{metric7}\subt{Measuring the change between two cutoffs}
+Let $n$ be the highest computed degree. The six columns in (32) have orders $m=(0,0,0,1,1,2)$. Multiply each complex spectrum in (33) by $D_\ell$ from (44), or by one for a point source, to get $u_\ell$. Work on copies. The stored radial spectra remain independent of station coordinates and output choices.\par
+At a point source's depth the spectrum can grow with degree. Fit the reference $b_\ell$ of (39h3) with $L=n$. Set $b_\ell=0$ for rejected fits, unequal radii or finite source disks. Reserve the upper neighbour and compare two tapered sums of the residual.\par
+\begingroup\small\begin{equation*}
+v_\ell=u_\ell-b_\ell,\qquad N=n-1,\quad
+M=\lfloor0.9N\rfloor,\quad k_t=\lfloor4t/5\rfloor .\tag{31e}
+\end{equation*}\endgroup
+\begingroup\small\begin{equation*}
+W_t(\ell)=\begin{cases}
+1,&\ell\le k_t,\\
+\cos^2\!\left(\dfrac{\pi(\ell-k_t)}{2(1+t-k_t)}\right),&k_t<\ell\le t,\\
+0,&\ell>t .
+\end{cases}\tag{31f}
+\end{equation*}\endgroup
+For $S_t=\sum_{\ell=m}^N W_t(\ell)v_\ell P_\ell^m(x)$, orthogonality removes cross terms from the integral of $|S_N-S_M|^2$. Each surface gradient contributes one factor $\lambda_\ell$ to the squared norm by (A8). A second factor weights sensitivity to second derivatives.\par
+\begingroup\small\begin{equation*}
+\frac12\int_{-1}^1 P_\ell^m P_k^m\,dx
+=\delta_{\ell k}\frac{(\ell+m)!}{(2\ell+1)(\ell-m)!},\qquad
+w_{\ell h}=\frac{(\ell+m)!\,\lambda_\ell^h}{(2\ell+1)(\ell-m)!} .\tag{31g}
+\end{equation*}\endgroup
+Normalize the squared change $B$ by the original tapered power $A$. Omit zero or underflowing denominators. Use $\lambda_\ell^0=1$ even for degree zero. For $h=0$ the numerator is the squared $L_2$ change under $dx/2$.\par
+\begingroup\small\begin{equation*}
+\begin{aligned}
+B&=\sum_{\ell=m}^N w_{\ell h}|v_\ell|^2[W_N(\ell)-W_M(\ell)]^2,\\
+A&=\sum_{\ell=m}^N w_{\ell h}|u_\ell|^2 W_N(\ell)^2 .
+\end{aligned}\tag{31h}
+\end{equation*}\endgroup
+The exponent $h$ counts the tangential derivatives, including those in the vector harmonics. For displacement $(U,V,W)$ take $h=(0,1,1)$. For gradients $(U,V,W,E,F,G)$ take $(1,2,2,0,1,1)$ and for gravity $(P,Q)$ take $(1,0)$.\par
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Adaptive extension and stopping conditions}{grow7}\subt{Adaptive extension and stopping conditions}
+The taper can hide an inaccurate extrapolation. For an equal-depth point source also check the untapered residual on all degrees above the fit interval through $N$, even when the fit sampled only some degrees.\par
+\begingroup\small\begin{equation*}
+T=\sum_{\ell=\lfloor0.85n\rfloor+1}^N w_{\ell h}|v_\ell|^2,\quad
+\epsilon_{j,m,u,h}^2=\frac{1}{A}
+\begin{cases}
+\max(B,T),& r_j=r_s,\ a=0,\\
+B,&\text{otherwise}.
+\end{cases}\tag{31h1}
+\end{equation*}\endgroup
+At equal depth for a point source, combine gravity terms within each source column. The tangential acceleration is a surface gradient of $P$ divided by $r_j$ and the radial term uses $Q$. The two components are orthogonal. Use $X_g=X_{P,1}/r_j^2+X_{Q,0}$ for each $X=A,B,T$ before taking the maximum in (31h1). This puts both components in the same units. Test all other variables separately.\par
+For positive \inlinecode{harmonic\_tolerance} $\tau$, require all groups at every receiver depth to pass.\par
+\begingroup\small\begin{equation*}
+\epsilon(f,n)=\max_j\max_{g}\max_{(m,u,h)\in g}\epsilon_{j,m,u,h}
+\le \tau .\tag{31i}
+\end{equation*}\endgroup
+\subt{Why test the residual?}
+Applying the difference transform (38a) twice would test the field multiplied by $(1-\cos\Delta)^2$. That weight is $\Delta^4/4+O(\Delta^6)$ close to the source. The corresponding squared norm gives very little weight to the region in which stress changes most quickly. The two recurrences can also subtract nearly equal complex numbers at high degrees. Equations (31h)–(31h1) test the spectrum left after removing the fitted singular part, before taking angular differences.\par
+This criterion estimates sensitivity to degree truncation. The separate fit check (39h) asks how well a reference predicts measured high degrees. Neither check samples receiver angles. A restricted slowness band can therefore have the same stored radial spectra as the full field even though the synthesis in Section 10 differs.\par
+\subt{Degree budget}
+A positive \inlinecode{max\_harmonic} sets the hard cap $C$. With zero input, use $K_s=\lceil 2\pi R f_c p_s\rceil$ before any turning-point filter and reserve extra degrees for evanescent tails. Solving $\exp(-n b)=\exp(-12)\tau^2$ for $n$ gives a conservative planning scale. The floor on $b$ keeps this empirical budget finite for nearly equal radii.\par
+\begingroup\small\begin{equation*}
+C_{\rm auto}=K_s+
+\begin{cases}
+\displaystyle\max\!\left(H,\max_j\left\lceil
+\frac{12+2\ln(1/\tau)}{\max(b_j,10^{-3})}\right\rceil\right),&\tau>0,\\
+H,&\tau=0 .
+\end{cases}\tag{31j}
+\end{equation*}\endgroup
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Choosing the next degree}{step7}\subt{Choosing the next degree}
+For $\tau>0$, let $n_-$ be the cutoff accepted at the preceding frequency. Use zero for the first frequency or after an unmet tolerance. Test all groups again at the current frequency. Let $e_i=\epsilon(f,n_i)$ and $U_i=\max(32,\lceil n_i/2\rceil)$.\par
+If $e_{i-1}>e_i>\tau$, extrapolate $\log e$ linearly to $\log\tau$ and add a 5 percent margin. On the first trial with $n_->0$ and $e_0>\tau$, use $d_0=0.08n_0\log(e_0/\tau)$ instead. If neither rule applies, set $s_i=U_i$. Here $\epsilon_{\rm mach}$ is machine precision.\par
+\begingroup\small\begin{equation*}
+\begin{aligned}
+n_0&=\min\{C,\max(48,H+K(f),\lfloor0.98n_-\rfloor)\},\\
+d_i&=\frac{1.05(n_i-n_{i-1})\log(e_i/\tau)}
+{\max(\epsilon_{\rm mach},\log(e_{i-1}/e_i))},\\
+s_i&=\min\{U_i,\max(32,\lceil n_i/25\rceil,\lceil d_i\rceil)\},\\
+n_{i+1}&=\min\{C,n_i+s_i\}.
+\end{aligned}\tag{31k}
+\end{equation*}\endgroup
+Extend only if there is room and the path filter leaves the trial intact. Reuse the unit-jump solutions already computed. Refresh the auxiliary tables for the new range and solve only for additional degrees across the batch. Evaluate Hankel ratios on demand at radiation boundaries.\par
+With $\tau=0$ and any automatic input, use $\min(C,H+K(f))$ without testing. For three positive controls and $\tau=0$, use (31). Path filters can lower the cutoff. If $N<8$ or an equal-depth point source has $n<48$, the test returns 1 for all groups.\par
+With automatic estimation or refinement, an explicit cap $C<K_s$ triggers \inlinecode{WARNING: degree limit below estimated band} for that source. For $\tau>0$, the solver reports \inlinecode{WARNING: harmonic tolerance unmet} if (31i) fails and no extension is possible. The same warning applies when $C<K(f)$ and the minimum turning-depth filter is inactive (\inlinecode{lylwa=0}), even if (31i) passes. The solver still writes the spectrum. This per-frequency check uses $K(f)$ alone, so a cap below $H+K(f)$ may still cover the band. Repeat with a larger cap and compare signed waveforms, including stress at the nearest receivers. A small measured change does not bound the unknown tail or the relative error of a single component at a radiation node.\par
+At the source depth $A$ itself may grow with $n$. Check small offsets independently. The tolerance controls a relative spectral indicator, with no guarantee that the signed stress error decreases as $n$ grows. Section 10 selects the difference order during synthesis without changing the stored degrees.\par
+At equal depth, test the point-source solution at nonzero offsets. Change the degree limit, tolerance and radial decay threshold separately and compare the signed traces. Check the actual degrees in the log. A pair of runs at the same cutoff provides no evidence of convergence. Where the medium is continuous, a second check is to approach the target depth from either side at fixed nonzero distance.\par
 \sect{8}{From unit jumps to Green spectra}\label{pg8}
 \normalbody
 Use coordinate vectors $e_i$. Multiply the spheroidal unit-jump solution by a column $b$ and the toroidal solution by $d$. The point-source expansion and area $r_s^2d\Omega$ give $s_\ell=(2\ell+1)/(4\pi r_s^2)$. Set $a_s=(\tilde v_{S,s}/\tilde v_{P,s})^2$.\par
@@ -401,11 +505,61 @@ Differentiate in $\theta=\Delta$ with $\partial_\theta=-s\partial_x$. After fact
 \end{equation*}\endgroup
 Omit terms with zero prefactors before evaluating powers of $s$ on an axis. The six quantities, in order, correspond to \inlinecode{y}, \inlinecode{dy}, \inlinecode{qy}, \inlinecode{htt}, \inlinecode{hpp} and \inlinecode{htp} in the direct sum. For each degree the negative trace $-H_{\theta\theta}-H_{\phi\phi}$ supplies $\ell(\ell+1)y$. Apply the same coefficient extraction (39e) to all these kernels. Only the remaining spectra need numerical summation.\par
 \subt{Fitting and testing the reference}
-The full-wave point-source calculation tries (39b) when $L\ge48$ and $3\le-L\log z\le24$. Fit degrees $\lfloor0.60L\rfloor$ through $\lfloor0.85L\rfloor$ by QR with two orthogonalization passes. Test $p=0,1,2,3$ in order. Keep the first candidate that meets the following tolerance on the withheld tail $J$.\par
+For unequal radii, the full-wave point-source calculation tries (39b) when $L\ge48$ and $3\le-L\log z\le24$. Fit degrees $\lfloor0.60L\rfloor$ through $\lfloor0.85L\rfloor$ by QR with two orthogonalization passes. Test $p=0,1,2,3$ in order. Keep the first candidate that meets the following tolerance on the withheld tail $J$.\par
 \begingroup\small\begin{equation*}
 \frac{\|a-b\|_{2,\,J}^2}{\|a\|_{2,\,J}^2}\le 10^{-5},\qquad J=\{\lfloor0.85L\rfloor+1,\ldots,L\}.\tag{39h}
 \end{equation*}\endgroup
-The relative $L_2$ tolerance is about $0.316\%$. Continue through the cubic fit, replacing the current candidate only if the new relative $L_2$ error on $J$ is at most one tenth of the retained value (a factor of $0.01$ in squared error). Stop early if the retained squared relative error is at most $10^{-20}$. Skip a tail with energy $\sum_{\ell\in J}|a_\ell|^2$ below $10^{-24}$ of the total. Equal source and receiver radii, a finite source disk or a restricted slowness band disable this fit. If no fit is accepted, take $b=0$ for that spectrum. The validation test measures agreement within the computed band and gives no bound on the uncomputed tail.\par
+The relative $L_2$ tolerance is about $0.316\%$. Continue through the cubic fit, replacing the current candidate only if the new relative $L_2$ error on $J$ is at most one tenth of the retained value (a factor of $0.01$ in squared error). Stop early if the retained squared relative error is at most $10^{-20}$. Skip a tail with energy $\sum_{\ell\in J}|a_\ell|^2$ below $10^{-24}$ of the total. A finite source disk or a restricted slowness band disables the Kummer correction. If no fit is accepted, take $b=0$ for that spectrum. The validation test measures agreement within the computed band and gives no bound on the uncomputed tail.\par
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Equal-depth point sources and the Abel limit}{abel10}\subt{Equal-depth point sources and the Abel limit}
+For $r_j=r_s$, the factor $z^\ell$ in (39b) equals one. The source weights and angular derivatives can then grow with degree. Consider the angular delta expansion that gives the factor $2\ell+1$ in (32). At the equator of the source frame, $P_{2k}(0)=(-1)^k\binom{2k}{k}4^{-k}\sim(-1)^k/\sqrt{\pi k}$. Thus the even terms of $(2\ell+1)P_\ell(0)$ grow in magnitude. Increasing the cutoff of this ordinary series cannot recover its value off the source.\par
+To separate the singular part, insert a convergence factor $\rho^\ell$, $0<\rho<1$, in the reference series. For fixed $q>0$, $H\to2q$ and $B\to q+\sqrt{2q}$ as $\rho\uparrow1$ in (39d). With $w=\sin(\Delta/2)$ this gives\par
+\begingroup\small\begin{equation*}
+\lim_{\rho\uparrow1} s^m\mathcal G(\rho,x)
+=\frac{1}{2w}\left(\frac{\cos(\Delta/2)}{1+w}\right)^m .\tag{39h1}
+\end{equation*}\endgroup
+Apply all degree factors in (39e) before taking the limit. The generating function is analytic near $\rho=1$ for fixed $q>0$, so its finite derivatives have the same one-sided limit. For $m=0$, a useful check follows by differentiating $H=1-2\rho x+\rho^2$.\par
+\begingroup\small\begin{equation*}
+\begin{aligned}
+\sum_{\ell=0}^\infty(2\ell+1)\rho^\ell P_\ell(x)
+&=(2\rho\partial_\rho+1)H^{-1/2}\\
+&=\frac{1-\rho^2}{H^{3/2}}\ \longrightarrow\ 0
+\quad (\Delta>0).
+\end{aligned}\tag{39h2}
+\end{equation*}\endgroup
+The zero limit away from the source agrees with a delta distribution supported at the source. At $x=1$ the right side is $(1+\rho)/(1-\rho)^2$ and diverges. No finite degree, source-side convention or Abel continuation assigns a physical point value at exact coincidence.\par
+The degree powers used below follow from a local scaling argument. At large horizontal wavenumber $k\simeq(\ell+1/2)/r_s$, the scalar equation $(\partial_\zeta^2-k^2)G=-\delta(\zeta)$ in a local normal coordinate $\zeta$ gives $G=e^{-k|\zeta|}/(2k)$ by continuity and the derivative jump. At $\zeta=0$, the $1/k$ cancels the leading source factor $2\ell+1$. A spatial derivative can contribute a further factor $k$. This motivates a constant leading term for force displacement and an additional power for a moment or a gradient. These are candidate powers for fitting. A layered elastic medium can suppress individual terms.\par
+For a full wavefield that includes a coincident point source and receiver, the solver evaluates those pairs separately on the original tapered band and issues a warning. It applies the equal-depth reference only to nonzero offsets. Exclude the coincident samples from convergence checks and from any interpolation stencil intended to approximate a physical field.\par
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Summing the equal-depth reference}{equal10}\subt{Summing the equal-depth reference}
+For a full wavefield at equal radii, QSSP2027 uses a separate reference for point sources at nonzero distance and $L\ge48$. Write $\beta_{\ell m}=\ell!/(\ell+m)!$ and $y_\ell=(\ell+1/2)/L$. The fit and trial indicator use the powers of $y_\ell$ directly. Only synthesis needs the exponential representation in (39h4).\par
+\begingroup\small\begin{equation*}
+b_\ell^{\rm fit}=\beta_{\ell m}\sum_{p=-3}^{p_*} c_p y_\ell^p,\qquad
+\begin{array}{c|rrrrrrrr}
+ &U&V&W&E&F&G&P&Q\\\hline
+p_*\text{ (force)} &0&-1&-1&1&0&0&-1&0\\
+p_*\text{ (moment)} &1&0&0&2&1&1&0&1
+\end{array}\tag{39h3}
+\end{equation*}\endgroup
+Columns 1 and 4 in (32) represent forces. A moment adds one spatial derivative, hence one power of degree. Taking a gradient also contributes one power. The horizontal potentials $V,W$ acquire their angular derivative in synthesis. The table allows for that factor before fitting.\par
+For each inverse power use the Laplace integral below, obtained by substituting $u=t y_\ell$ into the gamma integral. Apply eight-point Gauss–Legendre quadrature on 25 panels with endpoints $t_0^*=0$ and $t_j^*=64\cdot2^{j-25}$ for $1\le j\le 25$. Write $t_i,\omega_i$ for the nodes and weights.\par
+\begingroup\small\begin{equation*}
+\begin{aligned}
+y_\ell^{-k}&=\frac{1}{(k-1)!}\int_0^\infty t^{k-1}e^{-t y_\ell}\,dt,
+\qquad z_i=e^{-t_i/L},\\
+\sum_{k=1}^3 c_{-k}y_\ell^{-k}&\simeq\sum_i d_i z_i^\ell,
+\qquad d_i=\omega_i e^{-t_i/(2L)}\sum_{k=1}^3\frac{c_{-k}t_i^{k-1}}{(k-1)!}.
+\end{aligned}\tag{39h4}
+\end{equation*}\endgroup
+Integration by parts gives the fraction of the integral above 64 as $e^{-64y_\ell}\sum_{j=0}^{k-1}(64y_\ell)^j/j!$. At $y_\ell=0.6$ it is below $2\times10^{-14}$ for $1\le k\le3$. This estimate excludes the quadrature error on $[0,64]$.\par
+Let $F_m(\rho,x)=s^m\mathcal G(\rho,x)$, as in (39d). The resulting 200 exponentials and polynomial terms can each be summed analytically. Use (39h1) after differentiation for the nonnegative powers and (39d) at each $z_i<1$ for the other terms.\par
+\begingroup\small\begin{equation*}
+R_m(x)=\lim_{\rho\uparrow1}\sum_{p=0}^{p_*} c_p
+\left(\frac{\rho\partial_\rho+1/2}{L}\right)^p F_m(\rho,x)
++\sum_i d_i F_m(z_i,x).\tag{39h5}
+\end{equation*}\endgroup
+The first sum is empty for $p_*<0$. Use the same quadrature in subtraction and restoration. This bounds the reference at low degree even when the integral approximation there is poor. The residual retains the computed low degrees. Angular derivatives follow from (39f)–(39g).\par
+For the equal-depth fit, sample every $1+\lfloor L/512\rfloor$ degrees from $\lfloor0.60L\rfloor$ through $L$. Divide each spectrum by $\beta_{\ell m}$. Fit through $\lfloor0.85L\rfloor$ and withhold the remaining sampled degrees. Use twice-orthogonalized QR, starting at $p_*$ and adding successively lower powers down to $-3$. Apply (39h) to these scaled samples. A replacement must reduce the squared error below one quarter of the previously accepted value. Stop if the new column has norm at most $10^{-12}$ after projection or if the accepted squared relative error falls below $10^{-20}$. An empty or negligible test signal, or failure of all candidate fits, leaves the original spectrum in the sum.\par
 \clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 \pdfbookmark[1]{Adaptive choice of difference order}{adaptive10}\subt{Adaptive choice of difference order}
 Estimate truncation sensitivity by frequency and observable group. For $h=0$, orthogonality of $P_\ell^m$ under $dx/2$ gives the Parseval norm. Each derivative adds a factor $\ell(\ell+1)$ in this proxy. Take the factor as one for $h=0$.\par
@@ -499,6 +653,26 @@ MULTI 4
 The fields specify the basis, decay threshold and integration switch. Flag 1 writes all six bases and flag 2 uses meridional symmetry (Section 17). Both require one type-1 tensor and no forces. It replaces magnitude and tensor entries while preserving geometry, origin and wavelet. Switch zero keeps the supplied source model, including composite sources.\par
 Each receiver row gives depth in km, spectrum prefix and output prefix. Keep depths and both sets of prefixes distinct. Input order is arbitrary. Create directories first and include the final separator for directory prefixes. Paths resolve from the working directory. Retain both old path fields as placeholders. The remaining 2024 records keep their order.\par
 Run the example in a fresh directory. Four depths produce 32 spectra and 216 traces, including \inlinecode{z03\_U\_green} and \inlinecode{z03\_mrr\_stress\_ee.dat}. Zero stations write spectra only. To reuse spectra change the final calculation flag on each source-depth record from 1 to 0.\par
+\clearpage\normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
+\pdfbookmark[1]{Setting automatic controls}{auto12}\subt{Setting automatic controls}
+In a copy of \inlinecode{InputFile/qssp2027.inp}, replace the first ten data records, from the header through the wave-type and degree selectors, with the block below. Leave the source, receivers and Earth model in place. In the later output section change the slowness filter immediately before the station count from \inlinecode{0 0.3} to \inlinecode{0 0} to use the full estimated band.\par
+\begin{Verbatim}[fontsize=\small,baselinestretch=0.94,frame=leftline,rulecolor=\color{teal},framesep=3mm]
+QSSP2027 1 24 1 1e-4
+3.0
+252 4
+0.0625
+0
+0.01
+0 0 6371
+6371 1
+0 0
+1 1 0 0
+\end{Verbatim}
+For the 10 km source and 3 km receiver, $v_S=3.46$ km/s between the two depths. Equations (31b)–(31d) give $p_s=1.25/3.46\simeq0.36127$ s/km and $H=2500$. At 0.0625 Hz the estimate before using the preceding frequency is $2500+904=3404$. The automatic ceiling is 28563.\par
+The zero following \inlinecode{0.0625} requests an estimate of maximum slowness. In the last line, \inlinecode{1 1} enables both wave types and \inlinecode{0 0} requests estimates for the low-frequency degree and upper limit. Each of these three controls can be set independently. A positive upper limit must be at least 12 and no smaller than the low-frequency input.\par
+The optional final value in the header is the relative tolerance $0\le\tau<1$. If omitted, $\tau=10^{-4}$ when any control is automatic and $\tau=0$ otherwise. Set it explicitly to zero for an estimate without refinement. Set it to a positive value to adapt even with a fixed ceiling. The decay threshold 24 controls propagation boundaries independently.\par
+In the Section 13 Python example set \inlinecode{max\_slowness=0.0}, \inlinecode{min\_harmonic=0} and \inlinecode{max\_harmonic=0}, then add \inlinecode{harmonic\_tolerance=1e-4} to the preprocessing call. Recompute spectra with \inlinecode{cal\_spec=True} after changing any of these settings. A synthesis-only run cannot add missing degrees.\par
+The \inlinecode{QSSP2027 harmonic controls} line reports the tolerance and the largest slowness and degree budget among sources. Read \inlinecode{Harmonic source} for each source and \inlinecode{Harmonic trial} for the three group estimates at each trial degree. Check the final \inlinecode{cut-off degree} at each frequency. If a warning reports that a limit was reached, follow the checks in Section 7 before using the traces.\par
 \sect{13}{Building and reading a Python library}\label{pg13}
 \normalbody
 This short-window regression example uses the packaged velocity model with uniform quality factors. Run in a fresh directory. Check bandwidth and duration separately for production.\par
@@ -558,9 +732,9 @@ Selectors in order are displacement, velocity, acceleration, strain, strain rate
 \inlinecode{receiver\_depth\_batch\_size=None} batches all depths at a source. Use 1 for independent grids. \inlinecode{check\_finished=True} verifies markers, parameters and outputs. \inlinecode{cal\_spec=False} requires matching 2027 model, group, spectral parameters and file sizes. Recompute missing spectra. Changing selectors replaces the batch's former components. Use a separate directory to preserve them.\par
 For $B$ depths, $N_r$ stations and $N_b=1$ (ordinary), 6 (full) or 4 (compact), each frequency holds 24 spheroidal and four toroidal values per degree and depth. The main increments in bytes are\par
 \begingroup\begin{equation}
-M_{\rm depth}=448B(\ell_u+1),\quad M_{\rm trace}=16(N/2)N_rN_b C,\quad S_{\rm spec}=672B\sum_f(\ell_f+1).
+M_{\rm depth}=448B(n_{\rm alloc}+1),\quad M_{\rm trace}=16(N/2)N_rN_b C,\quad S_{\rm spec}=672B\sum_f(\ell_f+1).
 \end{equation}\endgroup
-$C$ counts allocated spectral trace channels. Synthesis runs one depth at a time. Add model, Bessel and transform workspace and a Legendre cache budget near 128 MiB. Above 32 depths spectra reopen for each frequency. Each worker has its own memory.\par
+Here $n_{\rm alloc}$ is the current degree capacity of the response grid. It grows with the trials up to the source cap. Old and new grids coexist briefly during growth. The spectrum size uses each accepted $\ell_f$. Here $C$ counts allocated trace channels. Synthesis runs one depth at a time. Add model, Bessel and transform workspace and a Legendre cache budget near 128 MiB. Above 32 depths spectra reopen for each frequency. Each worker has its own memory.\par
 \sect{15}{Performance and accuracy checks}\label{pg15}
 \normalbody
 These Windows tests used mode 1 before the gravity and output precision changes in Section 19. Identical compiler options, alternating order and three cold builds give a ratio of medians. Times include startup, spectra and waveform synthesis and exclude Python postprocessing. The spectral window was 252 s at 4 s sampling, 17 frequencies up to 0.0625 Hz, source at 10 km.\par
@@ -655,7 +829,7 @@ assert s.shape == (2, 6, 32)
 Unmarked libraries retain the full reader. Select \inlinecode{basis\_mode="full"} or flag 1 to write all channels. A mode change with \inlinecode{cal\_spec=False} reuses matching spectra and rewrites the traces. Use separate roots to keep both outputs.\par
 \subt{Checking zero distance}
 At different source and receiver depths, compare signed traces at zero and decreasing northward offsets in the same frame. Keep spectral limits fixed. Check horizontal motion, vertical shear and rotation about the vertical axis.\par
-pygrnwang writes station coordinates with up to 17 significant digits to preserve small offsets. The waveform signature includes the angular synthesis version \inlinecode{kummer-v4}. With \inlinecode{check\_finished=True}, a build replaces traces carrying the old signature. If radial spectra still match, use \inlinecode{cal\_spec=False} to reuse them. Otherwise recompute the spectra. Reading existing files alone leaves their values unchanged.\par
+pygrnwang keeps up to 17 significant digits in station coordinates. After upgrading, repeat preprocessing and rebuild spectra and traces with \inlinecode{cal\_spec=True} for any automatic bound or positive tolerance. With three positive bounds and zero tolerance, reuse matching spectra with \inlinecode{cal\_spec=False}. Set \inlinecode{check\_finished=False} to resynthesize batches that contain point sources at a receiver depth. Reading old files alone does not update them.\par
 \sect{19}{Layer gravity and waveform precision}\label{pg19}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 Let $b$ be the inner radius of a sublayer, $r>b$ a Runge–Kutta sampling radius or the outer boundary, and $\rho_b=\rho(b)$. For solids and liquids in the linear-density region,\par
@@ -681,6 +855,7 @@ Rebuild both spectra and waveforms from pre-correction runs. Use a fresh root an
 \sect{B1}{Code from model input to source matching}\label{pgB1}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 Input and layering. \inlinecode{qpmain.f} calls \inlinecode{qpgetinp.f} to read the model and controls. \inlinecode{qpalloc.f} holds shared state, including the depth count \inlinecode{ndepth}, frequency count \inlinecode{nf} and selectors. Equations (1)–(3) define radii and the spectral grid. \inlinecode{qpsublayer.f} inserts source and receiver interfaces, sets \inlinecode{lygrn} and \inlinecode{rec\_layer} and computes interface gravity from enclosed mass. See (51) for interpolation. \inlinecode{qpqmodel.f} updates the complex material parameters in (4) and (5).\par
+Degree control. After layering, \inlinecode{qpmain.f} calls \inlinecode{qpharmonics} in \inlinecode{qpgetinp.f} for (31a)–(31d) and (31j). In \inlinecode{qpgrnspec.f}, \inlinecode{reserve\_radial} provides workspace, \inlinecode{convert\_spectra} forms the source columns, and \inlinecode{qp\_trial\_error} checks (31e)–(31i) before any extension by (31k). Even a spectra-only run tests all eight variables. Section 10 describes the separate choice of summation order in \inlinecode{qpwvint.f}.\par
 Radial solutions. Within the frequency and degree loops \inlinecode{qpgrnspec.f} selects the propagation interval using (27)–(31). \inlinecode{qpdecay.f} evaluates the analytic decay integral. Equation (16) selects or blends spheroidal responses from \inlinecode{qppsvkern.f} and \inlinecode{qppsvkerng.f}. The toroidal branch \inlinecode{qpshkern.f} uses \inlinecode{qptmat.f} and \inlinecode{qptprop.f} for (10), (15) and (24).\par
 Uncoupled spheroidal branch. \inlinecode{spbjh.f} evaluates spherical Bessel quantities. \inlinecode{qpsmat.f}, \inlinecode{qpsmatc.f} and \inlinecode{qpsmat0.f} form basis matrices for solids, fluids and degree zero. \inlinecode{qpsprop.f} and \inlinecode{qpsprop0.f} advance the bases. In \inlinecode{qpsprop.f} the routine \inlinecode{rebase} applies the same change of basis to saved receiver columns as to the columns advancing towards the source, as in (17)–(21).\par
 Self-gravity. \inlinecode{qpspropg.f} and \inlinecode{qpspropg0.f} call the fourth-order Runge–Kutta integrator \inlinecode{ruku.f}. The matrices in \inlinecode{qpdifmats.f}, \inlinecode{qpdifmatl.f} and \inlinecode{qpdifmat0.f} implement the six solid equations (12), the four fluid equations (14) and the three degree-zero equations. At a fluid-to-solid transition (13) restores normal traction and a new column permits tangential slip. Equations (22)–(26) describe removal of scaling, the jump solve with \inlinecode{cdsvd500.f} and receiver recovery.\par
@@ -691,7 +866,8 @@ Linear-density layers. \inlinecode{qplinmass} implements (57)–(59) for interfa
 Spectral files. \inlinecode{qpmain.f} calls \inlinecode{qpgrnspec.f} once for each source depth selected for recomputation. At the current frequency \inlinecode{pgrid} and \inlinecode{tgrid} hold unit-jump responses for the degrees and receiver depths. Equations (32) and (33) combine them into six source channels. Each depth gets eight sequential unformatted Fortran files U, V, W, E, F, G, P and Q. W and G store only channels 4–6. Equation (49) estimates array and spectrum sizes.\par
 Depth selection and synthesis. \inlinecode{qpselectdepth.f} selects the receiver layer, file prefixes and free-air gradient in (45). With active stations and observables, \inlinecode{qpmain.f} calls \inlinecode{qpwvint.f} and \inlinecode{qpfftinv.f} at each depth. \inlinecode{qpwvint.f} reads the required spectra and uses \inlinecode{disazi\_near} in \inlinecode{disazi.f} at both ends of the path. On an extended meridional profile the latitude field records angular distance along the profile. For equal longitudes, the code reduces the latitude difference to $[-180^\circ,180^\circ]$ and uses its sign to set the direction along the profile. This keeps the axis consistent across $90^\circ$ and avoids spurious sign reversals in along-profile displacement and vertical shear stress. Equations (34)–(37) define the source weights and harmonic sum. \inlinecode{legendre.f} supplies angular functions and \inlinecode{taper.f} sets the degree taper. Equations (38)–(42) cover summation, gradients, stress and rotation. The solver combines the spectra of the elementary sources before projection onto the moment tensors and rotation.\par
 In \inlinecode{qpwvint.f}, \inlinecode{direct\_angular} uses (37b) for $d=0$, while \inlinecode{diff\_angular} evaluates shifted coefficients for $d=1,2$. Before angular shifts, \inlinecode{prepare\_reference} and \inlinecode{fit\_reference} subtract accepted reference terms from the primitive spectra using (39b) and (39h). The difference recurrences still act on the angular coefficients, including the derivative shifts. The routines \inlinecode{assess\_tail} and \inlinecode{tail\_power} evaluate (39i)–(39j). For each source and receiver pair \inlinecode{choose\_orders} applies (39k)–(39m) and \inlinecode{restore\_reference} adds the analytic kernels (39c)–(39g).\par
+At equal radii, \inlinecode{qp\_plane\_basis}, \inlinecode{qp\_plane\_fit} and \inlinecode{qp\_plane\_subtract} in \inlinecode{qpalloc.f} construct (39h3)–(39h4), check it on withheld degrees and form the residual. \inlinecode{restore\_reference} in \inlinecode{qpwvint.f} evaluates (39h5) and its angular derivatives. The two-pass path isolates exact coincidence. \inlinecode{qp\_hankel\_psv} in \inlinecode{qpstart6a.f} and the SH branch in \inlinecode{qpstart2t.f} evaluate Hankel ratios only for radiation boundaries that need them. They cache the computed degree range per layer and wave type until the next trial or frequency.\par
 Compact basis. In \inlinecode{qpgetinp.f} the basis modes 0, 1 and 2 set \inlinecode{nbasis} to 1, 6 and 4 respectively. Mode 2 sets \inlinecode{compact\_basis} and requires the reference geometry in Section 17. Reflection symmetry in (52)–(55) lets \inlinecode{qpwvint.f} store odd components of tp and rp in slots 2 and 3 respectively. In \inlinecode{qpfftinv.f} the routine \inlinecode{emit} selects the slot for each of the six RTP labels and skips symmetry zeros. The source spectra are unchanged.\par
-Time series. \inlinecode{swavelet.f} and \inlinecode{brunewvlet.f} supply the source functions in and after (43). \inlinecode{qpgrnspec.f} applies the finite-disk coefficients (44). \inlinecode{qpfftinv.f} forms the gravimeter response and applies the selected filters. \inlinecode{transfs2t.f} applies the reduction-time phase, calls \inlinecode{four1w.f}, interpolates and writes text traces with the selected integration or differencing. See (45)–(47).\par
+Time series. \inlinecode{swavelet.f} and \inlinecode{brunewvlet.f} supply the source functions in and after (43). \inlinecode{qpwvint.f} applies the finite-disk coefficients (44) during synthesis. \inlinecode{qpfftinv.f} forms the gravimeter response and applies the selected filters. \inlinecode{transfs2t.f} applies the reduction-time phase, calls \inlinecode{four1w.f}, interpolates and writes text traces with the selected integration or differencing. See (45)–(47).\par
 Python interface. \inlinecode{create\_qssp2027.py} writes inputs and checks and converts waveforms. \inlinecode{\_qssp2027.py} selects independent traces and changes basis. \inlinecode{read\_qssp2027.py} locates binary records using (48) and synthesizes a moment tensor using (54) and (55). Equation (56) estimates waveform storage and (50) defines the comparison errors. Standalone Fortran runs do not require the Python conversion.\par
 \end{document}

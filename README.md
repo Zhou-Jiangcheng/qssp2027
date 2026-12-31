@@ -26,6 +26,7 @@ The [four-depth example](InputFile/qssp_multi.inp) computes displacement and str
 
 - **Spherical Earth.** Model spheroidal and toroidal motion in a radially layered Earth with solid and fluid regions. Include self-gravity when needed.
 - **Multiple receiver depths.** For each frequency and spherical harmonic degree, the solver propagates the boundary solutions and matches the source once for the group. It then synthesizes waveforms at each depth.
+- **Adaptive harmonic cutoff.** Estimate the required slowness and refine the degree range at each frequency. Choose separate limits when needed.
 - **Moment tensors and point forces.** Use the supplied source model, all six unit moments or a compact moment basis. Under meridional symmetry the compact basis needs just 10 displacement traces or 20 stress traces per station and depth.
 - **Eleven observables.** Select motion, strain, stress, rotation, their supported rates, gravitational acceleration and gravimeter response. Export `float32` waveforms as text or binary data.
 
@@ -74,6 +75,25 @@ Each waveform has the header `TIME R1 R2 R3` and 32 samples from 0 to 124 s. In 
 
 The example uses harmonic settings `60 800` for a short test. Before interpreting amplitudes, check convergence at your distances and frequencies with higher harmonic limits.
 
+### Automatic harmonic cutoff
+
+To try automatic estimation, copy [qssp2027.inp](InputFile/qssp2027.inp) and replace these four records in place. The remaining records stay in their original order.
+
+| Record | Fixed example | Automatic run |
+| --- | --- | --- |
+| Basis, decay controls and optional spectral tolerance | `QSSP2027 1 24 1` | `QSSP2027 1 24 1 1e-4` |
+| Maximum slowness after the frequency cutoff (s/km) | `0.3` | `0` |
+| Wave types and harmonic degrees | `1 1 60 800` | `1 1 0 0` |
+| Slowness filter before the station count | `0 0.3` | `0 0` |
+
+Choose zero independently for maximum slowness, the low-frequency degree estimate and the maximum degree. A positive maximum degree is a hard limit of at least 12 and must cover the low-frequency input. Use `0 0` for the full slowness range.
+
+The optional tolerance is in $[0,1)$. It defaults to `1e-4` if any control is automatic and to zero for three positive controls. Zero disables refinement. With a positive tolerance, QSSP2027 tests displacement, gradients and gravity at every receiver depth and extends the computed range when needed. See [Section 7 of the manual](Manual/QSSP2027-en.md) for the derivation.
+
+With a positive tolerance, an accepted cutoff can guide the next frequency. Each frequency still has its own tests. At a point source's depth, the tests compare two tapered residual sums and check the untapered high-degree residual against the original spectral power. The gravity check combines radial and tangential acceleration.
+
+Check `Harmonic trial` and `cut-off degree` in the log. A cap below the estimated propagation band triggers `degree limit below estimated band`. If `harmonic tolerance unmet` appears, the solver saved the spectrum despite a failed truncation or band coverage check. Increase the limit or review the path filter and recompute. Compare near-source stress separately, especially at equal depth. A smaller spectral indicator need not imply a smaller error at a particular station.
+
 ### Write a binary library
 
 The default and `--text` produce text tables with nine significant digits. Use `--binary` for waveform samples. The spectrum files keep their native format.
@@ -121,7 +141,7 @@ MULTI 4
 
 Each receiver row gives the depth in km, spectrum prefix and waveform prefix. Depths must be distinct. Each prefix column must also be unique. Create any directories first and include the final path separator for directory prefixes. Keep the later records `1 './'` and `'syn_'` in their original positions. In multi-depth mode the per-depth prefixes take precedence.
 
-The optional first line selects the source basis, positive evanescent decay threshold and decay integration method. The last field selects analytic integration (`1`) or numerical quadrature (`0`). Omitting the line is equivalent to `QSSP2027 0 24 0`.
+The optional first line selects the source basis, positive evanescent decay threshold and decay integration method. The third number selects analytic integration (`1`) or numerical quadrature (`0`). A fourth number sets the optional harmonic tolerance. Omitting the line is equivalent to `QSSP2027 0 24 0`.
 
 | First line | Source and geometry |
 | --- | --- |
@@ -142,11 +162,13 @@ $$
 
 For small epicentral angles the solver sums the angular derivatives at their original harmonic degree, with the same taper as the displacement. This preserves axial symmetry and gives zero rotation about the vertical axis. Compare the signed ENU components at zero and progressively smaller offsets with a fixed bandwidth. An ideal point source remains singular at its own position.
 
-For full wavefields, QSSP2027 estimates truncation error by comparing two spectral cutoffs at each frequency. It uses these estimates to select direct summation, first or second differences, or a combination when their errors are comparable. No fixed distance determines the switch. For point sources at different depths, a Kummer reference that passes a held-out spectral test is summed analytically. Differencing then acts on the residual.
+For full wavefields, the solver compares two cutoffs per frequency and chooses direct summation, first or second differences, or a combination. For point sources it tests a Kummer reference on held-out degrees. If the fit passes, the solver sums the reference analytically and applies the numerical sum to the residual.
+
+**At the source depth**, high degrees lack the radial decay present at other depths. For nonzero offsets and at least 48 available degrees, the solver uses the Abel limit of the fitted reference. If a station coincides exactly with a point source, the solver warns and reports only the finite-band sum there. Exclude that value from physical interpretation and interpolation.
 
 Check `Kummer fits` and `Primary orders (0/1/2)` in the log. Zero fits means the solver used the original spectra. To test convergence, increase the degrees actually computed and compare signed waveforms at fixed distances. A continuous profile can still have large errors close to the source.
 
-On extended meridional profiles, the first station coordinate measures distance along the profile. The horizontal basis follows the profile across 90°. Resynthesize older waveforms from matching radial spectra, including profiles that cross the pole. [The manual](Manual/QSSP2027-en.md) gives the angular kernels in Sections 9–10, the convergence checks in Section 16 and the reuse procedure in Section 18.
+On extended meridional profiles, the first station coordinate measures distance along the profile. The horizontal basis follows the profile across 90°. After upgrading, rebuild automatic or adaptive spectra and traces. For fixed manual limits, reuse matching radial spectra and resynthesize traces for equal-depth point sources and profiles that cross the pole. [The manual](Manual/QSSP2027-en.md) gives the angular kernels in Sections 9–10, the convergence checks in Section 16 and the reuse procedure in Section 18.
 
 ### How many files should a library contain?
 
