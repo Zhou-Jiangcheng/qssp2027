@@ -151,6 +151,12 @@ The optional first line selects the source basis, positive evanescent decay thre
 
 Modes 1 and 2 require one type-1 moment tensor and no forces. They replace the supplied amplitude and tensor components, retaining the source location, origin time and wavelet. For arbitrary source and station coordinates, choose mode 0 or 1.
 
+### Finite faults and source windows
+
+Run [qssp_fault.inp](InputFile/qssp_fault.inp) with basis 0 to synthesize a dipping rectangle with three active cells at two depths. Format 3 divides the panel moment evenly. Format 4 reads each cell's relative moment, rake, extra delay and duration. Each active row needs a matching Green depth.
+
+For a single depth, `10 5 'green' 1 GAUSSIAN` selects a 5 km standard deviation. Omit the keyword to select a tapered cap of radius 5 km. Set the size to zero for a point. See [manual sections 11–13](Manual/QSSP2027-en.md) for the derivation, input fields and Python examples.
+
 ### Zero epicentral distance
 
 A receiver directly above or below a source has no unique azimuth. At the same latitude and longitude, QSSP2027 uses the northward limit for both the source and receiver frames. Both angles are measured from south toward east.
