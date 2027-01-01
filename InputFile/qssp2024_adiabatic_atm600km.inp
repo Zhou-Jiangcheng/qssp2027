@@ -1,25 +1,29 @@
-# This is the input file of FORTRAN program "QSSP2024" for calculating
+# QSSP2027 atmosphere example using the QSSP2024 record layout for modelling
 # synthetic seismograms of a self-gravitating, spherically symmetric,
-# isotropic and viscoelastic earth with an structure cosisting of
+# isotropic and viscoelastic earth with a structure consisting of
 # atmosphere, ocean, mantle, liquid outer and solid inner core optionally.
 #
-# NOTE: The structure and format of QSSP2024 input parameters are different
-#       from that of all older QSSP versions!
+# This file uses the single-depth format without the optional QSSP2027
+# header. Depths above the reference sphere are negative. The source at
+# -20 km is 20 km above it. The last switch in the Green function record
+# is 0 (read an existing spectrum). For a first run create the specified
+# directory and set this switch to 1. Use separate spectra for each model.
+# For automatic harmonic bounds and the optional header see qssp2027.inp.
 #
 # by
 # Rongjiang Wang <wang@gfz-potsdam.de>
 # Helmholtz-Centre Potsdam
-# GFZ German Reseach Centre for Geosciences
+# GFZ German Research Centre for Geosciences
 # Telegrafenberg, D-14473 Potsdam, Germany
 #
-# Last modified: Beijing, June 2024
+# Original example: Beijing, June 2024
 #
 # = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 # If not specified, SI Unit System is used overall!
 #
 # Coordinate systems:
 # spherical (r,t,p) with r = radial, t = co-latitude, and p = east longitude.
-# local cartesian (e,n,z) with e = east, n = north, and z = vertical (upwards positve).
+# local cartesian (e,n,z) with e = east, n = north, and z = vertical (upwards positive).
 # = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 #
 #   UNIFORM RECEIVER DEPTH
@@ -36,23 +40,15 @@
 # 3. max. slowness [s/km] of Green's functions.
 #    Note: if the near-field static displacement is desired, the maximum slowness should not
 #          be smaller than the S wave slowness in the receiver layer.
-# 4. anti-aliasing factor (> 0 & < 1), if it is <= 0 or >= 1/e (~ 0.4), then default value of
+# 4. anti-aliasing factor (> 0 & < 1), if it is <= 0 or >= 1, then default value of
 #    1/e is used (e.g., 0.1 = alias phases will be suppressed to 10% of their original
 #    amplitude).
 # 5. switch (1/0 = yes/no) of turning-point filter, the range (d1, d2) of max. penetration
 #    depth [km] (d1 is meaningless if it is smaller than the receiver/source depth, and
 #    d2 is meaningless if it is equal to or larger than the earth radius).
 #
-#    Note: The turning-point filter (Line 5) works only for the extended QSSP code (e.g.,
-#          qssp2016). if this filter is selected, all phases with the turning point
-#          shallower than d1 or deeper than d2 will be filtered.
-#
-# 6. Earth radius [km], switch of free-surface-reflection filter (1/0 = with/without free
-#    surface reflection).
-#
-#    Note: The free-surface-reflection filter (Line 6) works only for the extended QSSP
-#          code (e.g., qssp2016). if this filter is selected, all phases with the turning
-#          point shallower than d1 or deeper than d2 will be filtered.
+#    When enabled, retain phases with turning depths in the specified interval.
+# 6. Earth radius [km], free surface switch (1 with reflection, 0 without).
 #--------------------------------------------------------------------------------------------------------
 30705.0   15.0
 0.008
@@ -85,8 +81,8 @@
 # 2. list of the source depths [km], source radius [km], the respective file names of the Green's
 #    functions (spectra) and the switch number (0/1) (0 = do not calculate this Green's function
 #    because it exists already, 1 = calculate or update this Green's function).
-#    Note: Green's functions need to be recalculated if any of the above parameters (except for the
-#    source radius) is changed.
+#    Recalculate spectra after changing the model or spectral parameters.
+#    Include source radius in these checks when using automatic truncation.
 #--------------------------------------------------------------------------------------------------------
     1     '../Greens/'
   -20.000  30.0   'Green_atm600km_adiabatic_a20km'      0
@@ -111,17 +107,11 @@
 #    T_origin: start time of the source time function (time history of moment release per second).
 #    T_rise: characteristic rise time of the source time function.
 #    Key_stf: Selection key for default STF wavelet.
-#             0 -> stf(t)[Nm/s] = sin^2(Pi*(t-T_origin)/T_rise)*Pi/(2*T_rise),
-#                                 for (T_origin <= t <= T_origin + T_rise);
-#             1 -> stf(t)[Nm/s] = exp((t-T_origin)/T_rise)*1/T_rise
-#                                 for (T_origin <= t < infinity);
-#             2 -> stf(t)[Nm/s] = exp((t-T_origin)/T_rise)*(t-T_origin)*1/T_rise^2
-#                                 for (T_origin <= t < infinity);
-#             ...
-#             n -> stf(t)[Nm/s] = exp((t-T_origin)/T_rise)*(t-T_origin)*(n-1)!/T_rise^2
-#                                 for (T_origin <= t < infinity);
-#
-#    Note: integral of STF over time = 1 [Nm].
+#             0 -> h(u) = 2 sin^2(pi u/T)/T for 0 <= u <= T.
+#    n >= 1 -> h(u) = (u/T)^(n-1) exp(-u/T) / ((n-1)! T) for u >= 0.
+#    Here u = t - T_origin, T = T_rise > 0. The pulse vanishes outside
+#    the indicated range and has unit integral. Multiply it by the source
+#    moment or impulse and its component factors. T = 0 gives an impulse.
 #--------------------------------------------------------------------------------------------------------
     0  1
 #    1.0E+18    1.00  0.00  0.00  0.00   0.00  0.00  0.00   0.00   -1.00    0.00    100.00   2
@@ -129,7 +119,7 @@
 #
 #   SINGLE-FORCE SOURCE PARAMETERS
 #   ==============================
-# 1. number Nsf of double couple sources
+# 1. number Nsf of single forces
 # 2. list of parameters of all these sources (Nsf data lines)
 #    Unit      Feast    Fnorth  Fvertical    Lat   Lon   Depth  T_origin T_rise   STF
 #    [Ns]                                    [deg] [deg] [km]   [sec]    [sec]
@@ -141,17 +131,11 @@
 #    T_origin: start time of the source time function (time history of force)
 #    T_rise: characteristic rise time of the source time function
 #    STF: Selection key for default STF wavelet
-#         0 -> stf(t)[N] = sin^2(Pi*(t-T_origin)/T_rise)*Pi/(2*T_rise),
-#                          for (T_origin <= t <= T_origin + T_rise);
-#         1 -> stf(t)[N] = exp((t-T_origin)/T_rise)*1/T_rise
-#                          for (T_origin <= t < infinity);
-#         2 -> stf(t)[N] = exp((t-T_origin)/T_rise)*(t-T_origin)*1/T_rise^2
-#                          for (T_origin <= t < infinity);
-#         ...
-#         n -> stf(t)[N] = exp((t-T_origin)/T_rise)*(t-T_origin)*(n-1)!/T_rise^2
-#                          for (T_origin <= t < infinity);
-#
-#    Note: integral of STF over time (impulse) = 1 [Ns].
+#         0 -> h(u) = 2 sin^2(pi u/T)/T for 0 <= u <= T.
+#    n >= 1 -> h(u) = (u/T)^(n-1) exp(-u/T) / ((n-1)! T) for u >= 0.
+#    Here u = t - T_origin, T = T_rise > 0. The pulse vanishes outside
+#    the indicated range and has unit integral. Multiply it by the source
+#    moment or impulse and its component factors. T = 0 gives an impulse.
 #--------------------------------------------------------------------------------------------------------
     6
     2.00E+16    0.00  0.00     0.00    0.00   0.00 -20.00    0.00       0.00   4
@@ -165,17 +149,16 @@
 #   RECEIVER PARAMETERS
 #   ===================
 # 1. select output observables (1/0 = yes/no).
-#    Note: "gravitation" here means (space-based) garvitational acceleration vector, while "gravity"
+#    Note: "gravitation" here means (space-based) gravitational acceleration vector, while "gravity"
 #          means the gravity change (downwards positive) measured by a gravimeter. The latter includes
 #          the effect due to free-air gradient and ground acceleration.
 # 2. output file name.
 # 3. output time window [sec] (<= Green's function time window).
-# 4. selection of order of Butterworth highpass filter (if <= 0, then no highpass filtering), its
-#    eigen (lower cutoff) frequency [Hz], and selection of causal (forward) filtering with phase
-#    shift (1) or acausal (forward and backward) filtering without phase shift (2).
-# 5. selection of order of Butterworth lowpass filter (if <= 0, then no lowpass filtering), its
-#    eigen (upper cutoff) frequency [Hz], and selection of causal (forward) filtering with phase
-#    shift (1) or acausal (forward and backward) filtering without phase shift (2).
+# 4-5. Filter records: nhpf f1 ilph, then nlpf f2 ihph (frequencies in Hz).
+# nhpf > 0 applies a band-pass with 0 < f1 < f2 even when nlpf = 0.
+# nlpf > 0 applies a low-pass at f2. Order 0 disables that stage.
+# ilph controls the LOW-PASS phase and ihph the BAND-PASS phase.
+# Use 1 for causal or 2 for forward/backward. Set both flags explicitly.
 # 6. lower and upper slowness cut-off [s/km] (slowness band-pass filter).
 # 7. number of receiver.
 # 8. list of the station parameters.
@@ -202,7 +185,7 @@
 #   MULTI-LAYERED EARTH MODEL
 #   =========================
 # 1. number of data lines of the layered model, selection (yes/no = 1/0) for including the physical
-#    dispersion (only for solid part) according to Kamamori & Anderson (1977), and selection of
+#    dispersion (only for solid part) according to Kanamori & Anderson (1977), and selection of
 #    adiabatic (0) or isothermal (1) sound speed (only for atmospheric part)
 #--------------------------------------------------------------------------------------------------------
    545     0      0
