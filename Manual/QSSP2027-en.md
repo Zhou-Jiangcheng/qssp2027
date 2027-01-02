@@ -882,7 +882,7 @@ $$
 
 ## 12  Standalone build and input
 
-Start in the QSSP2027 repository root with GNU Make and gfortran. In a pygrnwang checkout, replace `SourceCode` and `InputFile` with `fortran_src_codes/qssp2027_src`. The solver reads the input path from standard input. Choose one platform below.
+Start in the QSSP2027 repository root with GNU Make and gfortran. In a pygrnwz checkout, replace `SourceCode` and `InputFile` with `fortran_src_codes/qssp2027_src`. The solver reads the input path from standard input. Choose one platform below.
 
 ```powershell
 # Windows PowerShell
@@ -986,12 +986,12 @@ This short-window regression example uses the packaged velocity model with unifo
 
 ```python
 from pathlib import Path
-from pygrnwang.ak135fc import s as ak135
-from pygrnwang.create_qssp2027_bulk import (
+from pygrnwz.ak135fc import s as ak135
+from pygrnwz.create_qssp2027_bulk import (
     pre_process_qssp2027, create_grnlib_qssp2027_sequential,
     check_grnlib_qssp2027,
 )
-from pygrnwang.read_qssp2027 import seek_qssp2027
+from pygrnwz.read_qssp2027 import seek_qssp2027
 
 root = Path("example27").resolve()
 root.mkdir(exist_ok=False)
@@ -1162,7 +1162,7 @@ $$
 With displacement and stress selected as in Section 13, the reader converts the retained RTP traces in memory. Polar vectors use EX(Z,R), SS(Z,R,T), DS(Z,R,T), CLVD(Z,R).
 
 ```text
-from pygrnwang.read_qssp2027 import (
+from pygrnwz.read_qssp2027 import (
     seek_basis_qssp2027, seek_raw_qssp2027, GridGFCache,
     synthesize_from_cache,
 )
@@ -1184,7 +1184,7 @@ Unmarked libraries retain the full reader. Select `basis_mode="full"` or flag 1 
 
 At different source and receiver depths, compare signed traces at zero and decreasing northward offsets in the same frame. Keep spectral limits fixed. Check horizontal motion, vertical shear and rotation about the vertical axis.
 
-pygrnwang keeps up to 17 significant digits in station coordinates. After upgrading, repeat preprocessing and rebuild spectra and traces with `cal_spec=True` for any automatic bound or positive tolerance. With three positive bounds and zero tolerance, reuse matching spectra with `cal_spec=False`. Set `check_finished=False` to resynthesize batches that contain point sources at a receiver depth. Reading old files alone does not update them.
+pygrnwz keeps up to 17 significant digits in station coordinates. After upgrading, repeat preprocessing and rebuild spectra and traces with `cal_spec=True` for any automatic bound or positive tolerance. With three positive bounds and zero tolerance, reuse matching spectra with `cal_spec=False`. Set `check_finished=False` to resynthesize batches that contain point sources at a receiver depth. Reading old files alone does not update them.
 
 ## 19  Layer gravity and waveform precision
 

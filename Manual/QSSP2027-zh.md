@@ -882,7 +882,7 @@ $$
 
 ## 12  独立编译和输入文件
 
-在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwang 仓库运行，将 `SourceCode` 和 `InputFile` 都换成 `fortran_src_codes/qssp2027_src`。程序从标准输入读取文件路径。按平台选择下列命令。
+在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwz 仓库运行，将 `SourceCode` 和 `InputFile` 都换成 `fortran_src_codes/qssp2027_src`。程序从标准输入读取文件路径。按平台选择下列命令。
 
 ```powershell
 # Windows PowerShell
@@ -978,7 +978,7 @@ M0 strike dip rake lat lon top onset duration key L B nx ny Vr hx hy
 
 格式 4 在每块矩形后紧接 $n_x n_y$ 行，先沿走向递增，再换到下一下倾行。逐行填写非负相对标量矩权重、滑动角（度）、非负额外延迟（s）、正持续时间（s）。滑动角与持续时间覆盖矩形的对应参数。权重为零时跳过该单元。示例中三个有效单元的标量矩占比分别为 $1/4,1/2,1/4$。若要按矩形给定的滑动角和持续时间均匀分配标量矩，将 `1 4` 改成 `1 3` 并删去四行单元参数。两种格式均可增加矩形块数。保留末尾单力源数量。在独立仓库中使用 NumPy 和 GNU Fortran 编译的程序，运行 `python tests/test_finite.py SourceCode/qssp2027.bin` 即可和显式点源求和对比。
 
-## 13  用 pygrnwang 建库与读取
+## 13  用 pygrnwz 建库与读取
 
 `pre_process_qssp2027` 的 `source_shape` 默认为 `None`，由尺寸自动选择点源或渐消球冠。尺寸以 km 计，作用于全部源深。点源取 `source_shape="point", source_radius=0`，半径 5 km 的渐消球冠取 `source_shape="disk", source_radius=5`，标准差 5 km 的高斯窗取 `source_shape="gaussian", source_radius=5`。元数据记录形状和尺寸，任一改变都需要以 `cal_spec=True` 重算谱与波形。使用高斯窗时会检查可执行程序能否识别新字段。若要在断层上进行空间积分，请按各有效深度建立点源库，避免重复施加空间滤波。
 
@@ -986,12 +986,12 @@ M0 strike dip rake lat lon top onset duration key L B nx ny Vr hx hy
 
 ```python
 from pathlib import Path
-from pygrnwang.ak135fc import s as ak135
-from pygrnwang.create_qssp2027_bulk import (
+from pygrnwz.ak135fc import s as ak135
+from pygrnwz.create_qssp2027_bulk import (
     pre_process_qssp2027, create_grnlib_qssp2027_sequential,
     check_grnlib_qssp2027,
 )
-from pygrnwang.read_qssp2027 import seek_qssp2027
+from pygrnwz.read_qssp2027 import seek_qssp2027
 
 root = Path("example27").resolve()
 root.mkdir(exist_ok=False)
@@ -1162,7 +1162,7 @@ $$
 沿用第 13 节示例，设置位移和应力开关后执行以下读取。读取器在内存中将保留的 RTP 道变换为独立基。极向量的顺序是 EX(Z,R)、SS(Z,R,T)、DS(Z,R,T)、CLVD(Z,R)。
 
 ```text
-from pygrnwang.read_qssp2027 import (
+from pygrnwz.read_qssp2027 import (
     seek_basis_qssp2027, seek_raw_qssp2027, GridGFCache,
     synthesize_from_cache,
 )
@@ -1184,7 +1184,7 @@ assert s.shape == (2, 6, 32)
 
 源、台深度不同时，沿正北方向逐步减小震中距，保持频谱截断条件一致。在同一坐标系下与零距波形比较，保留正负号，重点检查水平运动、竖直剪切和绕竖直轴的旋转。
 
-pygrnwang 写入台站坐标时最多保留 17 位有效数字。升级后，若采用任一自动估算参数或正容差，请重新预处理并用 `cal_spec=True` 重算频谱和波形。若三个参数均为正且容差为零，可用 `cal_spec=False` 复用匹配的径向谱。对包含同深度点源的批次，设 `check_finished=False` 重新合成波形。只读取旧库不会更新已有数值。
+pygrnwz 写入台站坐标时最多保留 17 位有效数字。升级后，若采用任一自动估算参数或正容差，请重新预处理并用 `cal_spec=True` 重算频谱和波形。若三个参数均为正且容差为零，可用 `cal_spec=False` 复用匹配的径向谱。对包含同深度点源的批次，设 `check_finished=False` 重新合成波形。只读取旧库不会更新已有数值。
 
 ## 19  线性密度层的重力与波形精度
 

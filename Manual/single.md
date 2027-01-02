@@ -11,7 +11,7 @@ output precision for its exact comparisons. The current `float32` writer
 can change those comparisons. To measure the effect of batching with a
 single current executable, see the [multi-depth benchmark](multi.md).
 
-The fixture uses the 138 numeric rows from the pygrnwang AK135 tutorial,
+The fixture uses the 138 numeric rows from the pygrnwz AK135 tutorial,
 source 10 km, receiver 3 km, 252 s spectral window, 4 s sampling, 0.0625 Hz,
 17 frequency bins, 0.3 s/km, harmonic settings 60 and 800, 124 s output,
 32 samples, 16 s sin-squared source. Unit moments have strength 1 N m.

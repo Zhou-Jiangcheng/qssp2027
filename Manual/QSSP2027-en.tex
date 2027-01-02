@@ -17,7 +17,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{navy}QSSP2027\quad\color{teal}Green functions at multiple depths}
 \fancyhead[R]{\sffamily\small\color{muted}\hyperlink{toc}{Contents}\quad / \quad EN}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwang\quad / \quad Theory and user guide}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwz\quad / \quad Theory and user guide}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!50}\leaders\hrule height\headrulewidth\hfill}}
@@ -633,7 +633,7 @@ u_j=d\sum_{h=0}^{j-1}v_h^*,\qquad \dot u_j=v_j^*,\qquad \ddot u_j=(v_j^*-v_{j-1}
 Time reduction is already in the phase. Native time labels begin at the earliest origin. The Python reader accounts for reduction, so avoid a second shift.\par
 \sect{12}{Standalone build and input}\label{pg12}
 \normalbody
-Start in the QSSP2027 repository root with GNU Make and gfortran. In a pygrnwang checkout, replace \inlinecode{SourceCode} and \inlinecode{InputFile} with \inlinecode{fortran\_src\_codes/qssp2027\_src}. The solver reads the input path from standard input. Choose one platform below.\par
+Start in the QSSP2027 repository root with GNU Make and gfortran. In a pygrnwz checkout, replace \inlinecode{SourceCode} and \inlinecode{InputFile} with \inlinecode{fortran\_src\_codes/qssp2027\_src}. The solver reads the input path from standard input. Choose one platform below.\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 # Windows PowerShell
 make -C SourceCode
@@ -684,12 +684,12 @@ The \inlinecode{QSSP2027 harmonic controls} line reports the tolerance and the l
 This short-window regression example uses the packaged velocity model with uniform quality factors. Run in a fresh directory. Check bandwidth and duration separately for production.\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 from pathlib import Path
-from pygrnwang.ak135fc import s as ak135
-from pygrnwang.create_qssp2027_bulk import (
+from pygrnwz.ak135fc import s as ak135
+from pygrnwz.create_qssp2027_bulk import (
     pre_process_qssp2027, create_grnlib_qssp2027_sequential,
     check_grnlib_qssp2027,
 )
-from pygrnwang.read_qssp2027 import seek_qssp2027
+from pygrnwz.read_qssp2027 import seek_qssp2027
 
 root = Path("example27").resolve()
 root.mkdir(exist_ok=False)
@@ -818,7 +818,7 @@ S_{\rm wave}=4 N_t N_r K\ {\rm bytes},\qquad 1-140/258\simeq45.74\%.
 \end{equation}\endgroup
 With displacement and stress selected as in Section 13, the reader converts the retained RTP traces in memory. Polar vectors use EX(Z,R), SS(Z,R,T), DS(Z,R,T), CLVD(Z,R).\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
-from pygrnwang.read_qssp2027 import (
+from pygrnwz.read_qssp2027 import (
     seek_basis_qssp2027, seek_raw_qssp2027, GridGFCache,
     synthesize_from_cache,
 )
@@ -835,7 +835,7 @@ assert s.shape == (2, 6, 32)
 Unmarked libraries retain the full reader. Select \inlinecode{basis\_mode="full"} or flag 1 to write all channels. A mode change with \inlinecode{cal\_spec=False} reuses matching spectra and rewrites the traces. Use separate roots to keep both outputs.\par
 \subt{Checking zero distance}
 At different source and receiver depths, compare signed traces at zero and decreasing northward offsets in the same frame. Keep spectral limits fixed. Check horizontal motion, vertical shear and rotation about the vertical axis.\par
-pygrnwang keeps up to 17 significant digits in station coordinates. After upgrading, repeat preprocessing and rebuild spectra and traces with \inlinecode{cal\_spec=True} for any automatic bound or positive tolerance. With three positive bounds and zero tolerance, reuse matching spectra with \inlinecode{cal\_spec=False}. Set \inlinecode{check\_finished=False} to resynthesize batches that contain point sources at a receiver depth. Reading old files alone does not update them.\par
+pygrnwz keeps up to 17 significant digits in station coordinates. After upgrading, repeat preprocessing and rebuild spectra and traces with \inlinecode{cal\_spec=True} for any automatic bound or positive tolerance. With three positive bounds and zero tolerance, reuse matching spectra with \inlinecode{cal\_spec=False}. Set \inlinecode{check\_finished=False} to resynthesize batches that contain point sources at a receiver depth. Reading old files alone does not update them.\par
 \sect{19}{Layer gravity and waveform precision}\label{pg19}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 Let $b$ be the inner radius of a sublayer, $r>b$ a Runge–Kutta sampling radius or the outer boundary, and $\rho_b=\rho(b)$. For solids and liquids in the linear-density region,\par

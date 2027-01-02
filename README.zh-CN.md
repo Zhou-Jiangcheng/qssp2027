@@ -5,7 +5,7 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qssp_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
@@ -13,8 +13,8 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br />
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027.html">在线手册</a> ·
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qssp2027-derivation.html">数学推导</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qssp2027.html">在线手册</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qssp2027-derivation.html">数学推导</a> ·
   <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
   <a href="Manual/QSSP2027-zh.md">源码导读（Markdown）</a>
@@ -107,7 +107,7 @@ mkdir library && (
 在 PowerShell 中，新建 `library/` 目录并进入该目录，再在前面示例的 `'..\SourceCode\qssp2027.exe'` 后加 `--binary`。每个波形文件的后缀从 `.dat` 变为 `.bin`。数据采用本机字节序的 `float32`，依次存储各台站的完整时间序列，**无表头、时间列和记录标记**。
 
 <details>
-<summary><strong>用 NumPy 读取二进制波形与 pygrnwang 建库选项</strong></summary>
+<summary><strong>用 NumPy 读取二进制波形与 pygrnwz 建库选项</strong></summary>
 
 ```python
 import numpy as np
@@ -117,7 +117,7 @@ r2 = z[1]                        # 第 2 个台站的 32 个采样点
 seconds = np.arange(32) * 4.0    # 本例各台站的时间偏移均为零
 ```
 
-本例每个二进制波形文件有 `3 × 32 × 4 = 384` 字节。请保存输入文件，以便恢复台站顺序、时窗和时间偏移。[pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) 建库时默认由 Fortran 直接写出二进制波形，保留 `GreenSpec`、`GreenFunc` 和六个矩张量分量目录。指定 `convert_pd2bin=False` 只保留文本，指定 `convert_pd2bin=True, remove_pd=False` 可同时保留两种格式。
+本例每个二进制波形文件有 `3 × 32 × 4 = 384` 字节。请保存输入文件，以便恢复台站顺序、时窗和时间偏移。[pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz) 建库时默认由 Fortran 直接写出二进制波形，保留 `GreenSpec`、`GreenFunc` 和六个矩张量分量目录。指定 `convert_pd2bin=False` 只保留文本，指定 `convert_pd2bin=True, remove_pd=False` 可同时保留两种格式。
 
 </details>
 
@@ -189,7 +189,7 @@ MULTI 4
 | 重力仪响应 | 6 | 4 |
 | **全部 11 类** | **258** | **140** |
 
-仅将四深度示例首行改为 `QSSP2027 2 24 1`，位移与应力波形文件总数便从 **216 个减为 120 个**。频谱仍是 32 个文件，各台站的记录起点不变。pygrnwang 默认使用紧凑基 `basis_mode="spgrn"`，需要完整的六基源响应时可指定 `basis_mode="full"`。
+仅将四深度示例首行改为 `QSSP2027 2 24 1`，位移与应力波形文件总数便从 **216 个减为 120 个**。频谱仍是 32 个文件，各台站的记录起点不变。pygrnwz 默认使用紧凑基 `basis_mode="spgrn"`，需要完整的六基源响应时可指定 `basis_mode="full"`。
 
 </details>
 
@@ -198,7 +198,7 @@ MULTI 4
 
 - 只计算频谱时，将台站数改为 `0`，删去台站记录，后面紧接地球模型。`10 0 'green' 1` 的最后一项为 `1` 时计算新频谱，改为 `0` 时读取已有的相容频谱来合成波形。
 - 复用频谱时，保持地球模型、深度网格、频谱采样、截断、衰减设置和编译器文件格式约定一致。比较逐深度与多深度结果时，建议事先在同一模型中插入全部接收深度界面，避免层划分差异影响比较。
-- **在线性密度层重力积分修正前生成的频谱需要重算。** 当前程序在层界面和层内采样点统一使用线性密度分布的精确球壳质量积分。使用 pygrnwang 时设 `cal_spec=True`，先重跑频谱阶段。`QSSP2027` 后的第三个数选择倏逝波衰减积分方式，可选的第四个数设置球谐截断容差。两者均不改变球壳质量积分。
+- **在线性密度层重力积分修正前生成的频谱需要重算。** 当前程序在层界面和层内采样点统一使用线性密度分布的精确球壳质量积分。使用 pygrnwz 时设 `cal_spec=True`，先重跑频谱阶段。`QSSP2027` 后的第三个数选择倏逝波衰减积分方式，可选的第四个数设置球谐截断容差。两者均不改变球壳质量积分。
 - 内部传播、重力计算和原生复数频谱保留双精度。时间数组按采样网格动态分配，受内存和 FFT 索引范围约束。除模型、频谱和 FFT 工作区外，每个进程还需为勒让德函数缓存预留最多 128 MiB。
 
 </details>
@@ -232,7 +232,7 @@ mkdir check && (
 
 ## 联系方式
 
-有关 QSSP2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。QSSP 原作者为 [Rongjiang Wang](mailto:wang@gfz-potsdam.de)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上地球模型、接收深度、球谐截断参数和频谱复用设置。
+有关 QSSP2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。QSSP 原作者为 [Rongjiang Wang](mailto:wang@gfz-potsdam.de)。Python 建库或读取问题请提交至 [pygrnwz Issues](https://github.com/Zhou-Jiangcheng/pygrnwz/issues)，并附上地球模型、接收深度、球谐截断参数和频谱复用设置。
 
 ## 引用与许可
 

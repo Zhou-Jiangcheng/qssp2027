@@ -20,7 +20,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{navy}QSSP2027\quad\color{teal}多接收深度格林函数}
 \fancyhead[R]{\sffamily\small\color{muted}\hyperlink{toc}{目录}\quad / \quad 中文}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwang\quad / \quad 理论推导与使用手册}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwz\quad / \quad 理论推导与使用手册}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!50}\leaders\hrule height\headrulewidth\hfill}}
@@ -65,7 +65,7 @@
 \noindent\hyperlink{c10}{{\sffamily\bfseries\color{teal}10}\quad 空间滤波及应力恢复}\dotfill\pageref{pg10}\par
 \noindent\hyperlink{c11}{{\sffamily\bfseries\color{teal}11}\quad 震源时间函数、重力和逆变换}\dotfill\pageref{pg11}\par
 \noindent\hyperlink{c12}{{\sffamily\bfseries\color{teal}12}\quad 独立编译和输入文件}\dotfill\pageref{pg12}\par
-\noindent\hyperlink{c13}{{\sffamily\bfseries\color{teal}13}\quad 用 pygrnwang 建库与读取}\dotfill\pageref{pg13}\par
+\noindent\hyperlink{c13}{{\sffamily\bfseries\color{teal}13}\quad 用 pygrnwz 建库与读取}\dotfill\pageref{pg13}\par
 \noindent\hyperlink{c14}{{\sffamily\bfseries\color{teal}14}\quad 目录、重启和内存}\dotfill\pageref{pg14}\par
 \noindent\hyperlink{c15}{{\sffamily\bfseries\color{teal}15}\quad 性能与精度验证}\dotfill\pageref{pg15}\par
 \noindent\hyperlink{c16}{{\sffamily\bfseries\color{teal}16}\quad 分层敏感性与操作建议}\dotfill\pageref{pg16}\par
@@ -636,7 +636,7 @@ u_j=d\sum_{h=0}^{j-1}v_h^*,\qquad \dot u_j=v_j^*,\qquad \ddot u_j=(v_j^*-v_{j-1}
 \inlinecode{time\_reduction} 已进频域相位。原生时间列从最早起震时刻开始，Python 读取器按折合时间解释，不应再重复平移。\par
 \sect{12}{独立编译和输入文件}\label{pg12}
 \normalbody
-在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwang 仓库运行，将 \inlinecode{SourceCode} 和 \inlinecode{InputFile} 都换成 \inlinecode{fortran\_src\_codes/qssp2027\_src}。程序从标准输入读取文件路径。按平台选择下列命令。\par
+在 QSSP2027 仓库根目录使用 GNU Make 和 gfortran。若在 pygrnwz 仓库运行，将 \inlinecode{SourceCode} 和 \inlinecode{InputFile} 都换成 \inlinecode{fortran\_src\_codes/qssp2027\_src}。程序从标准输入读取文件路径。按平台选择下列命令。\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 # Windows PowerShell
 make -C SourceCode
@@ -682,17 +682,17 @@ QSSP2027 1 24 1 1e-4
 首行末尾可选的数值为相对容差 $0\le\tau<1$。省略时，只要有一项自动估算就默认取 $10^{-4}$，三项均为正时默认取 0。显式设为 0 可只估算而不追加球谐度。取正值时即使上限固定也会自适应截断。衰减阈值 24 独立控制传播边界。\par
 在第 13 节 Python 示例的预处理调用中，设置 \inlinecode{max\_slowness=0.0}、\inlinecode{min\_harmonic=0}、\inlinecode{max\_harmonic=0}，并加入 \inlinecode{harmonic\_tolerance=1e-4}。改变这些参数后应以 \inlinecode{cal\_spec=True} 重算频谱。只做合成无法补齐缺失的球谐度。\par
 \inlinecode{QSSP2027 harmonic controls} 一行给出容差和各源深中最大的慢度与球谐度预算。\inlinecode{Harmonic source} 列出各源深的参数，\inlinecode{Harmonic trial} 给出每次试算的三组指标。应逐频率查看最终的 \inlinecode{cut-off degree}。若警告提示触及上限，使用波形前请按第 7 节的方法复核。\par
-\sect{13}{用 pygrnwang 建库与读取}\label{pg13}
+\sect{13}{用 pygrnwz 建库与读取}\label{pg13}
 \normalbody
 下面是可独立运行的短窗回归示例，使用随包速度模型和统一的品质因子。请在新目录中运行。生产计算需另行检验频带和时间窗。\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
 from pathlib import Path
-from pygrnwang.ak135fc import s as ak135
-from pygrnwang.create_qssp2027_bulk import (
+from pygrnwz.ak135fc import s as ak135
+from pygrnwz.create_qssp2027_bulk import (
     pre_process_qssp2027, create_grnlib_qssp2027_sequential,
     check_grnlib_qssp2027,
 )
-from pygrnwang.read_qssp2027 import seek_qssp2027
+from pygrnwz.read_qssp2027 import seek_qssp2027
 
 root = Path("example27").resolve()
 root.mkdir(exist_ok=False)
@@ -821,7 +821,7 @@ S_{\rm wave}=4 N_t N_r K\ {\rm bytes},\qquad 1-140/258\simeq45.74\%.
 \end{equation}\endgroup
 沿用第 13 节示例，设置位移和应力开关后执行以下读取。读取器在内存中将保留的 RTP 道变换为独立基。极向量的顺序是 EX(Z,R)、SS(Z,R,T)、DS(Z,R,T)、CLVD(Z,R)。\par
 \begin{Verbatim}[fontsize=\small,baselinestretch=0.94,breaklines=true,breakanywhere=true,frame=leftline,rulecolor=\color{teal},framesep=3mm]
-from pygrnwang.read_qssp2027 import (
+from pygrnwz.read_qssp2027 import (
     seek_basis_qssp2027, seek_raw_qssp2027, GridGFCache,
     synthesize_from_cache,
 )
@@ -838,7 +838,7 @@ assert s.shape == (2, 6, 32)
 旧库缺少模式字段时按完整库读取。指定 \inlinecode{basis\_mode="full"} 或首行模式 1 可生成完整库。切换模式可用 \inlinecode{cal\_spec=False} 复用匹配的谱，时域文件将重写。需要保留两套结果时请分目录。\par
 \subt{检验零震中距}
 源、台深度不同时，沿正北方向逐步减小震中距，保持频谱截断条件一致。在同一坐标系下与零距波形比较，保留正负号，重点检查水平运动、竖直剪切和绕竖直轴的旋转。\par
-pygrnwang 写入台站坐标时最多保留 17 位有效数字。升级后，若采用任一自动估算参数或正容差，请重新预处理并用 \inlinecode{cal\_spec=True} 重算频谱和波形。若三个参数均为正且容差为零，可用 \inlinecode{cal\_spec=False} 复用匹配的径向谱。对包含同深度点源的批次，设 \inlinecode{check\_finished=False} 重新合成波形。只读取旧库不会更新已有数值。\par
+pygrnwz 写入台站坐标时最多保留 17 位有效数字。升级后，若采用任一自动估算参数或正容差，请重新预处理并用 \inlinecode{cal\_spec=True} 重算频谱和波形。若三个参数均为正且容差为零，可用 \inlinecode{cal\_spec=False} 复用匹配的径向谱。对包含同深度点源的批次，设 \inlinecode{check\_finished=False} 重新合成波形。只读取旧库不会更新已有数值。\par
 \sect{19}{线性密度层的重力与波形精度}\label{pg19}
 \normalbody\fontsize{10.7}{15.4}\selectfont\setlength{\parskip}{5pt}
 设子层内端半径为 $b$，龙格–库塔积分的采样点或子层外端半径为 $r>b$，内端密度为 $\rho_b=\rho(b)$。在线性密度的固体和液体层中，\par

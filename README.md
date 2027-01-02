@@ -5,7 +5,7 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qssp_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qssp2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
@@ -13,8 +13,8 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027.html">Online manual</a> ·
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qssp2027-derivation.html">Mathematical derivation</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qssp2027.html">Online manual</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qssp2027-derivation.html">Mathematical derivation</a> ·
   <a href="Manual/QSSP2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSSP2027-zh.pdf">中文 PDF</a> ·
   <a href="Manual/QSSP2027-en.md">Code guide (Markdown)</a>
@@ -107,7 +107,7 @@ mkdir library && (
 In PowerShell, run the solver in a new `library/` directory and append `--binary` after `'..\SourceCode\qssp2027.exe'` in the example. Each waveform name ends in `.bin` in place of `.dat`. Each file stores native-endian `float32` values in station order, with contiguous samples for each station and **no header, time column or record markers**.
 
 <details>
-<summary><strong>Read binary waveforms with NumPy and choose pygrnwang options</strong></summary>
+<summary><strong>Read binary waveforms with NumPy and choose pygrnwz options</strong></summary>
 
 ```python
 import numpy as np
@@ -117,7 +117,7 @@ r2 = z[1]                        # second station, 32 samples
 seconds = np.arange(32) * 4.0    # this example has zero station shifts
 ```
 
-Each example file contains `3 × 32 × 4 = 384` bytes. Keep the input with the data to recover the station order, time window and shifts. [pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) requests binary output by default and preserves `GreenSpec`, `GreenFunc` and the six moment directories. Set `convert_pd2bin=False` for text only or `convert_pd2bin=True, remove_pd=False` to keep both formats.
+Each example file contains `3 × 32 × 4 = 384` bytes. Keep the input with the data to recover the station order, time window and shifts. [pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz) requests binary output by default and preserves `GreenSpec`, `GreenFunc` and the six moment directories. Set `convert_pd2bin=False` for text only or `convert_pd2bin=True, remove_pd=False` to keep both formats.
 
 </details>
 
@@ -189,7 +189,7 @@ The eleven output switches select the quantities in the table, in order. Counts 
 | Gravimeter response | 6 | 4 |
 | **All eleven** | **258** | **140** |
 
-Changing only the first line of the four-depth example to `QSSP2027 2 24 1` reduces displacement and stress output from **216 to 120 files**. The 32 spectrum files and station start times are unchanged. In pygrnwang, `basis_mode="spgrn"` selects the compact basis by default. Use `basis_mode="full"` for all six unit responses.
+Changing only the first line of the four-depth example to `QSSP2027 2 24 1` reduces displacement and stress output from **216 to 120 files**. The 32 spectrum files and station start times are unchanged. In pygrnwz, `basis_mode="spgrn"` selects the compact basis by default. Use `basis_mode="full"` for all six unit responses.
 
 </details>
 
@@ -198,7 +198,7 @@ Changing only the first line of the four-depth example to `QSSP2027 2 24 1` redu
 
 - To generate spectra alone, set the station count to `0` and remove the station rows. Keep the Earth model immediately after the count. In `10 0 'green' 1` the last value requests new spectra. Change it to `0` to read compatible spectra for waveform synthesis.
 - Keep the same model, depth grid, spectral sampling, truncation, decay settings and compiler conventions. When comparing separate depths against a batch, include all receiver interfaces in the same model to avoid differences from layer subdivision.
-- **Recompute spectra made before the linear-density gravity correction.** The solver uses the exact shell mass for a linear density profile at interfaces and interior sampling radii. In pygrnwang, set `cal_spec=True` and rerun the spectrum stage first. The third number after `QSSP2027` selects the evanescent decay integration method. The optional fourth number sets the harmonic tolerance. Neither changes the shell mass integral.
+- **Recompute spectra made before the linear-density gravity correction.** The solver uses the exact shell mass for a linear density profile at interfaces and interior sampling radii. In pygrnwz, set `cal_spec=True` and rerun the spectrum stage first. The third number after `QSSP2027` selects the evanescent decay integration method. The optional fourth number sets the harmonic tolerance. Neither changes the shell mass integral.
 - Propagation, gravity and native complex spectra retain double precision. Time arrays grow with the sampling grid, subject to memory and FFT index limits. Budget up to 128 MiB per process for the Legendre cache in addition to the model, spectra and FFT workspace.
 
 </details>
@@ -232,7 +232,7 @@ The [manual](Manual/QSSP2027-en.md) covers library preparation and restart in se
 
 ## Contact
 
-Report QSSP2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). [Rongjiang Wang](mailto:wang@gfz-potsdam.de) developed the original QSSP. For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the Earth model, receiver depths, harmonic limits and whether you reused spectra.
+Report QSSP2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qssp2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). [Rongjiang Wang](mailto:wang@gfz-potsdam.de) developed the original QSSP. For Python library issues, use [pygrnwz Issues](https://github.com/Zhou-Jiangcheng/pygrnwz/issues). Include the Earth model, receiver depths, harmonic limits and whether you reused spectra.
 
 ## Citation and license
 
